@@ -1,68 +1,259 @@
-import React, { useState, useEffect } from 'react';
-import { X, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
-import { CATEGORIES_LIST } from '../../data/initialData';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import {
+  X,
+  ArrowLeftRight,
+  Delete,
+  Calendar,
+  LayoutGrid,
+  Check,
+  FileText,
+  Utensils,
+  ShoppingBag,
+  Car,
+  Zap,
+  Film,
+  HeartPulse,
+  GraduationCap,
+  Layers,
+  Briefcase,
+  Laptop,
+  Building2,
+  TrendingUp,
+  Gift,
+  ChevronRight,
+  ArrowUpRight,
+  ArrowDownLeft
+} from 'lucide-react';
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../data/initialData';
 import { useFinance } from '../../context/FinanceContext';
 
-const PAYMENT_METHODS = ['UPI', 'Credit Card', 'Debit Card', 'Net Banking', 'Cash'];
+const CATEGORY_ICON_MAP = {
+  Utensils,
+  ShoppingBag,
+  Car,
+  Zap,
+  Film,
+  HeartPulse,
+  GraduationCap,
+  Layers,
+  Briefcase,
+  Laptop,
+  Building2,
+  TrendingUp,
+  Gift,
+};
+
+function getLocalDateString(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getLocalTimeString(dateObj) {
+  const hh = String(dateObj.getHours()).padStart(2, '0');
+  const mm = String(dateObj.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+function formatDateControlLabel(dateStr, timeStr) {
+  try {
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const [hour, minute] = timeStr.split(':').map(Number);
+    const selected = new Date(year, month - 1, day, hour, minute);
+
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const selectedDayStart = new Date(year, month - 1, day);
+    const diffDays = Math.round((todayStart - selectedDayStart) / (1000 * 60 * 60 * 24));
+
+    const formattedTime = selected
+      .toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: true })
+      .toLowerCase();
+
+    if (diffDays === 0) return `Today, ${formattedTime}`;
+    if (diffDays === 1) return `Yesterday, ${formattedTime}`;
+
+    const formattedDate = selected.toLocaleDateString('en-US', {
+      day: 'numeric',
+      month: 'short',
+    });
+    return `${formattedDate}, ${formattedTime}`;
+  } catch {
+    return `${dateStr} ${timeStr}`;
+  }
+}
+
+function formatDisplayAmount(rawStr) {
+  if (!rawStr) return '0';
+  const parts = rawStr.split('.');
+  const intPart = parts[0] || '0';
+  const formattedInt = Number(intPart).toLocaleString('en-IN');
+  if (parts.length > 1) {
+    return `${formattedInt}.${parts[1]}`;
+  }
+  return formattedInt;
+}
 
 export default function AddTransactionModal({
   isOpen,
   onClose,
   initialType = 'expense',
-  editTransaction = null
+  editTransaction = null,
+  isInPhoneFrame = false,
+  onSelectIOU,
 }) {
   const { addTransaction, updateTransaction, bankName } = useFinance();
 
-  const [type, setType] = useState(initialType || 'expense');
-  const [title, setTitle] = useState('');
-  const [amount, setAmount] = useState('');
+  // Smooth open/close transition state
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isEntered, setIsEntered] = useState(false);
+
+  // Transaction state
+  const [type, setType] = useState('expense');
+  const [amountStr, setAmountStr] = useState('0');
   const [category, setCategory] = useState('Food');
-  const [paymentMethod, setPaymentMethod] = useState('UPI');
-  const [notes, setNotes] = useState('');
-  const [date, setDate] = useState(() => new Date().toISOString().substring(0, 10));
-  const [error, setError] = useState('');
+  const [note, setNote] = useState('');
+  const [dateValue, setDateValue] = useState(() => getLocalDateString(new Date()));
+  const [timeValue, setTimeValue] = useState(() => getLocalTimeString(new Date()));
+  const [isTransfer, setIsTransfer] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [shakeAmount, setShakeAmount] = useState(false);
 
-  // Prefill when editing or when initialType changes
+  // Active sub-sheet ('none' | 'category' | 'datetime' | 'note')
+  const [activeSheet, setActiveSheet] = useState('none');
+  const [draftNote, setDraftNote] = useState('');
+  const noteInputRef = useRef(null);
+
+  // Handle mount/unmount transitions
   useEffect(() => {
-    if (editTransaction) {
-      setType(editTransaction.type || 'expense');
-      setTitle(editTransaction.title || '');
-      setAmount(editTransaction.amount ? String(editTransaction.amount) : '');
-      setCategory(editTransaction.category || 'Food');
-      setPaymentMethod(editTransaction.paymentMethod || 'UPI');
-      setNotes(editTransaction.notes || '');
-      if (editTransaction.date) {
-        setDate(new Date(editTransaction.date).toISOString().substring(0, 10));
-      }
+    if (isOpen) {
+      setShouldRender(true);
+      const timer = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setIsEntered(true));
+      });
+      return () => cancelAnimationFrame(timer);
     } else {
-      setType(initialType || 'expense');
-      setTitle('');
-      setAmount('');
-      setCategory(initialType === 'income' ? 'Salary' : 'Food');
-      setPaymentMethod('UPI');
-      setNotes('');
-      setDate(new Date().toISOString().substring(0, 10));
+      setIsEntered(false);
+      const timer = setTimeout(() => setShouldRender(false), 220);
+      return () => clearTimeout(timer);
     }
-    setError('');
-  }, [editTransaction, initialType, isOpen]);
+  }, [isOpen]);
 
-  if (!isOpen) return null;
+  // Reset / prefill state whenever opened
+  useEffect(() => {
+    if (!isOpen) return;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!title.trim()) {
-      setError('Please enter a title or payee');
+    if (editTransaction) {
+      const txType = editTransaction.type || 'expense';
+      setType(txType);
+      setAmountStr(editTransaction.amount ? String(editTransaction.amount) : '0');
+      setCategory(editTransaction.category || (txType === 'income' ? 'Salary' : 'Food'));
+      const existingNote =
+        editTransaction.notes ||
+        (editTransaction.title && editTransaction.title !== editTransaction.category
+          ? editTransaction.title
+          : '');
+      setNote(existingNote);
+      setIsTransfer(
+        editTransaction.paymentMethod === 'Bank Transfer' || editTransaction.brand === 'transfer'
+      );
+      const txDate = editTransaction.date ? new Date(editTransaction.date) : new Date();
+      setDateValue(getLocalDateString(txDate));
+      setTimeValue(getLocalTimeString(txDate));
+    } else {
+      const defaultType = initialType === 'income' ? 'income' : 'expense';
+      const now = new Date();
+      setType(defaultType);
+      setAmountStr('0');
+      setCategory(defaultType === 'income' ? 'Salary' : 'Food');
+      setNote('');
+      setIsTransfer(false);
+      setDateValue(getLocalDateString(now));
+      setTimeValue(getLocalTimeString(now));
+    }
+    setActiveSheet('none');
+    setErrorMsg('');
+  }, [isOpen, initialType, editTransaction]);
+
+  // Focus note input when note sheet opens
+  useEffect(() => {
+    if (activeSheet === 'note') {
+      setDraftNote(note);
+      setTimeout(() => noteInputRef.current?.focus(), 60);
+    }
+  }, [activeSheet, note]);
+
+  const handleClose = useCallback(() => {
+    setIsEntered(false);
+    setTimeout(() => {
+      onClose();
+    }, 200);
+  }, [onClose]);
+
+  const handleTypeSwitch = (nextType) => {
+    if (nextType === type) return;
+    setType(nextType);
+    const validList = nextType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    const stillValid = validList.some((c) => c.id === category);
+    if (!stillValid) {
+      setCategory(nextType === 'income' ? 'Salary' : 'Food');
+    }
+  };
+
+  // Keypad handlers
+  const handleKeyPress = useCallback((key) => {
+    setErrorMsg('');
+
+    if (key === '.') {
+      setAmountStr((prev) => {
+        if (prev.includes('.')) return prev;
+        return prev + '.';
+      });
       return;
     }
-    const num = parseFloat(amount);
-    if (isNaN(num) || num <= 0) {
-      setError('Please enter a valid amount greater than ₹0');
+
+    setAmountStr((prev) => {
+      if (prev === '0') {
+        return key === '0' ? '0' : key;
+      }
+      if (prev.includes('.')) {
+        const [, decimals] = prev.split('.');
+        if (decimals.length >= 2) return prev;
+      } else if (prev.length >= 9) {
+        return prev;
+      }
+      return prev + key;
+    });
+  }, []);
+
+  const handleBackspace = useCallback(() => {
+    setErrorMsg('');
+    setAmountStr((prev) => {
+      if (prev.length <= 1) return '0';
+      return prev.slice(0, -1);
+    });
+  }, []);
+
+  const handleConfirm = useCallback(() => {
+    const numericAmount = parseFloat(amountStr);
+    if (isNaN(numericAmount) || numericAmount <= 0) {
+      setErrorMsg('Enter an amount greater than ₹0');
+      setShakeAmount(true);
+      setTimeout(() => setShakeAmount(false), 380);
       return;
     }
 
-    // Guess brand if known
-    let brand = 'other';
-    const lower = title.toLowerCase();
+    const [year, month, day] = dateValue.split('-').map(Number);
+    const [hour, minute] = timeValue.split(':').map(Number);
+    const combinedDate = new Date(year, month - 1, day, hour, minute);
+
+    const trimmedNote = note.trim();
+    const resolvedTitle = trimmedNote || (isTransfer ? 'Bank Transfer' : category);
+
+    // Determine brand icon hint
+    let brand = isTransfer ? 'transfer' : 'other';
+    const lower = resolvedTitle.toLowerCase();
     if (lower.includes('spotify')) brand = 'spotify';
     else if (lower.includes('amazon')) brand = 'amazon';
     else if (lower.includes('swiggy') || lower.includes('zomato')) brand = 'swiggy';
@@ -74,15 +265,15 @@ export default function AddTransactionModal({
     else if (lower.includes('cult') || lower.includes('gym')) brand = 'cult';
 
     const txData = {
-      title: title.trim(),
-      amount: num,
+      title: resolvedTitle,
+      amount: numericAmount,
       type,
       category,
       account: bankName || 'Kotak Mahindra Bank',
-      paymentMethod,
-      notes: notes.trim(),
-      date: new Date(date).toISOString(),
-      brand
+      paymentMethod: isTransfer ? 'Bank Transfer' : 'UPI',
+      notes: trimmedNote,
+      date: combinedDate.toISOString(),
+      brand,
     };
 
     if (editTransaction) {
@@ -91,196 +282,485 @@ export default function AddTransactionModal({
       addTransaction(txData);
     }
 
-    onClose();
-  };
+    handleClose();
+  }, [
+    amountStr,
+    dateValue,
+    timeValue,
+    note,
+    isTransfer,
+    category,
+    type,
+    bankName,
+    editTransaction,
+    updateTransaction,
+    addTransaction,
+    handleClose,
+  ]);
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div 
-        className="w-full max-w-md bg-[#141417] border border-white/10 rounded-3xl p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto no-scrollbar"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
-          <h3 className="text-lg font-bold text-white tracking-tight">
-            {editTransaction ? 'Edit Transaction' : type === 'income' ? 'Record Income' : 'Record Expense'}
-          </h3>
+  // Physical keyboard support on desktop when sub-sheets are closed
+  useEffect(() => {
+    if (!isOpen || activeSheet !== 'none') return;
+
+    const onKeyDown = (e) => {
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        handleKeyPress(e.key);
+      } else if (e.key === '.') {
+        e.preventDefault();
+        handleKeyPress('.');
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        handleBackspace();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        handleConfirm();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        handleClose();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, activeSheet, handleKeyPress, handleBackspace, handleConfirm, handleClose]);
+
+  if (!shouldRender) return null;
+
+  const activeCategories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+  const formattedAmount = formatDisplayAmount(amountStr);
+  const amountTextSize =
+    formattedAmount.length > 10
+      ? 'text-[34px] sm:text-[40px]'
+      : formattedAmount.length > 7
+      ? 'text-[44px] sm:text-[50px]'
+      : 'text-[54px] sm:text-[62px]';
+
+  const containerClasses = isInPhoneFrame
+    ? `absolute inset-0 z-[100] bg-white text-black flex flex-col justify-between overflow-hidden transition-all duration-200 ease-out ${
+        isEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+      }`
+    : `fixed inset-0 z-[100] h-[100dvh] w-full bg-[#080808] flex justify-center overflow-hidden transition-opacity duration-200 ${
+        isEntered ? 'opacity-100' : 'opacity-0'
+      }`;
+
+  const screenContent = (
+    <div
+      className={
+        isInPhoneFrame
+          ? 'w-full h-full bg-white text-black flex flex-col justify-between relative pt-3 pb-5'
+          : `w-full max-w-lg h-[100dvh] bg-white text-black flex flex-col justify-between relative pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:shadow-2xl transition-transform duration-200 ease-out ${
+              isEntered ? 'translate-y-0' : 'translate-y-6'
+            }`
+      }
+    >
+      {/* 1. Top Navigation Bar */}
+      <div className="flex items-center justify-between px-5 pt-1 pb-2 flex-shrink-0">
+        {/* Left: Close (X) */}
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close"
+          className="w-10 h-10 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] flex items-center justify-center text-black transition-all active:scale-90"
+        >
+          <X className="w-5 h-5 stroke-[2]" />
+        </button>
+
+        {/* Center: Expense / Income Segmented Control */}
+        <div className="bg-[#F2F2F7] p-1 rounded-full flex items-center border border-black/[0.04]">
           <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+            type="button"
+            onClick={() => handleTypeSwitch('expense')}
+            className={`px-5 py-1.5 rounded-full text-[13px] transition-all duration-150 ${
+              type === 'expense'
+                ? 'bg-white text-black font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
+                : 'text-[#8E8E93] hover:text-black font-medium'
+            }`}
           >
-            <X className="w-4 h-4" />
+            Expense
+          </button>
+          <button
+            type="button"
+            onClick={() => handleTypeSwitch('income')}
+            className={`px-5 py-1.5 rounded-full text-[13px] transition-all duration-150 ${
+              type === 'income'
+                ? 'bg-white text-black font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.08)]'
+                : 'text-[#8E8E93] hover:text-black font-medium'
+            }`}
+          >
+            Income
           </button>
         </div>
 
-        {error && (
-          <div className="mt-3 p-3 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-medium">
-            {error}
-          </div>
+        {/* Right: Transfer Toggle Button */}
+        <button
+          type="button"
+          onClick={() => setIsTransfer((prev) => !prev)}
+          aria-label="Toggle Bank Transfer"
+          title={isTransfer ? 'Bank Transfer Active' : 'Mark as Bank Transfer'}
+          className={`w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 ${
+            isTransfer
+              ? 'bg-[#1C1C1E] text-white shadow-sm'
+              : 'bg-[#F2F2F7] hover:bg-[#E5E5EA] text-black'
+          }`}
+        >
+          <ArrowLeftRight className="w-4 h-4 stroke-[2]" />
+        </button>
+      </div>
+
+      {/* Separate Lend / Borrow Quick Switcher */}
+      {!editTransaction && onSelectIOU && (
+        <div className="flex items-center justify-center gap-2 px-5 pb-1 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => onSelectIOU('lend')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] border border-black/[0.04] text-[12px] font-semibold text-black transition-all active:scale-95"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#00A875]" />
+            <span>Lend Money</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectIOU('borrow')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] border border-black/[0.04] text-[12px] font-semibold text-black transition-all active:scale-95"
+          >
+            <ArrowDownLeft className="w-3.5 h-3.5 text-[#D97706]" />
+            <span>Borrow Money</span>
+          </button>
+        </div>
+      )}
+
+      {/* 2. Prominent Center Amount Display */}
+      <div className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">
+        {isTransfer && (
+          <span className="mb-2 px-3 py-0.5 rounded-full bg-[#1C1C1E] text-white text-[11px] font-semibold tracking-wide">
+            Bank Transfer
+          </span>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          {/* Type Toggle: Expense vs Income */}
-          <div className="grid grid-cols-2 p-1 bg-[#1A1A1E] rounded-2xl border border-white/5">
-            <button
-              type="button"
-              onClick={() => setType('expense')}
-              className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                type === 'expense'
-                  ? 'bg-red-500/20 text-red-400 shadow-sm border border-red-500/30'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              <ArrowUpRight className="w-3.5 h-3.5" />
-              <span>Expense</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setType('income')}
-              className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                type === 'income'
-                  ? 'bg-[#20D76B]/20 text-[#20D76B] shadow-sm border border-[#20D76B]/30'
-                  : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              <ArrowDownLeft className="w-3.5 h-3.5" />
-              <span>Income</span>
-            </button>
+        {/* Amount & Backspace Row */}
+        <div
+          className={`w-full flex items-center justify-between transition-transform duration-150 ${
+            shakeAmount ? '-translate-x-1.5' : ''
+          }`}
+        >
+          {/* Left optical spacer */}
+          <div className="w-11 flex-shrink-0" />
+
+          {/* Centered Amount */}
+          <div className="flex items-baseline justify-center min-w-0 px-2 select-none">
+            <span className={`${amountTextSize} font-bold tracking-tight text-black tabular-nums leading-none`}>
+              ₹{formattedAmount}
+            </span>
           </div>
 
-          {/* Amount Input */}
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-              Amount (₹)
-            </label>
-            <div className="relative">
-              <span className={`absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold ${
-                type === 'income' ? 'text-[#20D76B]' : 'text-white'
-              }`}>
-                ₹
+          {/* Right Backspace Button */}
+          <button
+            type="button"
+            onClick={handleBackspace}
+            aria-label="Backspace"
+            className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 transition-all active:scale-90 ${
+              amountStr !== '0'
+                ? 'text-black hover:bg-[#F2F2F7]'
+                : 'text-[#C7C7CC] hover:bg-[#F2F2F7]/60'
+            }`}
+          >
+            <Delete className="w-6 h-6 stroke-[1.75]" />
+          </button>
+        </div>
+
+        {/* Inline Validation Hint */}
+        {errorMsg && (
+          <p className="mt-2 text-xs font-medium text-[#FF3B30]">
+            {errorMsg}
+          </p>
+        )}
+
+        {/* Add Note Pill Button */}
+        <button
+          type="button"
+          onClick={() => setActiveSheet('note')}
+          className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F2F2F7] hover:bg-[#E5E5EA] text-[#636366] text-xs font-medium transition-all active:scale-95 max-w-[80%]"
+        >
+          <FileText className="w-3.5 h-3.5 text-[#8E8E93] flex-shrink-0" />
+          <span className={`truncate ${note ? 'text-black font-semibold' : ''}`}>
+            {note || 'Add Note'}
+          </span>
+        </button>
+      </div>
+
+      {/* 3. Bottom Controls (Date & Category + Custom Numeric Keypad) */}
+      <div className="flex-shrink-0 px-4">
+        {/* Date & Time + Category Row */}
+        <div className="grid grid-cols-2 gap-2.5 mb-3">
+          {/* Date & Time Control */}
+          <button
+            type="button"
+            onClick={() => setActiveSheet('datetime')}
+            className="rounded-2xl bg-[#F2F2F7] hover:bg-[#EAEAEF] border border-black/[0.04] px-3.5 py-3 flex items-center gap-2.5 text-left transition-all active:scale-[0.98] min-w-0"
+          >
+            <Calendar className="w-4 h-4 text-[#636366] flex-shrink-0" />
+            <span className="text-[13px] font-medium text-black truncate">
+              {formatDateControlLabel(dateValue, timeValue)}
+            </span>
+          </button>
+
+          {/* Category Control */}
+          <button
+            type="button"
+            onClick={() => setActiveSheet('category')}
+            className="rounded-2xl bg-[#F2F2F7] hover:bg-[#EAEAEF] border border-black/[0.04] px-3.5 py-3 flex items-center justify-between gap-2 text-left transition-all active:scale-[0.98] min-w-0"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <LayoutGrid className="w-4 h-4 text-[#636366] flex-shrink-0" />
+              <span className="text-[13px] font-medium text-black truncate">
+                {category}
               </span>
-              <input
-                type="number"
-                step="any"
-                placeholder="0"
-                value={amount}
-                onChange={(e) => setAmount(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl pl-10 pr-4 py-3.5 text-2xl font-bold text-white placeholder-gray-600 outline-none transition-colors"
-                autoFocus
-              />
+            </div>
+            <ChevronRight className="w-3.5 h-3.5 text-[#8E8E93] flex-shrink-0" />
+          </button>
+        </div>
+
+        {/* Custom 3-Column Numeric Keypad */}
+        <div className="grid grid-cols-3 gap-2.5">
+          {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0'].map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleKeyPress(key)}
+              className="h-[56px] sm:h-[62px] rounded-2xl bg-[#F2F2F7] hover:bg-[#E5E5EA] active:bg-[#D1D1D6] active:scale-[0.96] flex items-center justify-center text-2xl font-semibold text-black transition-all duration-100 select-none"
+            >
+              {key}
+            </button>
+          ))}
+
+          {/* Confirmation Button */}
+          <button
+            type="button"
+            onClick={handleConfirm}
+            aria-label="Confirm and Save Transaction"
+            className="h-[56px] sm:h-[62px] rounded-2xl bg-[#1C1C1E] hover:bg-[#2C2C2E] active:bg-black active:scale-[0.96] flex items-center justify-center text-white shadow-[0_6px_18px_rgba(0,0,0,0.16)] transition-all duration-100 select-none"
+          >
+            <Check className="w-6 h-6 text-white stroke-[2.5]" />
+          </button>
+        </div>
+      </div>
+
+      {/* Sub-Sheet: Category Picker */}
+      {activeSheet === 'category' && (
+        <div
+          className="absolute inset-0 z-20 bg-black/25 backdrop-blur-[2px] flex items-end"
+          onClick={() => setActiveSheet('none')}
+        >
+          <div
+            className="w-full bg-white rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-black/5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4" />
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-bold text-black tracking-tight">
+                {type === 'income' ? 'Income Category' : 'Expense Category'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setActiveSheet('none')}
+                className="w-8 h-8 rounded-full bg-[#F2F2F7] flex items-center justify-center text-black"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 max-h-[52dvh] overflow-y-auto no-scrollbar">
+              {activeCategories.map((cat) => {
+                const Icon = CATEGORY_ICON_MAP[cat.icon] || Layers;
+                const isSelected = category === cat.id;
+
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setCategory(cat.id);
+                      setActiveSheet('none');
+                    }}
+                    className={`flex items-center justify-between p-3 rounded-2xl border transition-all active:scale-[0.97] ${
+                      isSelected
+                        ? 'bg-[#1C1C1E] text-white border-[#1C1C1E]'
+                        : 'bg-[#F2F2F7] hover:bg-[#E5E5EA] text-black border-transparent'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div
+                        className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                          isSelected ? 'bg-white/15' : 'bg-white'
+                        }`}
+                      >
+                        <Icon
+                          className="w-4 h-4"
+                          style={{ color: isSelected ? '#FFFFFF' : cat.color }}
+                        />
+                      </div>
+                      <span className="text-xs font-semibold truncate">{cat.label}</span>
+                    </div>
+                    {isSelected && <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />}
+                  </button>
+                );
+              })}
             </div>
           </div>
+        </div>
+      )}
 
-          {/* Title */}
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-              Title / Payee
-            </label>
-            <input
-              type="text"
-              placeholder={type === 'income' ? 'e.g. Salary, Client Payout...' : 'e.g. Grocery, Electricity, Amazon...'}
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors"
-            />
-          </div>
+      {/* Sub-Sheet: Date & Time Picker */}
+      {activeSheet === 'datetime' && (
+        <div
+          className="absolute inset-0 z-20 bg-black/25 backdrop-blur-[2px] flex items-end"
+          onClick={() => setActiveSheet('none')}
+        >
+          <div
+            className="w-full bg-white rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-black/5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4" />
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-base font-bold text-black tracking-tight">Date & Time</h3>
+              <button
+                type="button"
+                onClick={() => setActiveSheet('none')}
+                className="w-8 h-8 rounded-full bg-[#F2F2F7] flex items-center justify-center text-black"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-          {/* Category Selection */}
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-              Category
-            </label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl px-4 py-3 text-sm text-white outline-none cursor-pointer"
-            >
-              {CATEGORIES_LIST.map((c) => (
-                <option key={c.id} value={c.id} className="bg-[#1A1A1E] text-white">
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
+            {/* Quick Presets */}
+            <div className="flex gap-2 mb-4">
+              <button
+                type="button"
+                onClick={() => {
+                  const now = new Date();
+                  setDateValue(getLocalDateString(now));
+                  setTimeValue(getLocalTimeString(now));
+                }}
+                className="flex-1 py-2 rounded-xl bg-[#F2F2F7] hover:bg-[#E5E5EA] text-xs font-semibold text-black transition-colors"
+              >
+                Now
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const yest = new Date();
+                  yest.setDate(yest.getDate() - 1);
+                  setDateValue(getLocalDateString(yest));
+                }}
+                className="flex-1 py-2 rounded-xl bg-[#F2F2F7] hover:bg-[#E5E5EA] text-xs font-semibold text-black transition-colors"
+              >
+                Yesterday
+              </button>
+            </div>
 
-          {/* Connected Bank Account & Payment Method */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                Bank Account
-              </label>
-              <div className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3 py-2.5 text-xs text-gray-200 truncate">
-                {bankName || 'Kotak Mahindra Bank'}
+            <div className="grid grid-cols-2 gap-3 mb-5">
+              <div>
+                <label className="block text-[11px] font-semibold text-[#8E8E93] mb-1.5">
+                  Date
+                </label>
+                <input
+                  type="date"
+                  value={dateValue}
+                  onChange={(e) => setDateValue(e.target.value)}
+                  className="w-full bg-[#F2F2F7] rounded-2xl px-3.5 py-3 text-xs font-semibold text-black outline-none border border-black/[0.04]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#8E8E93] mb-1.5">
+                  Time
+                </label>
+                <input
+                  type="time"
+                  value={timeValue}
+                  onChange={(e) => setTimeValue(e.target.value)}
+                  className="w-full bg-[#F2F2F7] rounded-2xl px-3.5 py-3 text-xs font-semibold text-black outline-none border border-black/[0.04]"
+                />
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">
-                Payment Method
-              </label>
-              <select
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl px-3 py-2.5 text-xs text-white outline-none cursor-pointer"
-              >
-                {PAYMENT_METHODS.map((pm) => (
-                  <option key={pm} value={pm} className="bg-[#1A1A1E] text-white">
-                    {pm}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Date */}
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-              Date
-            </label>
-            <input
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl px-4 py-2.5 text-xs text-white outline-none"
-            />
-          </div>
-
-          {/* Notes */}
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">
-              Notes (Optional)
-            </label>
-            <input
-              type="text"
-              placeholder="Add remark or invoice details"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className="w-full bg-[#1A1A1E] border border-white/10 focus:border-[#20D76B] rounded-2xl px-4 py-2.5 text-xs text-white placeholder-gray-500 outline-none"
-            />
-          </div>
-
-          {/* Action Buttons */}
-          <div className="pt-2 flex gap-3">
             <button
               type="button"
-              onClick={onClose}
-              className="flex-1 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 font-semibold text-xs tracking-wide transition-colors"
+              onClick={() => setActiveSheet('none')}
+              className="w-full py-3.5 rounded-2xl bg-[#1C1C1E] hover:bg-[#2C2C2E] text-white text-sm font-semibold transition-all active:scale-[0.98]"
             >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className={`flex-1 py-3.5 rounded-full font-bold text-xs tracking-wide transition-all ${
-                type === 'income'
-                  ? 'bg-[#20D76B] hover:bg-[#1db85b] text-black shadow-glow-green'
-                  : 'bg-white hover:bg-gray-100 text-black shadow-sm'
-              }`}
-            >
-              {editTransaction ? 'Save Changes' : type === 'income' ? 'Add Income' : 'Add Expense'}
+              Done
             </button>
           </div>
-        </form>
-      </div>
+        </div>
+      )}
+
+      {/* Sub-Sheet: Add Note */}
+      {activeSheet === 'note' && (
+        <div
+          className="absolute inset-0 z-20 bg-black/25 backdrop-blur-[2px] flex items-end"
+          onClick={() => setActiveSheet('none')}
+        >
+          <div
+            className="w-full bg-white rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-black/5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4" />
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-base font-bold text-black tracking-tight">Transaction Note</h3>
+              <button
+                type="button"
+                onClick={() => setActiveSheet('none')}
+                className="w-8 h-8 rounded-full bg-[#F2F2F7] flex items-center justify-center text-black"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setNote(draftNote.trim());
+                setActiveSheet('none');
+              }}
+              className="space-y-4"
+            >
+              <input
+                ref={noteInputRef}
+                type="text"
+                placeholder="e.g. Coffee at Starbucks, Uber ride, Salary..."
+                value={draftNote}
+                onChange={(e) => setDraftNote(e.target.value)}
+                className="w-full bg-[#F2F2F7] rounded-2xl px-4 py-3.5 text-sm font-medium text-black placeholder-[#8E8E93] outline-none border border-black/[0.04] focus:border-black/20"
+              />
+
+              <div className="flex gap-2.5">
+                {draftNote && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDraftNote('');
+                      setNote('');
+                      setActiveSheet('none');
+                    }}
+                    className="px-4 py-3.5 rounded-2xl bg-[#F2F2F7] hover:bg-[#E5E5EA] text-black text-xs font-semibold transition-colors"
+                  >
+                    Clear
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="flex-1 py-3.5 rounded-2xl bg-[#1C1C1E] hover:bg-[#2C2C2E] text-white text-sm font-semibold transition-all active:scale-[0.98]"
+                >
+                  Save Note
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
+
+  return <div className={containerClasses}>{screenContent}</div>;
 }

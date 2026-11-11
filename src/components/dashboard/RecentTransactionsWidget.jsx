@@ -1,85 +1,95 @@
 import React from 'react';
-import { ChevronRight, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { ChevronRight, Inbox } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import BrandIcon from '../common/BrandIcon';
-import { formatCurrency } from '../../utils/formatters';
+import TransactionGroupList from '../common/TransactionGroupList';
 
-export default function RecentTransactionsWidget({ onSelectTransaction, onViewAll }) {
-  const { transactions } = useFinance();
+const DASHBOARD_VISIBLE_LIMIT = 25;
 
-  // Show the top 5 transactions for the dashboard view
-  const displayList = transactions.slice(0, 5);
+export default function RecentTransactionsWidget({
+  transactions = [],
+  totalStoredCount = 0,
+  selectedPeriodLabel = 'This Month',
+  hasFilters = false,
+  onSelectTransaction,
+  onViewAll,
+  onResetFilters,
+}) {
+  const { userProfile } = useFinance();
+  const currencySymbol = userProfile?.currencySymbol || '₹';
+
+  const visibleTransactions = transactions.slice(0, DASHBOARD_VISIBLE_LIMIT);
+  const hasMore = transactions.length > DASHBOARD_VISIBLE_LIMIT;
 
   return (
-    <div className="mt-2">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-3 px-1">
-        <h2 className="text-white text-base font-semibold tracking-tight">
-          Recent Transactions
+    <section className="flex flex-col gap-3">
+      {/* Section Header */}
+      <div className="flex items-center justify-between px-0.5">
+        <h2 className="text-[13px] font-semibold text-white tracking-tight">
+          Transactions
         </h2>
-        {transactions.length > 0 && onViewAll && (
-          <button
-            onClick={onViewAll}
-            className="text-xs font-medium text-[#8E8E93] hover:text-[#20D76B] transition-colors flex items-center gap-0.5"
-          >
-            <span>See all</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={onViewAll}
+          className="inline-flex items-center gap-0.5 text-xs font-medium text-[#858585] hover:text-[#00E5A0] transition-colors"
+        >
+          <span>See all</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
       </div>
 
-      {/* Transaction List / Clean Empty State */}
-      <div className="flex flex-col gap-2.5">
-        {displayList.length === 0 ? (
-          <div className="rounded-3xl bg-[#141417] border border-white/[0.08] p-8 text-center flex flex-col items-center justify-center">
-            <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-gray-400 mb-3 border border-white/5">
-              <ArrowDownLeft className="w-5 h-5 text-gray-400" />
-            </div>
-            <p className="text-white text-sm font-semibold mb-1">No transactions yet</p>
-            <p className="text-xs text-[#8E8E93] max-w-xs">
-              Tap <span className="text-white font-medium">Expense</span> or <span className="text-[#20D76B] font-medium">Income</span> above to record your first transaction.
-            </p>
+      {/* Empty States or Date-Grouped Ledger */}
+      {totalStoredCount === 0 ? (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-12 px-6 text-center flex flex-col items-center">
+          <div className="w-11 h-11 rounded-xl bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] mb-3">
+            <Inbox className="w-5 h-5" />
           </div>
-        ) : (
-          displayList.map((tx) => {
-            const isExpense = tx.type === 'expense';
-            const formattedAmount = `${isExpense ? '- ' : '+ '}${formatCurrency(tx.amount)}`;
+          <p className="text-sm font-semibold text-white">No transactions yet</p>
+          <p className="text-xs text-[#858585] mt-1 max-w-[240px]">
+            Tap the + button below to log your first expense or income.
+          </p>
+        </div>
+      ) : transactions.length === 0 ? (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-10 px-6 text-center flex flex-col items-center">
+          <p className="text-sm font-semibold text-white">
+            {hasFilters ? 'No matching transactions' : `No transactions in ${selectedPeriodLabel}`}
+          </p>
+          <p className="text-xs text-[#858585] mt-1">
+            {hasFilters
+              ? 'Try adjusting your search or filter criteria.'
+              : 'Switch period above or add a new entry.'}
+          </p>
+          {hasFilters && onResetFilters && (
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="mt-4 px-4 py-1.5 rounded-xl bg-[#191B1A] border border-[#292B2A] text-xs font-medium text-[#00E5A0] hover:bg-[#191B1A]/80 transition-colors"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] p-4 sm:p-5">
+          <TransactionGroupList
+            transactions={visibleTransactions}
+            currencySymbol={currencySymbol}
+            grouped
+            sortDirection="desc"
+            onSelectTransaction={onSelectTransaction}
+          />
 
-            return (
-              <div
-                key={tx.id}
-                onClick={() => onSelectTransaction(tx)}
-                className="group flex items-center justify-between p-3.5 sm:p-4 rounded-3xl bg-[#141417] hover:bg-[#1a1a1e] border border-white/[0.06] hover:border-white/15 transition-all duration-200 cursor-pointer shadow-sm active:scale-[0.99]"
-              >
-                {/* Left: Brand Icon + Title & Date */}
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <BrandIcon brand={tx.brand} category={tx.category} />
-
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-white text-sm font-semibold tracking-tight truncate group-hover:text-white transition-colors">
-                      {tx.title}
-                    </span>
-                    <span className="text-[#8E8E93] text-xs font-medium mt-0.5 truncate">
-                      {tx.displayDate || tx.date}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right: Amount */}
-                <div className="text-right flex-shrink-0 ml-3">
-                  <span
-                    className={`text-sm sm:text-base font-semibold tracking-tight font-sans ${
-                      isExpense ? 'text-white' : 'text-[#20D76B]'
-                    }`}
-                  >
-                    {formattedAmount}
-                  </span>
-                </div>
-              </div>
-            );
-          })
-        )}
-      </div>
-    </div>
+          {hasMore && (
+            <button
+              type="button"
+              onClick={onViewAll}
+              className="w-full mt-4 pt-3 border-t border-[#292B2A] text-xs font-medium text-[#858585] hover:text-[#00E5A0] transition-colors flex items-center justify-center gap-1"
+            >
+              <span>View all {transactions.length} transactions</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

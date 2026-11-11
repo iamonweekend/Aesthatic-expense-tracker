@@ -25,12 +25,12 @@ export default function TransactionDetailModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-sm bg-[#141417] border border-white/10 rounded-3xl p-6 shadow-2xl relative"
+        className="w-full max-w-sm bg-[#111312] border border-[#292B2A] rounded-3xl p-6 shadow-2xl relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-          <span className="text-xs font-semibold text-[#8E8E93] uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#858585] uppercase tracking-wider">
             Transaction Details
           </span>
           <button
@@ -50,19 +50,19 @@ export default function TransactionDetailModal({
           <div className="mt-1">
             <span
               className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                isExpense ? 'text-white' : 'text-[#20D76B]'
+                isExpense ? 'text-white' : 'text-[#00E5A0]'
               }`}
             >
               {isExpense ? '- ' : '+ '}{formatCurrency(transaction.amount)}
             </span>
           </div>
-          <span className="inline-block mt-1.5 text-[11px] font-semibold text-[#8E8E93] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
+          <span className="inline-block mt-1.5 text-[11px] font-semibold text-[#858585] bg-white/5 px-2.5 py-0.5 rounded-full border border-[#292B2A]">
             {transaction.category} · {transaction.type.toUpperCase()}
           </span>
         </div>
 
         {/* Receipt breakdown */}
-        <div className="rounded-2xl bg-[#1A1A1E] border border-white/5 p-4 space-y-3 text-xs">
+        <div className="rounded-2xl bg-[#191B1A] border border-[#292B2A] p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between text-gray-400">
             <span className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-gray-400" /> Date & Time
@@ -85,13 +85,13 @@ export default function TransactionDetailModal({
           </div>
 
           {transaction.notes && (
-            <div className="pt-2 border-t border-white/5 flex flex-col gap-1">
+            <div className="pt-2 border-t border-[#292B2A] flex flex-col gap-1">
               <span className="text-[11px] text-gray-400">Notes</span>
               <p className="text-xs text-gray-300 italic">{transaction.notes}</p>
             </div>
           )}
 
-          <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-400">
+          <div className="pt-2 border-t border-[#292B2A] flex items-center justify-between text-[11px] text-gray-400">
             <span>Reference ID</span>
             <span className="font-mono text-gray-400">{transaction.id}</span>
           </div>

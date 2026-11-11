@@ -39,22 +39,22 @@ export default function SettingsView() {
       {/* Header */}
       <div className="pt-2">
         <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Settings & Accounts</h1>
-        <p className="text-xs text-[#8E8E93]">Manage bank connection, personal profile and preferences</p>
+        <p className="text-xs text-[#858585]">Manage bank connection, personal profile and preferences</p>
       </div>
 
       {/* Connected Bank Account Management (Primary focus per user instruction) */}
-      <div className="p-5 rounded-3xl bg-[#141417] border border-white/[0.08] relative overflow-hidden">
+      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A] relative overflow-hidden">
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-[#20D76B]/15 border border-[#20D76B]/30 flex items-center justify-center text-[#20D76B]">
+            <div className="w-9 h-9 rounded-full bg-[#00E5A0]/15 border border-[#00E5A0]/30 flex items-center justify-center text-[#00E5A0]">
               <Building2 className="w-4 h-4" />
             </div>
             <div>
               <h3 className="text-sm font-bold text-white tracking-tight">Primary Bank Account</h3>
-              <p className="text-[11px] text-[#8E8E93]">Displayed exclusively on your Dashboard Balance card</p>
+              <p className="text-[11px] text-[#858585]">Displayed exclusively on your Dashboard Balance card</p>
             </div>
           </div>
-          <span className="text-[10px] font-bold text-[#20D76B] bg-[#20D76B]/10 px-2 py-0.5 rounded-full border border-[#20D76B]/20">
+          <span className="text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 px-2 py-0.5 rounded-full border border-[#00E5A0]/20">
             Active
           </span>
         </div>
@@ -70,7 +70,7 @@ export default function SettingsView() {
                 placeholder="e.g. Kotak Mahindra Bank"
                 value={bankNameInput}
                 onChange={(e) => setBankNameInput(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#20D76B]"
+                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
             <div>
@@ -82,19 +82,19 @@ export default function SettingsView() {
                 placeholder="e.g. •••• 4821"
                 value={accountNumberInput}
                 onChange={(e) => setAccountNumberInput(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#20D76B]"
+                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
           </div>
 
           <div className="pt-2 flex justify-between items-center">
-            <span className="text-[11px] text-[#8E8E93] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#20D76B]" />
+            <span className="text-[11px] text-[#858585] flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#00E5A0]" />
               Single account architecture enabled
             </span>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-full bg-[#20D76B] hover:bg-[#1db85b] text-black font-bold text-xs tracking-wide transition-all shadow-glow-green"
+              className="py-2.5 px-4 rounded-full bg-[#00E5A0] hover:bg-[#00c98c] text-black font-bold text-xs tracking-wide transition-all"
             >
               Update Bank Name
             </button>
@@ -103,20 +103,20 @@ export default function SettingsView() {
       </div>
 
       {/* Profile Card */}
-      <div className="p-5 rounded-3xl bg-[#141417] border border-white/[0.08]">
+      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A]">
         <div className="flex items-center gap-4 mb-4">
           <div className="relative">
             <img
               src={userProfile.avatar}
               alt={userProfile.name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-[#20D76B]"
+              className="w-16 h-16 rounded-full object-cover border-2 border-[#00E5A0]"
             />
-            <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#20D76B] border-2 border-black rounded-full" />
+            <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#00E5A0] border-2 border-black rounded-full" />
           </div>
           <div>
             <h3 className="text-base font-bold text-white">{userProfile.name}</h3>
-            <p className="text-xs text-[#8E8E93]">{userProfile.email}</p>
-            <span className="inline-block mt-1 text-[10px] font-semibold text-[#20D76B] bg-[#20D76B]/15 px-2 py-0.5 rounded-full">
+            <p className="text-xs text-[#858585]">{userProfile.email}</p>
+            <span className="inline-block mt-1 text-[10px] font-semibold text-[#00E5A0] bg-[#00E5A0]/15 px-2 py-0.5 rounded-full">
               Apex Tier · Active
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function SettingsView() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#20D76B]"
+                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export default function SettingsView() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#20D76B]"
+                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
           </div>
@@ -149,12 +149,12 @@ export default function SettingsView() {
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full bg-[#1A1A1E] border border-white/10 rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#20D76B] cursor-pointer"
+              className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0] cursor-pointer"
             >
-              <option value="INR" className="bg-[#1A1A1E]">INR (₹) — Indian Rupee (Default)</option>
-              <option value="USD" className="bg-[#1A1A1E]">USD ($) — US Dollar</option>
-              <option value="EUR" className="bg-[#1A1A1E]">EUR (€) — Euro</option>
-              <option value="GBP" className="bg-[#1A1A1E]">GBP (£) — British Pound</option>
+              <option value="INR" className="bg-[#191B1A]">INR (₹) — Indian Rupee (Default)</option>
+              <option value="USD" className="bg-[#191B1A]">USD ($) — US Dollar</option>
+              <option value="EUR" className="bg-[#191B1A]">EUR (€) — Euro</option>
+              <option value="GBP" className="bg-[#191B1A]">GBP (£) — British Pound</option>
             </select>
           </div>
 
@@ -170,9 +170,9 @@ export default function SettingsView() {
       </div>
 
       {/* Data Management */}
-      <div className="p-5 rounded-3xl bg-[#141417] border border-white/[0.08] space-y-3">
+      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A] space-y-3">
         <h3 className="text-sm font-semibold text-white">Data Management</h3>
-        <p className="text-xs text-[#8E8E93]">
+        <p className="text-xs text-[#858585]">
           All transactions are maintained locally with ₹0 initial baseline.
         </p>
 

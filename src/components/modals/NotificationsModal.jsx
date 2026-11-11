@@ -43,18 +43,18 @@ export default function NotificationsModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-sm bg-[#141417] border border-white/10 rounded-3xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto no-scrollbar"
+        className="w-full max-w-sm bg-[#111312] border border-[#292B2A] rounded-3xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#292B2A]">
           <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 text-[#20D76B]" />
+            <Bell className="w-4 h-4 text-[#00E5A0]" />
             <h3 className="text-base font-bold text-white tracking-tight">Notifications</h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+            className="w-8 h-8 rounded-full bg-[#191B1A] hover:bg-[#292B2A] flex items-center justify-center text-[#858585] hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,18 +67,18 @@ export default function NotificationsModal({ isOpen, onClose }) {
               key={n.id}
               className={`p-3.5 rounded-2xl border transition-all ${
                 n.unread
-                  ? 'bg-[#1A1A1E] border-white/10'
-                  : 'bg-white/[0.02] border-white/5 opacity-80'
+                  ? 'bg-[#191B1A] border-[#292B2A]'
+                  : 'bg-[#111312] border-[#292B2A]/60 opacity-80'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${n.unread ? 'bg-[#20D76B]' : 'bg-transparent'}`} />
+                  <span className={`w-2 h-2 rounded-full ${n.unread ? 'bg-[#00E5A0]' : 'bg-transparent'}`} />
                   <h4 className="text-xs font-semibold text-white tracking-tight">{n.title}</h4>
                 </div>
-                <span className="text-[10px] text-gray-400">{n.time}</span>
+                <span className="text-[10px] text-[#858585]">{n.time}</span>
               </div>
-              <p className="text-xs text-gray-300 mt-1 pl-4 leading-relaxed">
+              <p className="text-xs text-[#858585] mt-1 pl-4 leading-relaxed">
                 {n.message}
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function NotificationsModal({ isOpen, onClose }) {
 
         <button
           onClick={onClose}
-          className="w-full mt-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-semibold transition-colors"
+          className="w-full mt-4 py-2.5 rounded-full bg-[#191B1A] border border-[#292B2A] hover:bg-[#292B2A] text-white text-xs font-semibold transition-colors"
         >
           Mark all as read
         </button>

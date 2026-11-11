@@ -1,221 +1,354 @@
-import React, { useState, useMemo } from 'react';
-import { Search, Filter, ArrowUpDown, Plus, ArrowUpRight, ArrowDownLeft, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Search, X, ArrowUpDown, Calendar, RotateCcw, Inbox, Users, ReceiptText } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import BrandIcon from '../common/BrandIcon';
-import { formatCurrency, formatDateTime } from '../../utils/formatters';
-import { CATEGORIES_LIST } from '../../data/initialData';
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../data/initialData';
+import {
+  computePeriodSummary,
+  filterTransactionsByPeriod,
+  formatSignedAmount,
+} from '../../utils/formatters';
+import TransactionGroupList from '../common/TransactionGroupList';
+import PeopleBalancesView from '../people/PeopleBalancesView';
 
-export default function TransactionsView({ onSelectTransaction, onOpenAddTx }) {
-  const { transactions } = useFinance();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedType, setSelectedType] = useState('all'); // 'all', 'expense', 'income'
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [sortBy, setSortBy] = useState('date-desc'); // 'date-desc', 'date-asc', 'amount-desc', 'amount-asc'
+const DATE_FILTER_OPTIONS = [
+  { id: 'all', label: 'All Time' },
+  { id: 'today', label: 'Today' },
+  { id: 'week', label: 'This Week' },
+  { id: 'month', label: 'This Month' },
+  { id: 'year', label: 'This Year' },
+];
 
-  // Filter & Sort logic
+const SORT_OPTIONS = [
+  { id: 'date-desc', label: 'Newest First' },
+  { id: 'date-asc', label: 'Oldest First' },
+  { id: 'amount-desc', label: 'Highest Amount' },
+  { id: 'amount-asc', label: 'Lowest Amount' },
+];
+
+export default function TransactionsView({
+  onSelectTransaction,
+  subTab = 'ledger',
+  onChangeSubTab,
+  selectedPersonId = null,
+  onSelectPerson,
+  onOpenLendBorrow,
+}) {
+  const { transactions, userProfile, peopleWithBalances } = useFinance();
+  const currencySymbol = userProfile?.currencySymbol || '₹';
+
+  const [internalSubTab, setInternalSubTab] = useState('ledger');
+  const activeSubTab = onChangeSubTab ? subTab : internalSubTab;
+  const setActiveSubTab = onChangeSubTab || setInternalSubTab;
+
+  const pendingPeopleCount = useMemo(
+    () => peopleWithBalances.filter((p) => p.summary.status === 'Pending').length,
+    [peopleWithBalances]
+  );
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState('all'); // 'all' | 'expense' | 'income'
+  const [dateFilter, setDateFilter] = useState('all'); // 'all' | 'today' | 'week' | 'month' | 'year'
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('date-desc');
+
+  const categoryOptions = useMemo(() => {
+    const ordered = new Set([
+      ...EXPENSE_CATEGORIES.map((c) => c.id),
+      ...INCOME_CATEGORIES.map((c) => c.id),
+    ]);
+    for (const tx of transactions) {
+      if (tx.category) ordered.add(tx.category);
+    }
+    return ['all', ...Array.from(ordered)];
+  }, [transactions]);
+
   const filteredTransactions = useMemo(() => {
-    return transactions
-      .filter((tx) => {
-        const matchesSearch =
-          tx.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          (tx.notes && tx.notes.toLowerCase().includes(searchTerm.toLowerCase())) ||
-          tx.category.toLowerCase().includes(searchTerm.toLowerCase());
-        
-        const matchesType = selectedType === 'all' || tx.type === selectedType;
-        const matchesCategory = selectedCategory === 'all' || tx.category === selectedCategory;
+    const byDate = filterTransactionsByPeriod(transactions, dateFilter);
+    const q = searchQuery.trim().toLowerCase();
 
-        return matchesSearch && matchesType && matchesCategory;
-      })
-      .sort((a, b) => {
-        if (sortBy === 'date-desc') return new Date(b.date) - new Date(a.date);
-        if (sortBy === 'date-asc') return new Date(a.date) - new Date(b.date);
-        if (sortBy === 'amount-desc') return b.amount - a.amount;
-        if (sortBy === 'amount-asc') return a.amount - b.amount;
-        return 0;
-      });
-  }, [transactions, searchTerm, selectedType, selectedCategory, sortBy]);
+    const filtered = byDate.filter((tx) => {
+      if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
+      if (categoryFilter !== 'all' && tx.category !== categoryFilter) return false;
+      if (q) {
+        const hay = `${tx.title || ''} ${tx.category || ''} ${tx.notes || ''} ${tx.brand || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'amount-desc') {
+      return [...filtered].sort((a, b) => Math.abs(Number(b.amount) || 0) - Math.abs(Number(a.amount) || 0));
+    }
+    if (sortBy === 'amount-asc') {
+      return [...filtered].sort((a, b) => Math.abs(Number(a.amount) || 0) - Math.abs(Number(b.amount) || 0));
+    }
+    return filtered;
+  }, [transactions, dateFilter, searchQuery, typeFilter, categoryFilter, sortBy]);
+
+  const summary = useMemo(
+    () => computePeriodSummary(filteredTransactions),
+    [filteredTransactions]
+  );
+
+  const hasActiveFilters =
+    searchQuery.trim().length > 0 ||
+    typeFilter !== 'all' ||
+    dateFilter !== 'all' ||
+    categoryFilter !== 'all';
+
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setTypeFilter('all');
+    setDateFilter('all');
+    setCategoryFilter('all');
+  };
+
+  const isDateGrouped = sortBy === 'date-desc' || sortBy === 'date-asc';
 
   return (
-    <div className="flex flex-col gap-4 max-w-2xl mx-auto w-full pb-24 md:pb-8">
-      {/* Header */}
-      <div className="flex items-center justify-between pt-2">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Transactions</h1>
-          <p className="text-xs text-[#8E8E93]">History & cashflow records</p>
+    <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
+      {/* Top Section Header + Cashbook / People & Balances Switcher */}
+      <div className="flex flex-col gap-3 pt-1">
+        <div className="flex items-center justify-between px-0.5">
+          <div>
+            <h1 className="text-lg font-bold text-white tracking-tight">
+              {activeSubTab === 'people' ? 'People & Balances' : 'Transactions'}
+            </h1>
+            <p className="text-xs text-[#858585]">
+              {activeSubTab === 'people'
+                ? 'Track money lent, borrowed & repayments'
+                : `${filteredTransactions.length} ${filteredTransactions.length === 1 ? 'entry' : 'entries'}`}
+            </p>
+          </div>
+
+          {activeSubTab === 'ledger' && hasActiveFilters && (
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111312] border border-[#292B2A] text-xs font-medium text-[#00E5A0] hover:bg-[#191B1A] transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Reset
+            </button>
+          )}
         </div>
-        <button
-          onClick={onOpenAddTx}
-          className="flex items-center gap-2 py-2 px-4 rounded-full bg-[#20D76B] hover:bg-[#1db85b] text-black font-bold text-xs shadow-glow-green transition-all"
-        >
-          <Plus className="w-3.5 h-3.5 stroke-[3]" />
-          <span>Add Transaction</span>
-        </button>
+
+        {/* Segmented Sub-Tab Toggle */}
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#111312] border border-[#292B2A]">
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('ledger')}
+            className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              activeSubTab === 'ledger'
+                ? 'bg-[#191B1A] text-white border border-[#292B2A]'
+                : 'text-[#858585] hover:text-white'
+            }`}
+          >
+            <ReceiptText className="w-3.5 h-3.5" />
+            <span>Cashbook</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('people')}
+            className={`py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              activeSubTab === 'people'
+                ? 'bg-[#191B1A] text-[#00E5A0] border border-[#292B2A]'
+                : 'text-[#858585] hover:text-white'
+            }`}
+          >
+            <Users className="w-3.5 h-3.5" />
+            <span>People & Balances</span>
+            {pendingPeopleCount > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-[#00E5A0]/15 text-[#00E5A0] text-[10px] font-bold leading-none">
+                {pendingPeopleCount}
+              </span>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="relative">
-        <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-        <input
-          type="text"
-          placeholder="Search by payee, tag, category..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-[#141417] border border-white/[0.08] focus:border-[#20D76B] rounded-2xl pl-11 pr-10 py-3 text-xs sm:text-sm text-white placeholder-gray-500 outline-none transition-colors"
+      {activeSubTab === 'people' ? (
+        <PeopleBalancesView
+          selectedPersonId={selectedPersonId}
+          onSelectPerson={onSelectPerson}
+          onOpenLendBorrow={onOpenLendBorrow}
         />
-        {searchTerm && (
-          <button
-            onClick={() => setSearchTerm('')}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        )}
-      </div>
+      ) : (
+        <>
 
-      {/* Filters: Type & Categories */}
-      <div className="space-y-2">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          {/* Type Filter Pills */}
-          <button
-            onClick={() => setSelectedType('all')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex-shrink-0 ${
-              selectedType === 'all'
-                ? 'bg-white text-black'
-                : 'bg-[#18181b] text-gray-400 hover:text-white border border-white/5'
-            }`}
-          >
-            All
-          </button>
-          <button
-            onClick={() => setSelectedType('expense')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex-shrink-0 ${
-              selectedType === 'expense'
-                ? 'bg-red-500 text-white'
-                : 'bg-[#18181b] text-gray-400 hover:text-white border border-white/5'
-            }`}
-          >
-            Expenses
-          </button>
-          <button
-            onClick={() => setSelectedType('income')}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex-shrink-0 ${
-              selectedType === 'income'
-                ? 'bg-[#20D76B] text-black'
-                : 'bg-[#18181b] text-gray-400 hover:text-white border border-white/5'
-            }`}
-          >
-            Income
-          </button>
+      {/* Search & Controls Surface */}
+      <div className="rounded-3xl bg-[#111312] border border-[#292B2A] p-4 flex flex-col gap-3">
+        {/* Search Input */}
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#191B1A] border border-[#292B2A] focus-within:border-[#00E5A0]/50 transition-colors">
+          <Search className="w-4 h-4 text-[#858585] flex-shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search title, category or note..."
+            className="w-full bg-transparent text-sm text-white placeholder-[#858585] focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="w-6 h-6 rounded-lg bg-[#111312] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
 
-          {/* Sort Selector */}
-          <div className="ml-auto flex items-center gap-1.5 flex-shrink-0">
-            <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+        {/* Type Toggle */}
+        <div className="grid grid-cols-3 gap-1.5">
+          {[
+            { id: 'all', label: 'All' },
+            { id: 'expense', label: 'Expense' },
+            { id: 'income', label: 'Income' },
+          ].map((opt) => {
+            const active = typeFilter === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setTypeFilter(opt.id)}
+                className={`py-2 rounded-xl text-xs font-medium border transition-colors ${
+                  active
+                    ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
+                    : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Date Period Filter + Sort Select */}
+        <div className="grid grid-cols-2 gap-2">
+          <label className="relative flex items-center bg-[#191B1A] border border-[#292B2A] rounded-xl px-3 py-2 text-xs text-white">
+            <Calendar className="w-3.5 h-3.5 text-[#858585] mr-2 flex-shrink-0" />
             <select
+              aria-label="Filter by date"
+              value={dateFilter}
+              onChange={(e) => setDateFilter(e.target.value)}
+              className="w-full bg-transparent text-xs font-medium text-white focus:outline-none cursor-pointer"
+            >
+              {DATE_FILTER_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id} className="bg-[#111312] text-white">
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="relative flex items-center bg-[#191B1A] border border-[#292B2A] rounded-xl px-3 py-2 text-xs text-white">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#858585] mr-2 flex-shrink-0" />
+            <select
+              aria-label="Sort transactions"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#18181b] border border-white/10 rounded-full px-2.5 py-1 text-[11px] text-gray-300 outline-none cursor-pointer"
+              className="w-full bg-transparent text-xs font-medium text-white focus:outline-none cursor-pointer"
             >
-              <option value="date-desc">Newest First</option>
-              <option value="date-asc">Oldest First</option>
-              <option value="amount-desc">Highest Amount</option>
-              <option value="amount-asc">Lowest Amount</option>
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id} className="bg-[#111312] text-white">
+                  {opt.label}
+                </option>
+              ))}
             </select>
-          </div>
+          </label>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors flex-shrink-0 ${
-              selectedCategory === 'all'
-                ? 'bg-white/20 text-white'
-                : 'text-gray-400 hover:text-gray-200'
+        {/* Category Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          {categoryOptions.map((cat) => {
+            const active = categoryFilter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategoryFilter(cat)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${
+                  active
+                    ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
+                    : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                }`}
+              >
+                {cat === 'all' ? 'All Categories' : cat}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Period / Filter Summary Strip */}
+      {filteredTransactions.length > 0 && (
+        <div className="rounded-2xl bg-[#111312] border border-[#292B2A] px-4 py-3 flex items-center justify-between text-xs tabular-nums">
+          <div className="flex items-center gap-3">
+            <span className="text-[#858585]">
+              In{' '}
+              <span className="text-[#00E5A0] font-semibold">
+                {formatSignedAmount(summary.income, currencySymbol, { showPlus: false })}
+              </span>
+            </span>
+            <span className="text-[#292B2A]">|</span>
+            <span className="text-[#858585]">
+              Out{' '}
+              <span className="text-white font-semibold">
+                {formatSignedAmount(summary.expense, currencySymbol, { showPlus: false })}
+              </span>
+            </span>
+          </div>
+          <span
+            className={`font-semibold ${
+              summary.netTotal >= 0 ? 'text-[#00E5A0]' : 'text-white'
             }`}
           >
-            All Categories
-          </button>
-          {CATEGORIES_LIST.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors flex-shrink-0 ${
-                selectedCategory === cat.id
-                  ? 'bg-[#20D76B]/20 text-[#20D76B] border border-[#20D76B]/30'
-                  : 'text-gray-400 hover:text-gray-200'
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+            {formatSignedAmount(summary.netTotal, currencySymbol)}
+          </span>
         </div>
-      </div>
+      )}
 
-      {/* Transaction Records Feed */}
-      <div className="flex flex-col gap-2.5 mt-2">
-        {filteredTransactions.length === 0 ? (
-          <div className="rounded-3xl bg-[#141417] border border-white/[0.08] p-12 text-center">
-            <p className="text-gray-400 text-sm font-medium">No transactions found matching your filters.</p>
-            <button
-              onClick={() => {
-                setSearchTerm('');
-                setSelectedType('all');
-                setSelectedCategory('all');
-              }}
-              className="mt-3 text-xs text-[#20D76B] font-semibold underline"
-            >
-              Clear filters
-            </button>
+      {/* Transactions List */}
+      {transactions.length === 0 ? (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-12 px-6 text-center flex flex-col items-center">
+          <div className="w-11 h-11 rounded-xl bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] mb-3">
+            <Inbox className="w-5 h-5" />
           </div>
-        ) : (
-          filteredTransactions.map((tx) => {
-            const isExpense = tx.type === 'expense';
-            const formattedAmount = `${isExpense ? '- ' : '+ '}${formatCurrency(tx.amount)}`;
-
-            return (
-              <div
-                key={tx.id}
-                onClick={() => onSelectTransaction(tx)}
-                className="group flex items-center justify-between p-3.5 sm:p-4 rounded-3xl bg-[#141417] hover:bg-[#1a1a1e] border border-white/[0.06] hover:border-white/15 transition-all duration-200 cursor-pointer shadow-sm active:scale-[0.99]"
-              >
-                {/* Left: Brand Icon + Title & Category & Date */}
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <BrandIcon brand={tx.brand} category={tx.category} />
-
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-white text-sm font-semibold tracking-tight truncate group-hover:text-white transition-colors">
-                      {tx.title}
-                    </span>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[#8E8E93] text-xs font-medium truncate">
-                        {tx.displayDate || formatDateTime(tx.date)}
-                      </span>
-                      <span className="text-[10px] text-gray-500">•</span>
-                      <span className="text-[10px] font-medium text-gray-400 bg-white/5 px-1.5 py-0.5 rounded">
-                        {tx.category}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right: Amount & Payment method */}
-                <div className="text-right flex-shrink-0 ml-3">
-                  <span
-                    className={`text-sm sm:text-base font-semibold tracking-tight font-sans block ${
-                      isExpense ? 'text-white' : 'text-[#20D76B]'
-                    }`}
-                  >
-                    {formattedAmount}
-                  </span>
-                  <span className="text-[10px] text-[#8E8E93]">
-                    {tx.paymentMethod || 'UPI'}
-                  </span>
-                </div>
-              </div>
-            );
-          })
+          <p className="text-sm font-semibold text-white">No transactions recorded</p>
+          <p className="text-xs text-[#858585] mt-1 max-w-[240px]">
+            Tap the + button below to add your first expense or income entry.
+          </p>
+        </div>
+      ) : filteredTransactions.length === 0 ? (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-10 px-6 text-center flex flex-col items-center">
+          <p className="text-sm font-semibold text-white">No matching transactions</p>
+          <p className="text-xs text-[#858585] mt-1">
+            Try clearing your search or changing date/category filters.
+          </p>
+          <button
+            type="button"
+            onClick={handleResetFilters}
+            className="mt-4 px-4 py-1.5 rounded-xl bg-[#191B1A] border border-[#292B2A] text-xs font-medium text-[#00E5A0] hover:bg-[#191B1A]/80 transition-colors"
+          >
+            Reset all filters
+          </button>
+        </div>
+      ) : (
+        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] p-4 sm:p-5">
+            <TransactionGroupList
+              transactions={filteredTransactions}
+              currencySymbol={currencySymbol}
+              grouped={isDateGrouped}
+              sortDirection={sortBy === 'date-asc' ? 'asc' : 'desc'}
+              onSelectTransaction={onSelectTransaction}
+            />
+          </div>
         )}
-      </div>
+        </>
+      )}
     </div>
   );
 }

@@ -11,6 +11,7 @@ import SettingsView from './components/views/SettingsView';
 
 // Modals
 import AddTransactionModal from './components/modals/AddTransactionModal';
+import LendBorrowModal from './components/people/LendBorrowModal';
 import TransactionDetailModal from './components/modals/TransactionDetailModal';
 import NotificationsModal from './components/modals/NotificationsModal';
 
@@ -19,12 +20,17 @@ import { Smartphone } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [transactionsSubTab, setTransactionsSubTab] = useState('ledger'); // 'ledger' | 'people'
+  const [selectedPersonId, setSelectedPersonId] = useState(null);
   const [phoneFrameMode, setPhoneFrameMode] = useState(false);
 
   // Modals state
   const [isAddTxOpen, setIsAddTxOpen] = useState(false);
   const [addTxType, setAddTxType] = useState('expense');
   const [editTxData, setEditTxData] = useState(null);
+  const [isLendBorrowOpen, setIsLendBorrowOpen] = useState(false);
+  const [lendBorrowKind, setLendBorrowKind] = useState('lend');
+  const [lendBorrowFromPlus, setLendBorrowFromPlus] = useState(false);
   const [detailTx, setDetailTx] = useState(null);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
@@ -47,6 +53,25 @@ export default function App() {
     setIsAddTxOpen(true);
   };
 
+  const handleOpenLendBorrow = (kind = 'lend', fromPlus = false) => {
+    setIsAddTxOpen(false);
+    setLendBorrowKind(kind);
+    setLendBorrowFromPlus(fromPlus);
+    setIsLendBorrowOpen(true);
+  };
+
+  const handleOpenPeople = () => {
+    setSelectedPersonId(null);
+    setTransactionsSubTab('people');
+    setActiveTab('transactions');
+  };
+
+  const handleOpenPersonDetail = (personId) => {
+    setSelectedPersonId(personId);
+    setTransactionsSubTab('people');
+    setActiveTab('transactions');
+  };
+
   const handleEditTx = (tx) => {
     setEditTxData(tx);
     setAddTxType(tx.type || 'expense');
@@ -54,23 +79,26 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white flex flex-col md:flex-row antialiased selection:bg-[#20D76B] selection:text-black">
+    <div className="min-h-screen bg-[#050706] text-white flex flex-col md:flex-row antialiased selection:bg-[#00E5A0] selection:text-black">
       {/* Toast Notification Provider */}
       <Toast />
 
       {/* Desktop Navigation Sidebar */}
       <DesktopSidebar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={(tab) => {
+          if (tab === 'transactions') setSelectedPersonId(null);
+          setActiveTab(tab);
+        }}
         onOpenAddTx={handleOpenAddGeneric}
       />
 
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top bar for View Switcher on desktop */}
-        <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-white/[0.06] bg-[#0c0c0e]">
-          <div className="flex items-center gap-2 text-xs text-[#8E8E93]">
-            <span className="w-2 h-2 rounded-full bg-[#20D76B] animate-pulse" />
+        <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-[#292B2A] bg-[#050706]">
+          <div className="flex items-center gap-2 text-xs text-[#858585]">
+            <span className="w-2 h-2 rounded-full bg-[#00E5A0] animate-pulse" />
             <span className="font-medium">Apex High-Net-Worth Node</span>
             <span>·</span>
             <span>Local Persistent Ledger</span>
@@ -81,7 +109,7 @@ export default function App() {
               onClick={() => setPhoneFrameMode(!phoneFrameMode)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 phoneFrameMode
-                  ? 'bg-[#20D76B] text-black shadow-glow-green'
+                  ? 'bg-[#00E5A0] text-black'
                   : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'
               }`}
               title="Toggle iPhone Frame View (Reference Mockup)"
@@ -97,7 +125,7 @@ export default function App() {
           
           {phoneFrameMode ? (
             /* Authentic iPhone Device Frame matching reference image */
-            <div className="relative w-full max-w-[390px] rounded-[52px] bg-[#080808] border-[10px] border-[#222225] shadow-[0_25px_70px_rgba(0,0,0,0.9),0_0_35px_rgba(32,215,107,0.12)] p-4 pt-3 overflow-hidden min-h-[820px] transition-all">
+            <div className="relative w-full max-w-[390px] rounded-[52px] bg-[#050706] border-[10px] border-[#191B1A] ring-1 ring-[#292B2A] shadow-[0_25px_70px_rgba(0,0,0,0.9)] p-4 pt-3 overflow-hidden min-h-[820px] transition-all">
               {/* Dynamic Island Mockup */}
               <div className="mx-auto w-28 h-6 bg-black rounded-full mb-3 flex items-center justify-end px-3">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#111113] border border-white/10"></span>
@@ -111,18 +139,40 @@ export default function App() {
                   onOpenExpense={handleOpenExpense}
                   onOpenIncome={handleOpenIncome}
                   onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onViewAllTransactions={() => setActiveTab('transactions')}
+                  onViewAllTransactions={() => {
+                    setTransactionsSubTab('ledger');
+                    setActiveTab('transactions');
+                  }}
+                  onOpenPeople={handleOpenPeople}
+                  onSelectPerson={handleOpenPersonDetail}
                 />
               )}
 
               {activeTab === 'transactions' && (
                 <TransactionsView
+                  subTab={transactionsSubTab}
+                  onChangeSubTab={(tab) => {
+                    setTransactionsSubTab(tab);
+                    if (tab !== 'people') setSelectedPersonId(null);
+                  }}
+                  selectedPersonId={selectedPersonId}
+                  onSelectPerson={setSelectedPersonId}
                   onSelectTransaction={(tx) => setDetailTx(tx)}
                   onOpenAddTx={handleOpenAddGeneric}
+                  onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
                 />
               )}
 
               {activeTab === 'settings' && <SettingsView />}
+
+              <AddTransactionModal
+                isOpen={isAddTxOpen}
+                onClose={() => setIsAddTxOpen(false)}
+                initialType={addTxType}
+                editTransaction={editTxData}
+                isInPhoneFrame={true}
+                onSelectIOU={(kind) => handleOpenLendBorrow(kind, true)}
+              />
             </div>
           ) : (
             /* Full Responsive Layout */
@@ -134,14 +184,27 @@ export default function App() {
                   onOpenExpense={handleOpenExpense}
                   onOpenIncome={handleOpenIncome}
                   onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onViewAllTransactions={() => setActiveTab('transactions')}
+                  onViewAllTransactions={() => {
+                    setTransactionsSubTab('ledger');
+                    setActiveTab('transactions');
+                  }}
+                  onOpenPeople={handleOpenPeople}
+                  onSelectPerson={handleOpenPersonDetail}
                 />
               )}
 
               {activeTab === 'transactions' && (
                 <TransactionsView
+                  subTab={transactionsSubTab}
+                  onChangeSubTab={(tab) => {
+                    setTransactionsSubTab(tab);
+                    if (tab !== 'people') setSelectedPersonId(null);
+                  }}
+                  selectedPersonId={selectedPersonId}
+                  onSelectPerson={setSelectedPersonId}
                   onSelectTransaction={(tx) => setDetailTx(tx)}
                   onOpenAddTx={handleOpenAddGeneric}
+                  onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
                 />
               )}
 
@@ -152,18 +215,46 @@ export default function App() {
       </main>
 
       {/* Floating Bottom Nav for Mobile Screens */}
-      <MobileBottomNav
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        onOpenAddTx={handleOpenAddGeneric}
-      />
+      {!isAddTxOpen && !isLendBorrowOpen && (
+        <MobileBottomNav
+          activeTab={activeTab}
+          onSelectTab={(tab) => {
+            if (tab === 'transactions') {
+              setSelectedPersonId(null);
+            }
+            setActiveTab(tab);
+          }}
+          onOpenAddTx={handleOpenAddGeneric}
+        />
+      )}
 
       {/* Modals */}
-      <AddTransactionModal
-        isOpen={isAddTxOpen}
-        onClose={() => setIsAddTxOpen(false)}
-        initialType={addTxType}
-        editTransaction={editTxData}
+      {!phoneFrameMode && (
+        <AddTransactionModal
+          isOpen={isAddTxOpen}
+          onClose={() => setIsAddTxOpen(false)}
+          initialType={addTxType}
+          editTransaction={editTxData}
+          isInPhoneFrame={false}
+          onSelectIOU={(kind) => handleOpenLendBorrow(kind, true)}
+        />
+      )}
+
+      <LendBorrowModal
+        isOpen={isLendBorrowOpen}
+        onClose={() => setIsLendBorrowOpen(false)}
+        initialKind={lendBorrowKind}
+        defaultPersonId={selectedPersonId || ''}
+        onSwitchToCashbook={
+          lendBorrowFromPlus
+            ? (cashType) => {
+                setIsLendBorrowOpen(false);
+                setEditTxData(null);
+                setAddTxType(cashType);
+                setIsAddTxOpen(true);
+              }
+            : undefined
+        }
       />
 
       <TransactionDetailModal

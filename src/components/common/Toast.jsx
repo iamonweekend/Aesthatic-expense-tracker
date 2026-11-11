@@ -11,8 +11,8 @@ export default function Toast() {
     <div className="fixed top-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
       {toasts.map((toast) => {
         let Icon = CheckCircle2;
-        let iconColor = 'text-[#20D76B]';
-        let borderColor = 'border-[#20D76B]/30';
+        let iconColor = 'text-[#00E5A0]';
+        let borderColor = 'border-[#00E5A0]/30';
 
         if (toast.type === 'error' || toast.type === 'danger') {
           Icon = AlertCircle;
@@ -27,7 +27,7 @@ export default function Toast() {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#151518]/95 backdrop-blur-md border ${borderColor} shadow-2xl text-sm transition-all duration-300 animate-in fade-in slide-in-from-top-4`}
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#111312]/95 backdrop-blur-md border ${borderColor} shadow-2xl text-sm transition-all duration-300 animate-in fade-in slide-in-from-top-4`}
           >
             <div className="flex items-center gap-2.5">
               <Icon className={`w-4 h-4 ${iconColor} flex-shrink-0`} />
