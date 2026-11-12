@@ -62,7 +62,7 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
 
       <span
         className={`text-[14px] font-semibold tabular-nums flex-shrink-0 ${
-          isIncome ? 'text-[#00E5A0]' : 'text-white'
+          isIncome ? 'text-white' : 'text-white'
         }`}
       >
         {formatSignedAmount(signedVal, currencySymbol)}
@@ -143,7 +143,7 @@ export default function TransactionGroupList({
             </span>
             <span
               className={`text-[12px] font-semibold tabular-nums ${
-                group.netTotal > 0 ? 'text-[#00E5A0]' : 'text-[#858585]'
+                group.netTotal > 0 ? 'text-white' : 'text-[#858585]'
               }`}
             >
               {formatSignedAmount(group.netTotal, currencySymbol, { showPlus: group.netTotal > 0 })}

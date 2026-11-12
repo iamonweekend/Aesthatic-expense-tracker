@@ -11,8 +11,8 @@ export default function Toast() {
     <div className="fixed top-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
       {toasts.map((toast) => {
         let Icon = CheckCircle2;
-        let iconColor = 'text-[#00E5A0]';
-        let borderColor = 'border-[#00E5A0]/30';
+        let iconColor = 'text-white';
+        let borderColor = 'border-white/20';
 
         if (toast.type === 'error' || toast.type === 'danger') {
           Icon = AlertCircle;

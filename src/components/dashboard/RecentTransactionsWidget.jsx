@@ -48,7 +48,7 @@ export default function RecentTransactionsWidget({
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-4 px-4 py-1.5 rounded-xl bg-[#171815] border border-[#242424] text-xs font-medium text-[#00E5A0] hover:bg-[#171815]/80 transition-colors"
+              className="mt-4 px-4 py-1.5 rounded-xl bg-[#171815] border border-[#242424] text-xs font-medium text-white hover:bg-[#171815]/80 transition-colors"
             >
               Clear filters
             </button>

@@ -16,7 +16,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-[#00E5A0]">
+          <div className="w-7 h-7 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-white">
             <Users className="w-3.5 h-3.5" />
           </div>
           <h2 className="text-[13px] font-semibold text-white tracking-tight">
@@ -27,7 +27,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
         <button
           type="button"
           onClick={onOpenPeople}
-          className="inline-flex items-center gap-0.5 text-xs font-medium text-[#858585] hover:text-[#00E5A0] transition-colors"
+          className="inline-flex items-center gap-0.5 text-xs font-medium text-[#858585] hover:text-white transition-colors"
         >
           <span>Manage</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -38,7 +38,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
       <div className="grid grid-cols-3 gap-2 tabular-nums">
         <div className="rounded-2xl bg-[#171815] border border-[#242424] px-3 py-2.5">
           <p className="text-[10px] text-[#858585]">They Owe</p>
-          <p className="text-xs sm:text-sm font-bold text-[#00E5A0] mt-0.5 truncate">
+          <p className="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">
             {formatSignedAmount(iouMetrics.outstandingReceivables, '₹', { showPlus: false })}
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
           <p className="text-[10px] text-[#858585]">Net</p>
           <p
             className={`text-xs sm:text-sm font-bold mt-0.5 truncate ${
-              iouMetrics.netOutstanding >= 0 ? 'text-[#00E5A0]' : 'text-[#FF9F0A]'
+              iouMetrics.netOutstanding >= 0 ? 'text-white' : 'text-[#FF9F0A]'
             }`}
           >
             {formatSignedAmount(iouMetrics.netOutstanding, '₹')}
@@ -76,7 +76,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
               </span>
               <span
                 className={`text-[11px] font-semibold tabular-nums ${
-                  p.summary.netOutstanding >= 0 ? 'text-[#00E5A0]' : 'text-[#FF9F0A]'
+                  p.summary.netOutstanding >= 0 ? 'text-white' : 'text-[#FF9F0A]'
                 }`}
               >
                 {formatSignedAmount(p.summary.netOutstanding, '₹')}

@@ -15,10 +15,10 @@ export default {
           card2: '#171815',
           border: '#242424',
           'border-light': '#242424',
-          green: '#00E5A0',
-          'green-light': '#00E5A0',
-          'green-glow': 'rgba(0, 229, 160, 0.16)',
-          'green-glow-strong': 'rgba(0, 229, 160, 0.35)',
+          green: '#FFFFFF',
+          'green-light': '#FFFFFF',
+          'green-glow': 'rgba(255, 255, 255, 0.12)',
+          'green-glow-strong': 'rgba(255, 255, 255, 0.25)',
           muted: '#858585',
           subtext: '#858585',
           danger: '#FF453A',
@@ -37,7 +37,7 @@ export default {
       },
       boxShadow: {
         'card': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
-        'glow-green': '0 0 20px -3px rgba(0, 229, 160, 0.3)',
+        'glow-green': '0 0 20px -3px rgba(255, 255, 255, 0.14)',
         'inner-glow': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.08)',
       }
     },

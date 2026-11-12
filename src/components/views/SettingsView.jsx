@@ -46,7 +46,7 @@ export default function SettingsView() {
       <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424] relative overflow-hidden">
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-[#00E5A0]/15 border border-[#00E5A0]/30 flex items-center justify-center text-[#00E5A0]">
+            <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
               <Building2 className="w-4 h-4" />
             </div>
             <div>
@@ -54,7 +54,7 @@ export default function SettingsView() {
               <p className="text-[11px] text-[#858585]">Displayed exclusively on your Dashboard Balance card</p>
             </div>
           </div>
-          <span className="text-[10px] font-bold text-[#00E5A0] bg-[#00E5A0]/10 px-2 py-0.5 rounded-full border border-[#00E5A0]/20">
+          <span className="text-[10px] font-bold text-white bg-white/[0.07] px-2 py-0.5 rounded-full border border-white/15">
             Active
           </span>
         </div>
@@ -70,7 +70,7 @@ export default function SettingsView() {
                 placeholder="e.g. Kotak Mahindra Bank"
                 value={bankNameInput}
                 onChange={(e) => setBankNameInput(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
               />
             </div>
             <div>
@@ -82,19 +82,19 @@ export default function SettingsView() {
                 placeholder="e.g. •••• 4821"
                 value={accountNumberInput}
                 onChange={(e) => setAccountNumberInput(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
               />
             </div>
           </div>
 
           <div className="pt-2 flex justify-between items-center">
             <span className="text-[11px] text-[#858585] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#00E5A0]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-white" />
               Single account architecture enabled
             </span>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-full bg-[#00E5A0] hover:bg-[#00c98c] text-black font-bold text-xs tracking-wide transition-all"
+              className="py-2.5 px-4 rounded-full bg-white hover:bg-[#E5E5E5] text-black font-bold text-xs tracking-wide transition-all"
             >
               Update Bank Name
             </button>
@@ -109,14 +109,14 @@ export default function SettingsView() {
             <img
               src={userProfile.avatar}
               alt={userProfile.name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-[#00E5A0]"
+              className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
             />
-            <span className="absolute bottom-0 right-0 w-4 h-4 bg-[#00E5A0] border-2 border-black rounded-full" />
+            <span className="absolute bottom-0 right-0 w-4 h-4 bg-white border-2 border-black rounded-full" />
           </div>
           <div>
             <h3 className="text-base font-bold text-white">{userProfile.name}</h3>
             <p className="text-xs text-[#858585]">{userProfile.email}</p>
-            <span className="inline-block mt-1 text-[10px] font-semibold text-[#00E5A0] bg-[#00E5A0]/15 px-2 py-0.5 rounded-full">
+            <span className="inline-block mt-1 text-[10px] font-semibold text-white bg-white/10 px-2 py-0.5 rounded-full">
               Apex Tier · Active
             </span>
           </div>
@@ -130,7 +130,7 @@ export default function SettingsView() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export default function SettingsView() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
               />
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function SettingsView() {
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0] cursor-pointer"
+              className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40 cursor-pointer"
             >
               <option value="INR" className="bg-[#171815]">INR (₹) — Indian Rupee (Default)</option>
               <option value="USD" className="bg-[#171815]">USD ($) — US Dollar</option>

@@ -176,7 +176,7 @@ export default function RepaymentModal({
               }}
               className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 isReceived
-                  ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
+                  ? 'bg-white/10 border-white/30 text-white'
                   : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
               }`}
             >
@@ -219,7 +219,7 @@ export default function RepaymentModal({
                   setAmount(String(maxOutstanding));
                   setError('');
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[#00E5A0]/15 border border-[#00E5A0]/30 text-[11px] font-semibold text-[#00E5A0] hover:bg-[#00E5A0]/20 transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[11px] font-semibold text-white hover:bg-white/15 transition-colors"
               >
                 Full Balance
               </button>
@@ -235,7 +235,7 @@ export default function RepaymentModal({
               className={`flex items-center gap-2 rounded-2xl bg-[#171815] border px-4 py-3 transition-colors ${
                 exceedsLimit
                   ? 'border-[#FF453A]'
-                  : 'border-[#242424] focus-within:border-[#00E5A0]/60'
+                  : 'border-[#242424] focus-within:border-white/40'
               }`}
             >
               <span className="text-xl font-bold text-[#858585]">₹</span>
@@ -266,7 +266,7 @@ export default function RepaymentModal({
                   <span className="text-[#858585]">Remaining after repayment</span>
                   <span
                     className={`font-semibold ${
-                      projectedRemaining === 0 ? 'text-[#00E5A0]' : 'text-white'
+                      projectedRemaining === 0 ? 'text-white' : 'text-white'
                     }`}
                   >
                     {formatSignedAmount(projectedRemaining, '₹', { showPlus: false })}
@@ -288,7 +288,7 @@ export default function RepaymentModal({
                 type="date"
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
             <div>
@@ -300,7 +300,7 @@ export default function RepaymentModal({
                 type="time"
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
           </div>
@@ -316,7 +316,7 @@ export default function RepaymentModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Partial UPI settlement..."
-              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
             />
           </div>
 
@@ -333,7 +333,7 @@ export default function RepaymentModal({
             <button
               type="submit"
               disabled={exceedsLimit || maxOutstanding <= 0}
-              className="flex-1 py-3 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98c] disabled:opacity-40 disabled:cursor-not-allowed text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 py-3 rounded-2xl bg-white hover:bg-[#E5E5E5] disabled:opacity-40 disabled:cursor-not-allowed text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
             >
               <Check className="w-4 h-4 stroke-[2.5]" />
               <span>{editRecord ? 'Update Repayment' : 'Save Repayment'}</span>

@@ -84,7 +84,7 @@ export default function PeopleBalancesView({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <div className="rounded-2xl bg-[#10110E] border border-[#242424] p-4">
           <p className="text-[11px] font-medium text-[#858585]">Total Lent</p>
-          <p className="text-xl font-bold text-[#00E5A0] tabular-nums mt-1">
+          <p className="text-xl font-bold text-white tabular-nums mt-1">
             {formatSignedAmount(iouMetrics.outstandingReceivables, '₹', { showPlus: false })}
           </p>
           <p className="text-[11px] text-[#858585] mt-1 tabular-nums">
@@ -108,7 +108,7 @@ export default function PeopleBalancesView({
           <p className="text-[11px] font-medium text-[#858585]">Net Outstanding</p>
           <p
             className={`text-xl font-bold tabular-nums mt-1 ${
-              iouMetrics.netOutstanding >= 0 ? 'text-[#00E5A0]' : 'text-[#FF9F0A]'
+              iouMetrics.netOutstanding >= 0 ? 'text-white' : 'text-[#FF9F0A]'
             }`}
           >
             {formatSignedAmount(iouMetrics.netOutstanding, '₹')}
@@ -125,7 +125,7 @@ export default function PeopleBalancesView({
           <button
             type="button"
             onClick={() => onOpenLendBorrow?.('lend')}
-            className="flex-1 py-2.5 px-3 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98c] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+            className="flex-1 py-2.5 px-3 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
           >
             <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Lend / Borrow</span>
@@ -135,13 +135,13 @@ export default function PeopleBalancesView({
             onClick={() => setPersonModalState({ open: true, editPerson: null })}
             className="py-2.5 px-3.5 rounded-2xl bg-[#171815] hover:bg-[#171815]/80 border border-[#242424] text-xs font-semibold text-white flex items-center gap-1.5 transition-colors"
           >
-            <UserPlus className="w-3.5 h-3.5 text-[#00E5A0]" />
+            <UserPlus className="w-3.5 h-3.5 text-white" />
             <span>Add Person</span>
           </button>
         </div>
 
         {/* Search People */}
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#171815] border border-[#242424] focus-within:border-[#00E5A0]/50 transition-colors">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#171815] border border-[#242424] focus-within:border-white/40 transition-colors">
           <Search className="w-4 h-4 text-[#858585] flex-shrink-0" />
           <input
             type="text"
@@ -173,7 +173,7 @@ export default function PeopleBalancesView({
                 onClick={() => setFilterTab(tab.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${
                   active
-                    ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
+                    ? 'bg-white/10 border-white/30 text-white'
                     : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
                 }`}
               >
@@ -197,7 +197,7 @@ export default function PeopleBalancesView({
           <button
             type="button"
             onClick={() => onOpenLendBorrow?.('lend')}
-            className="mt-4 px-4 py-2 rounded-xl bg-[#00E5A0] text-black text-xs font-bold hover:bg-[#00c98c] transition-colors"
+            className="mt-4 px-4 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-[#E5E5E5] transition-colors"
           >
             Record First Lend / Borrow
           </button>
@@ -252,7 +252,7 @@ export default function PeopleBalancesView({
                           className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 ${
                             s.status === 'Pending'
                               ? 'bg-[#FF9F0A]/15 text-[#FF9F0A] border-[#FF9F0A]/25'
-                              : 'bg-[#00E5A0]/15 text-[#00E5A0] border-[#00E5A0]/25'
+                              : 'bg-white/10 text-white border-white/20'
                           }`}
                         >
                           {s.isSettledExplicit ? 'Settled ✓' : s.status}
@@ -270,7 +270,7 @@ export default function PeopleBalancesView({
                     <p
                       className={`text-sm font-bold tabular-nums ${
                         s.netOutstanding > 0
-                          ? 'text-[#00E5A0]'
+                          ? 'text-white'
                           : s.netOutstanding < 0
                             ? 'text-[#FF9F0A]'
                             : 'text-[#858585]'
@@ -302,7 +302,7 @@ export default function PeopleBalancesView({
                       <button
                         type="button"
                         onClick={() => setRepayPerson(person)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#00E5A0]/15 border border-[#00E5A0]/30 text-[11px] font-semibold text-[#00E5A0] hover:bg-[#00E5A0]/25 flex items-center gap-1 transition-colors"
+                        className="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[11px] font-semibold text-white hover:bg-white/20 flex items-center gap-1 transition-colors"
                       >
                         <Coins className="w-3 h-3" />
                         <span>Repay</span>
@@ -313,7 +313,7 @@ export default function PeopleBalancesView({
                       <button
                         type="button"
                         onClick={() => markPersonSettled(person.id)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#00E5A0] hover:bg-[#00c98c] text-black text-[11px] font-bold flex items-center gap-1 transition-colors"
+                        className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#E5E5E5] text-black text-[11px] font-bold flex items-center gap-1 transition-colors"
                       >
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Mark as Settled</span>

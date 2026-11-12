@@ -309,7 +309,7 @@ export default function AddTransactionModal({
   // border    = #242424
   // text-pri  = #FFFFFF
   // text-sec  = #858585
-  // accent    = #00E5A0
+  // accent    = #FFFFFF
   // ─────────────────────────────────────────────────────────────────────────
 
   const containerClasses = isInPhoneFrame
@@ -376,7 +376,7 @@ export default function AddTransactionModal({
           title={isTransfer ? 'Bank Transfer Active' : 'Mark as Bank Transfer'}
           className={`w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 border ${
             isTransfer
-              ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
+              ? 'bg-white/10 border-white/30 text-white'
               : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
           }`}
         >
@@ -392,7 +392,7 @@ export default function AddTransactionModal({
             onClick={() => onSelectIOU('lend')}
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[12px] font-semibold text-white transition-all active:scale-95"
           >
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5A0]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-white" />
             <span>Lend Money</span>
           </button>
           <button
@@ -409,7 +409,7 @@ export default function AddTransactionModal({
       {/* ── 2. Amount Display ─────────────────────────────────────────────── */}
       <div className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">
         {isTransfer && (
-          <span className="mb-2 px-3 py-0.5 rounded-full bg-[#00E5A0]/15 text-[#00E5A0] text-[11px] font-semibold tracking-wide border border-[#00E5A0]/30">
+          <span className="mb-2 px-3 py-0.5 rounded-full bg-white/10 text-white text-[11px] font-semibold tracking-wide border border-white/20">
             Bank Transfer
           </span>
         )}
@@ -452,7 +452,7 @@ export default function AddTransactionModal({
           className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[#858585] text-xs font-medium transition-all active:scale-95 max-w-[80%]"
         >
           <FileText className="w-3.5 h-3.5 text-[#858585] flex-shrink-0" />
-          <span className={`truncate ${note ? 'text-[#00E5A0] font-semibold' : ''}`}>
+          <span className={`truncate ${note ? 'text-white font-semibold' : ''}`}>
             {note || 'Add Note'}
           </span>
         </button>
@@ -504,7 +504,7 @@ export default function AddTransactionModal({
             type="button"
             onClick={handleConfirm}
             aria-label="Confirm and Save Transaction"
-            className="h-[56px] sm:h-[62px] rounded-2xl bg-[#00E5A0] hover:bg-[#00c98e] active:scale-[0.96] flex items-center justify-center shadow-[0_6px_24px_rgba(0,229,160,0.25)] transition-all duration-100 select-none"
+            className="h-[56px] sm:h-[62px] rounded-2xl bg-white hover:bg-[#E5E5E5] active:scale-[0.96] flex items-center justify-center shadow-[0_6px_24px_rgba(255,255,255,0.12)] transition-all duration-100 select-none"
           >
             <Check className="w-6 h-6 text-black stroke-[2.5]" />
           </button>
@@ -549,24 +549,24 @@ export default function AddTransactionModal({
                     }}
                     className={`flex items-center justify-between p-3 rounded-2xl border transition-all active:scale-[0.97] ${
                       isSelected
-                        ? 'bg-[#00E5A0]/15 text-white border-[#00E5A0]/40'
+                        ? 'bg-white/10 text-white border-white/30'
                         : 'bg-[#171815] hover:bg-[#242424] text-white border-[#242424]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                          isSelected ? 'bg-[#00E5A0]/20' : 'bg-[#10110E]'
+                          isSelected ? 'bg-white/15' : 'bg-[#10110E]'
                         }`}
                       >
                         <Icon
                           className="w-4 h-4"
-                          style={{ color: isSelected ? '#00E5A0' : cat.color }}
+                          style={{ color: isSelected ? '#FFFFFF' : cat.color }}
                         />
                       </div>
                       <span className="text-xs font-semibold truncate">{cat.label}</span>
                     </div>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#00E5A0] flex-shrink-0" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />}
                   </button>
                 );
               })}
@@ -630,7 +630,7 @@ export default function AddTransactionModal({
                   type="date"
                   value={dateValue}
                   onChange={(e) => setDateValue(e.target.value)}
-                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
+                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-white/40 [color-scheme:dark]"
                 />
               </div>
               <div>
@@ -639,7 +639,7 @@ export default function AddTransactionModal({
                   type="time"
                   value={timeValue}
                   onChange={(e) => setTimeValue(e.target.value)}
-                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
+                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-white/40 [color-scheme:dark]"
                 />
               </div>
             </div>
@@ -647,7 +647,7 @@ export default function AddTransactionModal({
             <button
               type="button"
               onClick={() => setActiveSheet('none')}
-              className="w-full py-3.5 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98e] text-black text-sm font-semibold transition-all active:scale-[0.98]"
+              className="w-full py-3.5 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black text-sm font-semibold transition-all active:scale-[0.98]"
             >
               Done
             </button>
@@ -691,7 +691,7 @@ export default function AddTransactionModal({
                 placeholder="e.g. Coffee at Starbucks, Uber ride, Salary..."
                 value={draftNote}
                 onChange={(e) => setDraftNote(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-4 py-3.5 text-sm font-medium text-white placeholder-[#858585] outline-none focus:border-[#00E5A0]/50 transition-colors"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-4 py-3.5 text-sm font-medium text-white placeholder-[#858585] outline-none focus:border-white/40 transition-colors"
               />
 
               <div className="flex gap-2.5">
@@ -710,7 +710,7 @@ export default function AddTransactionModal({
                 )}
                 <button
                   type="submit"
-                  className="flex-1 py-3.5 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98e] text-black text-sm font-semibold transition-all active:scale-[0.98]"
+                  className="flex-1 py-3.5 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black text-sm font-semibold transition-all active:scale-[0.98]"
                 >
                   Save Note
                 </button>

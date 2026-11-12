@@ -48,21 +48,21 @@ export default function BalanceCard({
     const hasIncome = income > 0;
     const spentRatioOfIncome = hasIncome ? Math.min(100, Math.round((expense / income) * 100)) : 0;
 
-    // Bar segments using subtle #00E5A0 and dark grey #242424 / #333333 tones
+    // Bar segments using subtle #FFFFFF and dark grey #242424 / #333333 tones
     let segments = [];
     if (expense > 0) {
       if (hasIncome && expense < income) {
-        // Portion spent in #00E5A0, remainder in dark track
+        // Portion spent in #FFFFFF, remainder in dark track
         segments = [
           {
             key: 'spent',
             pct: Math.max(4, (expense / income) * 100),
-            colorClass: 'bg-[#00E5A0]',
+            colorClass: 'bg-white',
           },
         ];
       } else {
         // Show top spending category proportions across the bar
-        const segmentShades = ['bg-[#00E5A0]', 'bg-[#00E5A0]/45', 'bg-[#333333]', 'bg-[#242424]'];
+        const segmentShades = ['bg-white', 'bg-white/45', 'bg-[#333333]', 'bg-[#242424]'];
         const top = sortedCats.slice(0, 3);
         const othersSum = sortedCats.slice(3).reduce((acc, item) => acc + item.value, 0);
         const combined = othersSum > 0 ? [...top, { name: 'Other', value: othersSum }] : top;
@@ -98,7 +98,7 @@ export default function BalanceCard({
             </span>
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isPositiveOrZero ? 'bg-[#00E5A0]' : 'bg-[#858585]'
+                isPositiveOrZero ? 'bg-white' : 'bg-[#858585]'
               }`}
             />
           </div>
@@ -125,7 +125,7 @@ export default function BalanceCard({
             <span>{currentPeriodLabel}</span>
             <ChevronDown
               className={`w-3.5 h-3.5 text-[#858585] transition-transform duration-150 ${
-                dropdownOpen ? 'rotate-180 text-[#00E5A0]' : ''
+                dropdownOpen ? 'rotate-180 text-white' : ''
               }`}
             />
           </button>
@@ -150,12 +150,12 @@ export default function BalanceCard({
                     }}
                     className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between transition-colors ${
                       isSelected
-                        ? 'bg-[#10110E] text-[#00E5A0]'
+                        ? 'bg-[#10110E] text-white'
                         : 'text-[#858585] hover:text-white hover:bg-[#10110E]/60'
                     }`}
                   >
                     <span>{option.label}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#00E5A0]" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-white" />}
                   </button>
                 );
               })}
@@ -169,7 +169,7 @@ export default function BalanceCard({
         <div className="flex items-baseline gap-2.5">
           <h1
             className={`text-[36px] sm:text-[40px] font-bold tracking-tight tabular-nums leading-none ${
-              isPositiveOrZero ? 'text-[#00E5A0]' : 'text-white'
+              isPositiveOrZero ? 'text-white' : 'text-white'
             }`}
           >
             {formatSignedAmount(cashBalance, currencySymbol)}
@@ -178,7 +178,7 @@ export default function BalanceCard({
 
         <div className="flex items-center flex-wrap gap-x-4 gap-y-1 mt-2.5 text-[11px] text-[#858585] tabular-nums">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
             In {formatSignedAmount(summary.income, currencySymbol, { showPlus: false })}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -224,7 +224,7 @@ export default function BalanceCard({
                 <span key={cat.name} className="inline-flex items-center gap-1.5 truncate">
                   <span
                     className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                      idx === 0 ? 'bg-[#00E5A0]' : 'bg-[#858585]'
+                      idx === 0 ? 'bg-white' : 'bg-[#858585]'
                     }`}
                   />
                   <span className="truncate">

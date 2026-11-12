@@ -78,7 +78,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex flex-col md:flex-row antialiased selection:bg-[#00E5A0] selection:text-black">
+    <div className="min-h-screen bg-[#000000] text-white flex flex-col md:flex-row antialiased selection:bg-white selection:text-black">
       {/* Toast Notification Provider */}
       <Toast />
 
@@ -97,7 +97,7 @@ export default function App() {
         {/* Top bar for View Switcher on desktop */}
         <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-[#242424] bg-[#000000]">
           <div className="flex items-center gap-2 text-xs text-[#858585]">
-            <span className="w-2 h-2 rounded-full bg-[#00E5A0] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
             <span className="font-medium">Apex High-Net-Worth Node</span>
             <span>·</span>
             <span>Local Persistent Ledger</span>
@@ -108,7 +108,7 @@ export default function App() {
               onClick={() => setPhoneFrameMode(!phoneFrameMode)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
                 phoneFrameMode
-                  ? 'bg-[#00E5A0] text-black'
+                  ? 'bg-white text-black'
                   : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'
               }`}
               title="Toggle iPhone Frame View (Reference Mockup)"

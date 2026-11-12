@@ -56,7 +56,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
       >
         <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-[#00E5A0]/15 border border-[#00E5A0]/25 flex items-center justify-center text-[#00E5A0]">
+            <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
               <UserPlus className="w-4 h-4" />
             </div>
             <h3 className="text-sm font-bold text-white tracking-tight">
@@ -87,7 +87,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
                 setError('');
               }}
               placeholder="e.g. Rohan Sharma"
-              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Roommate, Office, Friend"
-              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
             />
           </div>
 
@@ -116,7 +116,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
             </button>
             <button
               type="submit"
-              className="flex-1 py-2.5 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98c] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+              className="flex-1 py-2.5 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
             >
               <Check className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>{editPerson ? 'Save Changes' : 'Add Person'}</span>

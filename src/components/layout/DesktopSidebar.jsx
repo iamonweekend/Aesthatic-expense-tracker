@@ -23,12 +23,12 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
         {/* Brand Header */}
         <div className="flex items-center justify-between px-2 mb-8">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#00E5A0] flex items-center justify-center font-black text-black text-sm">
+            <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center font-black text-black text-sm">
               A
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
-                APEX <span className="w-1.5 h-1.5 rounded-full bg-[#00E5A0]" />
+                APEX <span className="w-1.5 h-1.5 rounded-full bg-white" />
               </span>
               <span className="text-[10px] text-[#858585] uppercase font-bold tracking-wider">
                 {bankName || 'Kotak Mahindra Bank'}
@@ -40,7 +40,7 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
         {/* Primary CTA */}
         <button
           onClick={onOpenAddTx}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-[#00E5A0] hover:bg-[#00c98c] text-black font-bold text-xs tracking-wide mb-6 transition-all transform active:scale-95"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black font-bold text-xs tracking-wide mb-6 transition-all transform active:scale-95"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
           <span>New Transaction</span>
@@ -62,7 +62,7 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
                     : 'text-[#858585] hover:text-white hover:bg-[#171815]'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${isActive ? 'text-[#00E5A0]' : 'text-[#858585]'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-[#858585]'}`} />
                 <span>{link.label}</span>
               </button>
             );
@@ -82,11 +82,11 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
               alt={userProfile.name}
               className="w-9 h-9 rounded-full object-cover border border-white/20"
             />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#00E5A0] border border-black rounded-full" />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-white border border-black rounded-full" />
           </div>
           <div className="flex flex-col min-w-0">
             <span className="text-xs font-semibold text-white truncate">{userProfile.name}</span>
-            <span className="text-[10px] text-[#00E5A0] truncate font-medium">{bankName}</span>
+            <span className="text-[10px] text-white truncate font-medium">{bankName}</span>
           </div>
         </div>
       </div>

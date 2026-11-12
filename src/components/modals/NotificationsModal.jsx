@@ -49,7 +49,7 @@ export default function NotificationsModal({ isOpen, onClose }) {
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2">
-            <Bell className="w-4 h-4 text-[#00E5A0]" />
+            <Bell className="w-4 h-4 text-white" />
             <h3 className="text-base font-bold text-white tracking-tight">Notifications</h3>
           </div>
           <button
@@ -73,7 +73,7 @@ export default function NotificationsModal({ isOpen, onClose }) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${n.unread ? 'bg-[#00E5A0]' : 'bg-transparent'}`} />
+                  <span className={`w-2 h-2 rounded-full ${n.unread ? 'bg-white' : 'bg-transparent'}`} />
                   <h4 className="text-xs font-semibold text-white tracking-tight">{n.title}</h4>
                 </div>
                 <span className="text-[10px] text-[#858585]">{n.time}</span>

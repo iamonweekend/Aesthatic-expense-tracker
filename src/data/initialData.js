@@ -3,7 +3,7 @@ export const INITIAL_TRANSACTIONS = [];
 export const EXPENSE_CATEGORIES = [
   { id: 'Food', label: 'Food', icon: 'Utensils', color: '#FC8019' },
   { id: 'Shopping', label: 'Shopping', icon: 'ShoppingBag', color: '#FF9900' },
-  { id: 'Travel', label: 'Travel', icon: 'Car', color: '#00E5A0' },
+  { id: 'Travel', label: 'Travel', icon: 'Car', color: '#FFFFFF' },
   { id: 'Bills', label: 'Bills', icon: 'Zap', color: '#0A84FF' },
   { id: 'Entertainment', label: 'Entertainment', icon: 'Film', color: '#BF5AF2' },
   { id: 'Health', label: 'Health', icon: 'HeartPulse', color: '#FF453A' },
@@ -12,7 +12,7 @@ export const EXPENSE_CATEGORIES = [
 ];
 
 export const INCOME_CATEGORIES = [
-  { id: 'Salary', label: 'Salary', icon: 'Briefcase', color: '#00E5A0' },
+  { id: 'Salary', label: 'Salary', icon: 'Briefcase', color: '#FFFFFF' },
   { id: 'Freelance', label: 'Freelance', icon: 'Laptop', color: '#38BDF8' },
   { id: 'Business', label: 'Business', icon: 'Building2', color: '#0A84FF' },
   { id: 'Investment', label: 'Investment', icon: 'TrendingUp', color: '#30D158' },
@@ -23,12 +23,12 @@ export const INCOME_CATEGORIES = [
 export const CATEGORIES_LIST = [
   { id: 'Food', label: 'Food', icon: 'Utensils', color: '#FC8019' },
   { id: 'Shopping', label: 'Shopping', icon: 'ShoppingBag', color: '#FF9900' },
-  { id: 'Travel', label: 'Travel', icon: 'Car', color: '#00E5A0' },
+  { id: 'Travel', label: 'Travel', icon: 'Car', color: '#FFFFFF' },
   { id: 'Bills', label: 'Bills', icon: 'Zap', color: '#0A84FF' },
   { id: 'Entertainment', label: 'Entertainment', icon: 'Film', color: '#BF5AF2' },
   { id: 'Health', label: 'Health', icon: 'HeartPulse', color: '#FF453A' },
   { id: 'Education', label: 'Education', icon: 'GraduationCap', color: '#5E5CE6' },
-  { id: 'Salary', label: 'Salary', icon: 'Briefcase', color: '#00E5A0' },
+  { id: 'Salary', label: 'Salary', icon: 'Briefcase', color: '#FFFFFF' },
   { id: 'Freelance', label: 'Freelance', icon: 'Laptop', color: '#38BDF8' },
   { id: 'Business', label: 'Business', icon: 'Building2', color: '#0A84FF' },
   { id: 'Investment', label: 'Investment', icon: 'TrendingUp', color: '#30D158' },

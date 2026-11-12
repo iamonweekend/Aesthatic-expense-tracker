@@ -28,7 +28,7 @@ const CATEGORY_ICON_CONFIG = {
   },
   travel: {
     Icon: Car,
-    wrapperClass: 'bg-[#00E5A0]/15 border border-[#00E5A0]/25 text-[#00E5A0]',
+    wrapperClass: 'bg-white/10 border border-white/20 text-white',
   },
   bills: {
     Icon: Zap,
@@ -48,7 +48,7 @@ const CATEGORY_ICON_CONFIG = {
   },
   salary: {
     Icon: ArrowDownLeft,
-    wrapperClass: 'bg-[#00E5A0]/15 border border-[#00E5A0]/25 text-[#00E5A0]',
+    wrapperClass: 'bg-white/10 border border-white/20 text-white',
   },
   freelance: {
     Icon: Laptop,
@@ -60,7 +60,7 @@ const CATEGORY_ICON_CONFIG = {
   },
   investment: {
     Icon: TrendingUp,
-    wrapperClass: 'bg-[#00E5A0]/15 border border-[#00E5A0]/25 text-[#00E5A0]',
+    wrapperClass: 'bg-white/10 border border-white/20 text-white',
   },
   gift: {
     Icon: Gift,
@@ -83,7 +83,7 @@ export default function BrandIcon({ brand, category, className = 'w-10 h-10', ic
   // Recognized merchant badges (rounded colored squares)
   if (b === 'spotify') {
     return (
-      <div className={`${className} rounded-xl bg-[#1DB954]/15 border border-[#1DB954]/30 flex items-center justify-center text-[#1DB954] flex-shrink-0`}>
+      <div className={`${className} rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white flex-shrink-0`}>
         <svg className={iconClassName} fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10A10 10 0 0 0 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.435-5.308-1.76-8.793-.963-.335.077-.67-.133-.746-.468-.077-.334.132-.67.467-.746 3.808-.87 7.076-.502 9.722 1.113.294.18.386.563.207.857zm1.226-2.724c-.226.368-.71.482-1.078.256-2.69-1.653-6.79-2.131-9.97-1.165-.413.125-.85-.11-1.01-.52-.125-.413.11-.85.52-1.01 3.636-1.103 8.16-.575 11.242 1.321.368.226.482.71.256 1.078zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.494.15-1.017-.132-1.167-.626-.15-.494.132-1.017.626-1.167 3.532-1.072 9.404-.87 13.12 1.336.445.264.59.84.326 1.285-.264.444-.84.59-1.285.326z"/>
         </svg>
@@ -109,7 +109,7 @@ export default function BrandIcon({ brand, category, className = 'w-10 h-10', ic
 
   if (b === 'starbucks') {
     return (
-      <div className={`${className} rounded-xl bg-[#00E5A0]/15 border border-[#00E5A0]/25 flex items-center justify-center text-[#00E5A0] flex-shrink-0`}>
+      <div className={`${className} rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white flex-shrink-0`}>
         <Coffee className={iconClassName} />
       </div>
     );

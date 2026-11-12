@@ -50,7 +50,7 @@ export default function TransactionDetailModal({
           <div className="mt-1">
             <span
               className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                isExpense ? 'text-white' : 'text-[#00E5A0]'
+                isExpense ? 'text-white' : 'text-white'
               }`}
             >
               {isExpense ? '- ' : '+ '}{formatCurrency(transaction.amount)}

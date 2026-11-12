@@ -37,7 +37,7 @@ export function getInitials(name = '') {
 }
 
 const AVATAR_TONES = [
-  'bg-[#00E5A0]/15 text-[#00E5A0] border-[#00E5A0]/30',
+  'bg-white/10 text-white border-white/20',
   'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/30',
   'bg-[#BF5AF2]/15 text-[#BF5AF2] border-[#BF5AF2]/30',
   'bg-[#FF9F0A]/15 text-[#FF9F0A] border-[#FF9F0A]/30',
@@ -253,7 +253,7 @@ export const IOU_KIND_META = {
   lend: {
     label: 'Lent Money',
     shortLabel: 'Lent',
-    badgeClass: 'bg-[#00E5A0]/15 text-[#00E5A0] border-[#00E5A0]/25',
+    badgeClass: 'bg-white/10 text-white border-white/20',
     amountPrefix: '+',
     description: 'They owe you',
   },
