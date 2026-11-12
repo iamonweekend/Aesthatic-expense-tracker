@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import BrandIcon from './BrandIcon';
 import { formatDateGroupHeader, formatShortTime, formatSignedAmount, groupTransactionsByDate } from '../../utils/formatters';
 
-export function TransactionRow({ transaction, currencySymbol = '₹', showDateSubtitle = false, onSelect }) {
+export function TransactionRow({ transaction, currencySymbol = '₹', showDateSubtitle = false, singleLine = false, onSelect }) {
   const isIncome = transaction.type === 'income';
   const signedVal = isIncome
     ? Math.abs(Number(transaction.amount) || 0)
@@ -17,23 +17,31 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
     <button
       type="button"
       onClick={() => onSelect?.(transaction)}
-      className="w-full py-2.5 px-2 -mx-2 rounded-xl hover:bg-[#191B1A]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-3 text-left group"
+      className={`w-full rounded-xl hover:bg-[#191B1A]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-3 text-left group ${
+        singleLine ? 'py-3 px-1.5 -mx-1.5' : 'py-2.5 px-2 -mx-2'
+      }`}
     >
       <div className="flex items-center gap-3 min-w-0">
         <BrandIcon
           brand={transaction.brand}
           category={transaction.category}
-          className="w-10 h-10"
-          iconClassName="w-[18px] h-[18px]"
+          className={singleLine ? 'w-8 h-8' : 'w-10 h-10'}
+          iconClassName={singleLine ? 'w-4 h-4' : 'w-[18px] h-[18px]'}
         />
-        <div className="min-w-0">
-          <p className="text-[14px] font-medium text-white truncate leading-snug">
+        {singleLine ? (
+          <span className="text-[14px] font-medium text-white truncate">
             {transaction.title}
-          </p>
-          <p className="text-[12px] text-[#858585] truncate mt-0.5 tabular-nums">
-            {subtitle}
-          </p>
-        </div>
+          </span>
+        ) : (
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium text-white truncate leading-snug">
+              {transaction.title}
+            </p>
+            <p className="text-[12px] text-[#858585] truncate mt-0.5 tabular-nums">
+              {subtitle}
+            </p>
+          </div>
+        )}
       </div>
 
       <span
@@ -44,6 +52,39 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
         {formatSignedAmount(signedVal, currencySymbol)}
       </span>
     </button>
+  );
+}
+
+/**
+ * Renders transactions sorted newest-first as compact single-line rows.
+ */
+export function SingleLineTransactionList({
+  transactions = [],
+  currencySymbol = '₹',
+  onSelectTransaction,
+}) {
+  const sortedTransactions = useMemo(
+    () =>
+      [...transactions].sort(
+        (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+      ),
+    [transactions]
+  );
+
+  if (!sortedTransactions.length) return null;
+
+  return (
+    <div className="divide-y divide-[#292B2A]/60">
+      {sortedTransactions.map((tx) => (
+        <TransactionRow
+          key={tx.id}
+          transaction={tx}
+          currencySymbol={currencySymbol}
+          singleLine
+          onSelect={onSelectTransaction}
+        />
+      ))}
+    </div>
   );
 }
 
