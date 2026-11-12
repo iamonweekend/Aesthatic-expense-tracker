@@ -8,7 +8,6 @@ import {
 import { computePeriodIOUCashDelta } from '../../utils/iouHelpers';
 import TopHeader from '../dashboard/TopHeader';
 import BalanceCard from '../dashboard/BalanceCard';
-import PeoplePreviewCard from '../dashboard/PeoplePreviewCard';
 import RecentTransactionsWidget from '../dashboard/RecentTransactionsWidget';
 
 export default function DashboardView({
@@ -101,12 +100,6 @@ export default function DashboardView({
         iouCashDelta={iouCashDelta}
         transactions={filteredTransactions}
         onGoToSettings={onGoToSettings}
-      />
-
-      {/* People & Balances Summary Card */}
-      <PeoplePreviewCard
-        onOpenPeople={onOpenPeople}
-        onSelectPerson={onSelectPerson}
       />
 
       {/* Date-Grouped Transaction History */}

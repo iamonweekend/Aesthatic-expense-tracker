@@ -8,6 +8,7 @@ import MobileBottomNav from './components/layout/MobileBottomNav';
 import DashboardView from './components/views/DashboardView';
 import TransactionsView from './components/views/TransactionsView';
 import SettingsView from './components/views/SettingsView';
+import PeopleBalancesView from './components/people/PeopleBalancesView';
 
 // Modals
 import AddTransactionModal from './components/modals/AddTransactionModal';
@@ -62,14 +63,12 @@ export default function App() {
 
   const handleOpenPeople = () => {
     setSelectedPersonId(null);
-    setTransactionsSubTab('people');
-    setActiveTab('transactions');
+    setActiveTab('people');
   };
 
   const handleOpenPersonDetail = (personId) => {
     setSelectedPersonId(personId);
-    setTransactionsSubTab('people');
-    setActiveTab('transactions');
+    setActiveTab('people');
   };
 
   const handleEditTx = (tx) => {
@@ -165,6 +164,16 @@ export default function App() {
 
               {activeTab === 'settings' && <SettingsView />}
 
+              {activeTab === 'people' && (
+                <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
+                  <PeopleBalancesView
+                    selectedPersonId={selectedPersonId}
+                    onSelectPerson={setSelectedPersonId}
+                    onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                  />
+                </div>
+              )}
+
               <AddTransactionModal
                 isOpen={isAddTxOpen}
                 onClose={() => setIsAddTxOpen(false)}
@@ -209,6 +218,16 @@ export default function App() {
               )}
 
               {activeTab === 'settings' && <SettingsView />}
+
+              {activeTab === 'people' && (
+                <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
+                  <PeopleBalancesView
+                    selectedPersonId={selectedPersonId}
+                    onSelectPerson={setSelectedPersonId}
+                    onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                  />
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -219,10 +238,15 @@ export default function App() {
         <MobileBottomNav
           activeTab={activeTab}
           onSelectTab={(tab) => {
-            if (tab === 'transactions') {
+            if (tab === 'people') {
+              handleOpenPeople();
+            } else if (tab === 'transactions') {
               setSelectedPersonId(null);
+              setTransactionsSubTab('ledger');
+              setActiveTab('transactions');
+            } else {
+              setActiveTab(tab);
             }
-            setActiveTab(tab);
           }}
           onOpenAddTx={handleOpenAddGeneric}
         />
