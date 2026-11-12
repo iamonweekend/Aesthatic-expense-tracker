@@ -34,8 +34,8 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
         <BrandIcon
           brand={transaction.brand}
           category={transaction.category}
-          className={singleLine ? 'w-8 h-8' : 'w-10 h-10'}
-          iconClassName={singleLine ? 'w-4 h-4' : 'w-[18px] h-[18px]'}
+          className={singleLine ? 'w-6 h-6' : 'w-8 h-8'}
+          iconClassName={singleLine ? 'w-[17px] h-[17px]' : 'w-[18px] h-[18px]'}
         />
         {singleLine ? (
           <div className="flex items-center justify-between gap-2 min-w-0 flex-1">

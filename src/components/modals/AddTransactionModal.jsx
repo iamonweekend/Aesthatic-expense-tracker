@@ -531,17 +531,12 @@ export default function AddTransactionModal({
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                          isSelected ? 'bg-white/15' : 'bg-[#10110E]'
+                      <CategoryIcon
+                        name={cat.icon}
+                        className={`w-4 h-4 flex-shrink-0 ${
+                          isSelected ? 'text-white' : 'text-[#858585]'
                         }`}
-                      >
-                        <CategoryIcon
-                          name={cat.icon}
-                          className="w-4 h-4"
-                          style={{ color: isSelected ? '#FFFFFF' : (cat.color || '#FFFFFF') }}
-                        />
-                      </div>
+                      />
                       <span className="text-xs font-semibold truncate">{cat.label}</span>
                     </div>
                     {isSelected && <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />}

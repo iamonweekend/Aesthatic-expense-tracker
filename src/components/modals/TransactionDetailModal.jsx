@@ -43,7 +43,7 @@ export default function TransactionDetailModal({
 
         {/* Brand Icon & Amount Hero */}
         <div className="flex flex-col items-center justify-center py-5 text-center">
-          <BrandIcon brand={transaction.brand} category={transaction.category} className="w-16 h-16 mb-3" />
+          <BrandIcon brand={transaction.brand} category={transaction.category} className="w-12 h-12 mb-3" iconClassName="w-7 h-7" />
           <h3 className="text-lg font-bold text-white tracking-tight">
             {transaction.title}
           </h3>
