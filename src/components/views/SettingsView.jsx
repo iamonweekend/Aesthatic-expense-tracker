@@ -1,216 +1,293 @@
 import React, { useState } from 'react';
-import { User, Building2, Check, RefreshCw, Trash2, ShieldCheck } from 'lucide-react';
+import {
+  Building2,
+  CreditCard,
+  User,
+  Mail,
+  Coins,
+  Trash2,
+  ChevronRight,
+  Check,
+  X,
+} from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
+
+const CURRENCY_SYMBOLS = {
+  INR: '₹',
+  USD: '$',
+  EUR: '€',
+  GBP: '£',
+};
+
+function EditableListRow({
+  icon: Icon,
+  label,
+  value,
+  placeholder,
+  inputType = 'text',
+  isEditing,
+  onStartEdit,
+  onCancel,
+  onSave,
+}) {
+  const [draft, setDraft] = useState(value);
+
+  const handleOpen = () => {
+    setDraft(value || '');
+    onStartEdit();
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave(draft);
+  };
+
+  if (isEditing) {
+    return (
+      <form onSubmit={handleSubmit} className="py-3 flex flex-col gap-2.5">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-[#858585] flex items-center gap-2.5">
+            <Icon className="w-4 h-4 text-white" />
+            {label}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            type={inputType}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={placeholder}
+            autoFocus
+            className="flex-1 bg-[#171815] border border-[#242424] focus:border-white/40 rounded-xl px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
+          />
+          <button
+            type="button"
+            onClick={onCancel}
+            aria-label="Cancel"
+            className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="submit"
+            aria-label="Save"
+            className="w-8 h-8 rounded-xl bg-white hover:bg-[#E5E5E5] text-black flex items-center justify-center transition-colors"
+          >
+            <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+          </button>
+        </div>
+      </form>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleOpen}
+      className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#10110E] -mx-2 px-2 rounded-xl transition-colors group"
+    >
+      <span className="text-[13px] font-medium text-white flex items-center gap-3 min-w-0">
+        <Icon className="w-4 h-4 text-[#858585] group-hover:text-white transition-colors flex-shrink-0" />
+        <span className="truncate">{label}</span>
+      </span>
+
+      <span className="flex items-center gap-1.5 min-w-0">
+        <span className="text-[13px] text-[#858585] truncate max-w-[170px] sm:max-w-[240px]">
+          {value || 'Not set'}
+        </span>
+        <ChevronRight className="w-4 h-4 text-[#858585] flex-shrink-0" />
+      </span>
+    </button>
+  );
+}
 
 export default function SettingsView() {
   const { userProfile, setUserProfile, updateBankName, clearAllData, showToast } = useFinance();
-  const [name, setName] = useState(userProfile.name);
-  const [email, setEmail] = useState(userProfile.email);
-  const [bankNameInput, setBankNameInput] = useState(userProfile.bankName || 'Kotak Mahindra Bank');
-  const [accountNumberInput, setAccountNumberInput] = useState(userProfile.accountNumber || '•••• 4821');
-  const [currency, setCurrency] = useState(userProfile.currency || 'INR');
+  const [editingField, setEditingField] = useState(null);
   const [showConfirmClear, setShowConfirmClear] = useState(false);
 
-  const handleSaveProfile = (e) => {
-    e.preventDefault();
-    setUserProfile((prev) => ({
-      ...prev,
-      name,
-      email,
-      currency,
-      currencySymbol: currency === 'INR' ? '₹' : '$',
-      bankName: bankNameInput.trim() || 'Kotak Mahindra Bank',
-      accountNumber: accountNumberInput.trim() || '•••• 4821'
-    }));
-    showToast('Profile and primary bank updated successfully');
-  };
+  const bankName = userProfile.bankName || 'Kotak Mahindra Bank';
+  const accountNumber = userProfile.accountNumber || '•••• 4821';
+  const currency = userProfile.currency || 'INR';
 
-  const handleSaveBankOnly = (e) => {
-    e.preventDefault();
-    if (!bankNameInput.trim()) {
-      showToast('Please enter a bank name', 'error');
+  const saveProfileField = (field, rawValue, emptyMessage) => {
+    const trimmed = rawValue.trim();
+    if (!trimmed && emptyMessage) {
+      showToast(emptyMessage, 'error');
       return;
     }
-    updateBankName(bankNameInput);
+    setUserProfile((prev) => ({
+      ...prev,
+      [field]: trimmed || prev[field],
+    }));
+    setEditingField(null);
+    showToast('Settings updated');
+  };
+
+  const handleCurrencyChange = (nextCurrency) => {
+    setUserProfile((prev) => ({
+      ...prev,
+      currency: nextCurrency,
+      currencySymbol: CURRENCY_SYMBOLS[nextCurrency] || '₹',
+    }));
+    showToast(`Currency updated to ${nextCurrency}`);
   };
 
   return (
-    <div className="flex flex-col gap-5 max-w-2xl mx-auto w-full pb-24 md:pb-8">
-      {/* Header */}
-      <div className="pt-2">
-        <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Settings & Accounts</h1>
-        <p className="text-xs text-[#858585]">Manage bank connection, personal profile and preferences</p>
+    <div className="flex flex-col gap-6 max-w-lg mx-auto w-full pb-32 md:pb-8">
+      {/* Centered Header */}
+      <div className="pt-1 flex items-center justify-center">
+        <h1 className="text-lg font-bold text-white tracking-tight text-center">
+          Settings
+        </h1>
       </div>
 
-      {/* Connected Bank Account Management (Primary focus per user instruction) */}
-      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424] relative overflow-hidden">
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
-              <Building2 className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-white tracking-tight">Primary Bank Account</h3>
-              <p className="text-[11px] text-[#858585]">Displayed exclusively on your Dashboard Balance card</p>
-            </div>
-          </div>
-          <span className="text-[10px] font-bold text-white bg-white/[0.07] px-2 py-0.5 rounded-full border border-white/15">
-            Active
-          </span>
+      {/* Flat Profile Row */}
+      <div className="flex items-center gap-3.5 pb-4 border-b border-[#242424]">
+        <img
+          src={userProfile.avatar}
+          alt={userProfile.name}
+          className="w-12 h-12 rounded-full object-cover border border-[#242424] flex-shrink-0"
+        />
+        <div className="min-w-0">
+          <h2 className="text-sm font-semibold text-white truncate">{userProfile.name}</h2>
+          <p className="text-xs text-[#858585] truncate mt-0.5">{userProfile.email}</p>
         </div>
-
-        <form onSubmit={handleSaveBankOnly} className="space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">
-                Bank Name
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Kotak Mahindra Bank"
-                value={bankNameInput}
-                onChange={(e) => setBankNameInput(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">
-                Account Identifier (Optional)
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. •••• 4821"
-                value={accountNumberInput}
-                onChange={(e) => setAccountNumberInput(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
-              />
-            </div>
-          </div>
-
-          <div className="pt-2 flex justify-between items-center">
-            <span className="text-[11px] text-[#858585] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-white" />
-              Single account architecture enabled
-            </span>
-            <button
-              type="submit"
-              className="py-2.5 px-4 rounded-full bg-white hover:bg-[#E5E5E5] text-black font-bold text-xs tracking-wide transition-all"
-            >
-              Update Bank Name
-            </button>
-          </div>
-        </form>
       </div>
 
-      {/* Profile Card */}
-      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424]">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="relative">
-            <img
-              src={userProfile.avatar}
-              alt={userProfile.name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
-            />
-            <span className="absolute bottom-0 right-0 w-4 h-4 bg-white border-2 border-black rounded-full" />
-          </div>
-          <div>
-            <h3 className="text-base font-bold text-white">{userProfile.name}</h3>
-            <p className="text-xs text-[#858585]">{userProfile.email}</p>
-            <span className="inline-block mt-1 text-[10px] font-semibold text-white bg-white/10 px-2 py-0.5 rounded-full">
-              Apex Tier · Active
-            </span>
-          </div>
+      {/* Bank Account List Section */}
+      <section className="flex flex-col">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585] pb-2">
+          Bank Account
+        </h3>
+        <div className="divide-y divide-[#242424] border-y border-[#242424]">
+          <EditableListRow
+            icon={Building2}
+            label="Bank Name"
+            value={bankName}
+            placeholder="e.g. Kotak Mahindra Bank"
+            isEditing={editingField === 'bankName'}
+            onStartEdit={() => setEditingField('bankName')}
+            onCancel={() => setEditingField(null)}
+            onSave={(val) => {
+              if (!val.trim()) {
+                showToast('Please enter a bank name', 'error');
+                return;
+              }
+              updateBankName(val);
+              setEditingField(null);
+            }}
+          />
+
+          <EditableListRow
+            icon={CreditCard}
+            label="Account Number"
+            value={accountNumber}
+            placeholder="e.g. •••• 4821"
+            isEditing={editingField === 'accountNumber'}
+            onStartEdit={() => setEditingField('accountNumber')}
+            onCancel={() => setEditingField(null)}
+            onSave={(val) => saveProfileField('accountNumber', val || '•••• 4821')}
+          />
         </div>
+      </section>
 
-        <form onSubmit={handleSaveProfile} className="space-y-3 pt-2 border-t border-white/5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Display Name</label>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1">Email Address</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40"
-              />
-            </div>
-          </div>
+      {/* Profile & Preferences List Section */}
+      <section className="flex flex-col">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585] pb-2">
+          Profile &amp; Preferences
+        </h3>
+        <div className="divide-y divide-[#242424] border-y border-[#242424]">
+          <EditableListRow
+            icon={User}
+            label="Display Name"
+            value={userProfile.name}
+            placeholder="Your name"
+            isEditing={editingField === 'name'}
+            onStartEdit={() => setEditingField('name')}
+            onCancel={() => setEditingField(null)}
+            onSave={(val) => saveProfileField('name', val, 'Please enter a display name')}
+          />
 
-          <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1">Primary Currency</label>
+          <EditableListRow
+            icon={Mail}
+            label="Email Address"
+            value={userProfile.email}
+            placeholder="you@example.com"
+            inputType="email"
+            isEditing={editingField === 'email'}
+            onStartEdit={() => setEditingField('email')}
+            onCancel={() => setEditingField(null)}
+            onSave={(val) => saveProfileField('email', val, 'Please enter an email address')}
+          />
+
+          {/* Primary Currency Inline Selector Row */}
+          <label className="w-full py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#10110E] -mx-2 px-2 rounded-xl transition-colors group">
+            <span className="text-[13px] font-medium text-white flex items-center gap-3">
+              <Coins className="w-4 h-4 text-[#858585] group-hover:text-white transition-colors" />
+              Currency
+            </span>
             <select
+              aria-label="Primary Currency"
               value={currency}
-              onChange={(e) => setCurrency(e.target.value)}
-              className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-white/40 cursor-pointer"
+              onChange={(e) => handleCurrencyChange(e.target.value)}
+              className="bg-transparent text-[13px] text-[#858585] hover:text-white text-right outline-none cursor-pointer"
             >
-              <option value="INR" className="bg-[#171815]">INR (₹) — Indian Rupee (Default)</option>
-              <option value="USD" className="bg-[#171815]">USD ($) — US Dollar</option>
-              <option value="EUR" className="bg-[#171815]">EUR (€) — Euro</option>
-              <option value="GBP" className="bg-[#171815]">GBP (£) — British Pound</option>
+              <option value="INR" className="bg-[#10110E] text-white">INR (₹)</option>
+              <option value="USD" className="bg-[#10110E] text-white">USD ($)</option>
+              <option value="EUR" className="bg-[#10110E] text-white">EUR (€)</option>
+              <option value="GBP" className="bg-[#10110E] text-white">GBP (£)</option>
             </select>
-          </div>
-
-          <div className="pt-2 flex justify-end">
-            <button
-              type="submit"
-              className="py-2.5 px-5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs tracking-wide transition-all"
-            >
-              Save Profile
-            </button>
-          </div>
-        </form>
-      </div>
-
-      {/* Data Management */}
-      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424] space-y-3">
-        <h3 className="text-sm font-semibold text-white">Data Management</h3>
-        <p className="text-xs text-[#858585]">
-          All transactions are maintained locally with ₹0 initial baseline.
-        </p>
-
-        <div className="pt-2">
-          <button
-            onClick={() => setShowConfirmClear(true)}
-            className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 text-xs font-semibold transition-all"
-          >
-            <Trash2 className="w-4 h-4" />
-            <span>Clear All Transactions & Reset Balance to ₹0</span>
-          </button>
+          </label>
         </div>
+      </section>
 
-        {showConfirmClear && (
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-center animate-in fade-in">
-            <p className="text-xs text-red-300 font-semibold mb-3">
-              Are you sure? This will clear all transactions and reset your balance to ₹0.
-            </p>
-            <div className="flex justify-center gap-3">
-              <button
-                onClick={() => setShowConfirmClear(false)}
-                className="py-2 px-4 rounded-xl bg-white/10 text-xs text-white font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  clearAllData();
-                  setShowConfirmClear(false);
-                }}
-                className="py-2 px-4 rounded-xl bg-red-500 text-xs text-white font-bold"
-              >
-                Yes, Reset to ₹0
-              </button>
+      {/* Data Management List Section */}
+      <section className="flex flex-col">
+        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585] pb-2">
+          Data
+        </h3>
+        <div className="divide-y divide-[#242424] border-y border-[#242424]">
+          {!showConfirmClear ? (
+            <button
+              type="button"
+              onClick={() => setShowConfirmClear(true)}
+              className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#10110E] -mx-2 px-2 rounded-xl transition-colors"
+            >
+              <span className="text-[13px] font-medium text-red-400 flex items-center gap-3">
+                <Trash2 className="w-4 h-4" />
+                Clear All Transactions &amp; Reset
+              </span>
+              <ChevronRight className="w-4 h-4 text-[#858585]" />
+            </button>
+          ) : (
+            <div className="py-3.5 flex items-center justify-between gap-3">
+              <span className="text-xs text-red-300 font-medium">
+                Reset all data to ₹0?
+              </span>
+              <div className="flex items-center gap-2 flex-shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmClear(false)}
+                  className="py-1.5 px-3 rounded-xl bg-[#171815] border border-[#242424] text-xs text-white font-medium"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearAllData();
+                    setShowConfirmClear(false);
+                  }}
+                  className="py-1.5 px-3 rounded-xl bg-red-500 hover:bg-red-600 text-xs text-white font-semibold transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }
