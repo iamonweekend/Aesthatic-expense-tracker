@@ -1,6 +1,12 @@
 import React, { useMemo } from 'react';
 import BrandIcon from './BrandIcon';
-import { formatDateGroupHeader, formatShortTime, formatSignedAmount, groupTransactionsByDate } from '../../utils/formatters';
+import {
+  formatDate,
+  formatDateGroupHeader,
+  formatShortTime,
+  formatSignedAmount,
+  groupTransactionsByDate,
+} from '../../utils/formatters';
 
 export function TransactionRow({ transaction, currencySymbol = '₹', showDateSubtitle = false, singleLine = false, onSelect }) {
   const isIncome = transaction.type === 'income';
@@ -8,7 +14,10 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
     ? Math.abs(Number(transaction.amount) || 0)
     : -Math.abs(Number(transaction.amount) || 0);
 
+  const dateLabel = formatDate(transaction.date);
   const timeLabel = formatShortTime(transaction.date);
+  const dateTimeLabel =
+    dateLabel && timeLabel ? `${dateLabel}, ${timeLabel}` : dateLabel || timeLabel;
   const subtitle = showDateSubtitle
     ? `${formatDateGroupHeader(transaction.date)}${timeLabel ? ` · ${timeLabel}` : ''}`
     : timeLabel || transaction.category;
@@ -17,11 +26,11 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
     <button
       type="button"
       onClick={() => onSelect?.(transaction)}
-      className={`w-full rounded-xl hover:bg-[#191B1A]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-3 text-left group ${
+      className={`w-full rounded-xl hover:bg-[#191B1A]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-2.5 text-left group ${
         singleLine ? 'py-3 px-1.5 -mx-1.5' : 'py-2.5 px-2 -mx-2'
       }`}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <BrandIcon
           brand={transaction.brand}
           category={transaction.category}
@@ -29,9 +38,16 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
           iconClassName={singleLine ? 'w-4 h-4' : 'w-[18px] h-[18px]'}
         />
         {singleLine ? (
-          <span className="text-[14px] font-medium text-white truncate">
-            {transaction.title}
-          </span>
+          <div className="flex items-center justify-between gap-2 min-w-0 flex-1">
+            <span className="text-[14px] font-medium text-white truncate">
+              {transaction.title}
+            </span>
+            {dateTimeLabel && (
+              <span className="text-[11px] text-[#858585] tabular-nums whitespace-nowrap flex-shrink-0">
+                {dateTimeLabel}
+              </span>
+            )}
+          </div>
         ) : (
           <div className="min-w-0">
             <p className="text-[14px] font-medium text-white truncate leading-snug">
