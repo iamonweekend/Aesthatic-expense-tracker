@@ -23,12 +23,13 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
         {/* Brand Header */}
         <div className="flex items-center justify-between px-2 mb-8">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center font-black text-black text-sm">
-              A
+            <div className="w-8 h-8 rounded-xl bg-white flex items-center justify-center font-black text-black text-sm flex-shrink-0">
+              M
             </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
-                APEX <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <div className="flex flex-col min-w-0">
+              <span className="font-extrabold text-[13px] tracking-tight text-white flex items-center gap-1.5 leading-tight">
+                <span>Meow Meow Tracker</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-white flex-shrink-0" />
               </span>
               <span className="text-[10px] text-[#858585] uppercase font-bold tracking-wider">
                 {bankName || 'Kotak Mahindra Bank'}

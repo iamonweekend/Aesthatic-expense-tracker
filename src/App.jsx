@@ -98,7 +98,7 @@ export default function App() {
         <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-[#242424] bg-[#000000]">
           <div className="flex items-center gap-2 text-xs text-[#858585]">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span className="font-medium">Apex High-Net-Worth Node</span>
+            <span className="font-medium">Meow Meow Tracker</span>
             <span>·</span>
             <span>Local Persistent Ledger</span>
           </div>
