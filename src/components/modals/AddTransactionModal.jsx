@@ -96,8 +96,10 @@ export default function AddTransactionModal({
   const [shakeAmount, setShakeAmount] = useState(false);
 
   const [activeSheet, setActiveSheet] = useState('none');
+  const [isCategoryMenuOpen, setIsCategoryMenuOpen] = useState(false);
   const [draftNote, setDraftNote] = useState('');
   const noteInputRef = useRef(null);
+  const categoryPickerRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -146,8 +148,24 @@ export default function AddTransactionModal({
       setTimeValue(getLocalTimeString(now));
     }
     setActiveSheet('none');
+    setIsCategoryMenuOpen(false);
     setErrorMsg('');
   }, [isOpen, initialType, editTransaction, expenseCategories, incomeCategories]);
+
+  useEffect(() => {
+    if (!isCategoryMenuOpen) return;
+    const handleOutsideClick = (e) => {
+      if (categoryPickerRef.current && !categoryPickerRef.current.contains(e.target)) {
+        setIsCategoryMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, [isCategoryMenuOpen]);
 
   useEffect(() => {
     if (activeSheet === 'note') {
@@ -166,6 +184,7 @@ export default function AddTransactionModal({
   const handleTypeSwitch = (nextType) => {
     if (nextType === type) return;
     setType(nextType);
+    setIsCategoryMenuOpen(false);
     const validList = nextType === 'income' ? incomeCategories : expenseCategories;
     const stillValid = validList.some((c) => c.id === category);
     if (!stillValid) {
@@ -263,11 +282,15 @@ export default function AddTransactionModal({
       else if (e.key === '.') { e.preventDefault(); handleKeyPress('.'); }
       else if (e.key === 'Backspace') { e.preventDefault(); handleBackspace(); }
       else if (e.key === 'Enter') { e.preventDefault(); handleConfirm(); }
-      else if (e.key === 'Escape') { e.preventDefault(); handleClose(); }
+      else if (e.key === 'Escape') {
+        e.preventDefault();
+        if (isCategoryMenuOpen) setIsCategoryMenuOpen(false);
+        else handleClose();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, activeSheet, handleKeyPress, handleBackspace, handleConfirm, handleClose]);
+  }, [isOpen, activeSheet, isCategoryMenuOpen, handleKeyPress, handleBackspace, handleConfirm, handleClose]);
 
   if (!shouldRender) return null;
 
@@ -451,17 +474,69 @@ export default function AddTransactionModal({
             </span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveSheet('category')}
-            className="rounded-2xl bg-[#10110E] hover:bg-[#171815] border border-[#242424] px-3.5 py-3 flex items-center justify-between gap-2 text-left transition-all active:scale-[0.98] min-w-0"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <LayoutGrid className="w-4 h-4 text-[#858585] flex-shrink-0" />
-              <span className="text-[13px] font-medium text-white truncate">{category}</span>
-            </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[#858585] flex-shrink-0" />
-          </button>
+          {/* Category Control with Compact Upward List Popover */}
+          <div className="relative min-w-0" ref={categoryPickerRef}>
+            {isCategoryMenuOpen && (
+              <div
+                role="listbox"
+                aria-label={type === 'income' ? 'Income Categories' : 'Expense Categories'}
+                className="absolute bottom-full right-0 mb-2 w-full min-w-[180px] max-h-56 overflow-y-auto no-scrollbar rounded-2xl bg-[#10110E] border border-[#242424] shadow-[0_14px_36px_rgba(0,0,0,0.9)] divide-y divide-[#242424]/70 z-30"
+              >
+                {activeCategories.map((cat) => {
+                  const isSelected = category === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        setCategory(cat.id);
+                        setIsCategoryMenuOpen(false);
+                      }}
+                      className={`w-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-left transition-colors ${
+                        isSelected
+                          ? 'bg-[#171815] text-white'
+                          : 'text-[#858585] hover:bg-[#171815]/70 hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <CategoryIcon
+                          name={cat.icon}
+                          className={`w-4 h-4 flex-shrink-0 ${
+                            isSelected ? 'text-white' : 'text-[#858585]'
+                          }`}
+                        />
+                        <span className="text-[13px] font-medium truncate text-white">
+                          {cat.label}
+                        </span>
+                      </div>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIsCategoryMenuOpen((prev) => !prev)}
+              aria-expanded={isCategoryMenuOpen}
+              className={`w-full rounded-2xl bg-[#10110E] hover:bg-[#171815] border px-3.5 py-3 flex items-center justify-between gap-2 text-left transition-all active:scale-[0.98] min-w-0 ${
+                isCategoryMenuOpen ? 'border-white/30' : 'border-[#242424]'
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <LayoutGrid className="w-4 h-4 text-[#858585] flex-shrink-0" />
+                <span className="text-[13px] font-medium text-white truncate">{category}</span>
+              </div>
+              <ChevronRight
+                className={`w-3.5 h-3.5 text-[#858585] flex-shrink-0 transition-transform duration-150 ${
+                  isCategoryMenuOpen ? '-rotate-90 text-white' : ''
+                }`}
+              />
+            </button>
+          </div>
         </div>
 
         {/* Numeric Keypad */}
@@ -488,65 +563,6 @@ export default function AddTransactionModal({
           </button>
         </div>
       </div>
-
-      {/* ── Sub-Sheet: Category Picker ────────────────────────────────────── */}
-      {activeSheet === 'category' && (
-        <div
-          className="absolute inset-0 z-20 bg-black/60 backdrop-blur-[3px] flex items-end"
-          onClick={() => setActiveSheet('none')}
-        >
-          <div
-            className="w-full bg-[#10110E] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#242424]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="w-10 h-1 bg-[#242424] rounded-full mx-auto mb-4" />
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-base font-bold text-white tracking-tight">
-                {type === 'income' ? 'Income Category' : 'Expense Category'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setActiveSheet('none')}
-                className="w-8 h-8 rounded-full bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5 max-h-[52dvh] overflow-y-auto no-scrollbar">
-              {activeCategories.map((cat) => {
-                const isSelected = category === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => {
-                      setCategory(cat.id);
-                      setActiveSheet('none');
-                    }}
-                    className={`flex items-center justify-between p-3 rounded-2xl border transition-all active:scale-[0.97] ${
-                      isSelected
-                        ? 'bg-white/10 text-white border-white/30'
-                        : 'bg-[#171815] hover:bg-[#242424] text-white border-[#242424]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <CategoryIcon
-                        name={cat.icon}
-                        className={`w-4 h-4 flex-shrink-0 ${
-                          isSelected ? 'text-white' : 'text-[#858585]'
-                        }`}
-                      />
-                      <span className="text-xs font-semibold truncate">{cat.label}</span>
-                    </div>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-white flex-shrink-0" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ── Sub-Sheet: Date & Time ────────────────────────────────────────── */}
       {activeSheet === 'datetime' && (
