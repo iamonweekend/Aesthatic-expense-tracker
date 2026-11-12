@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
 import {
   Building2,
-  CreditCard,
   User,
-  Mail,
-  Coins,
   Trash2,
   ChevronRight,
   Check,
@@ -12,19 +9,11 @@ import {
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 
-const CURRENCY_SYMBOLS = {
-  INR: '₹',
-  USD: '$',
-  EUR: '€',
-  GBP: '£',
-};
-
 function EditableListRow({
   icon: Icon,
   label,
   value,
   placeholder,
-  inputType = 'text',
   isEditing,
   onStartEdit,
   onCancel,
@@ -53,7 +42,7 @@ function EditableListRow({
         </div>
         <div className="flex items-center gap-2">
           <input
-            type={inputType}
+            type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={placeholder}
@@ -107,30 +96,19 @@ export default function SettingsView() {
   const [showConfirmClear, setShowConfirmClear] = useState(false);
 
   const bankName = userProfile.bankName || 'Kotak Mahindra Bank';
-  const accountNumber = userProfile.accountNumber || '•••• 4821';
-  const currency = userProfile.currency || 'INR';
 
-  const saveProfileField = (field, rawValue, emptyMessage) => {
+  const saveDisplayName = (rawValue) => {
     const trimmed = rawValue.trim();
-    if (!trimmed && emptyMessage) {
-      showToast(emptyMessage, 'error');
+    if (!trimmed) {
+      showToast('Please enter a display name', 'error');
       return;
     }
     setUserProfile((prev) => ({
       ...prev,
-      [field]: trimmed || prev[field],
+      name: trimmed,
     }));
     setEditingField(null);
-    showToast('Settings updated');
-  };
-
-  const handleCurrencyChange = (nextCurrency) => {
-    setUserProfile((prev) => ({
-      ...prev,
-      currency: nextCurrency,
-      currencySymbol: CURRENCY_SYMBOLS[nextCurrency] || '₹',
-    }));
-    showToast(`Currency updated to ${nextCurrency}`);
+    showToast('Display name updated');
   };
 
   return (
@@ -151,14 +129,14 @@ export default function SettingsView() {
         />
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-white truncate">{userProfile.name}</h2>
-          <p className="text-xs text-[#858585] truncate mt-0.5">{userProfile.email}</p>
+          <p className="text-xs text-[#858585] truncate mt-0.5">{bankName}</p>
         </div>
       </div>
 
-      {/* Bank Account List Section */}
+      {/* Account & Profile List Section */}
       <section className="flex flex-col">
         <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585] pb-2">
-          Bank Account
+          Account
         </h3>
         <div className="divide-y divide-[#242424] border-y border-[#242424]">
           <EditableListRow
@@ -180,25 +158,6 @@ export default function SettingsView() {
           />
 
           <EditableListRow
-            icon={CreditCard}
-            label="Account Number"
-            value={accountNumber}
-            placeholder="e.g. •••• 4821"
-            isEditing={editingField === 'accountNumber'}
-            onStartEdit={() => setEditingField('accountNumber')}
-            onCancel={() => setEditingField(null)}
-            onSave={(val) => saveProfileField('accountNumber', val || '•••• 4821')}
-          />
-        </div>
-      </section>
-
-      {/* Profile & Preferences List Section */}
-      <section className="flex flex-col">
-        <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585] pb-2">
-          Profile &amp; Preferences
-        </h3>
-        <div className="divide-y divide-[#242424] border-y border-[#242424]">
-          <EditableListRow
             icon={User}
             label="Display Name"
             value={userProfile.name}
@@ -206,39 +165,8 @@ export default function SettingsView() {
             isEditing={editingField === 'name'}
             onStartEdit={() => setEditingField('name')}
             onCancel={() => setEditingField(null)}
-            onSave={(val) => saveProfileField('name', val, 'Please enter a display name')}
+            onSave={saveDisplayName}
           />
-
-          <EditableListRow
-            icon={Mail}
-            label="Email Address"
-            value={userProfile.email}
-            placeholder="you@example.com"
-            inputType="email"
-            isEditing={editingField === 'email'}
-            onStartEdit={() => setEditingField('email')}
-            onCancel={() => setEditingField(null)}
-            onSave={(val) => saveProfileField('email', val, 'Please enter an email address')}
-          />
-
-          {/* Primary Currency Inline Selector Row */}
-          <label className="w-full py-3.5 flex items-center justify-between gap-3 cursor-pointer hover:bg-[#10110E] -mx-2 px-2 rounded-xl transition-colors group">
-            <span className="text-[13px] font-medium text-white flex items-center gap-3">
-              <Coins className="w-4 h-4 text-[#858585] group-hover:text-white transition-colors" />
-              Currency
-            </span>
-            <select
-              aria-label="Primary Currency"
-              value={currency}
-              onChange={(e) => handleCurrencyChange(e.target.value)}
-              className="bg-transparent text-[13px] text-[#858585] hover:text-white text-right outline-none cursor-pointer"
-            >
-              <option value="INR" className="bg-[#10110E] text-white">INR (₹)</option>
-              <option value="USD" className="bg-[#10110E] text-white">USD ($)</option>
-              <option value="EUR" className="bg-[#10110E] text-white">EUR (€)</option>
-              <option value="GBP" className="bg-[#10110E] text-white">GBP (£)</option>
-            </select>
-          </label>
         </div>
       </section>
 
