@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import {
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
   INITIAL_TRANSACTIONS,
   INITIAL_USER_PROFILE
 } from '../data/initialData';
@@ -16,6 +18,12 @@ const STORAGE_KEYS = {
   PROFILE: 'apex_v2_user_profile',
   PEOPLE: 'apex_v2_people',
   IOU_RECORDS: 'apex_v2_iou_records',
+  CATEGORIES: 'apex_v2_categories',
+};
+
+const DEFAULT_CATEGORIES = {
+  expense: EXPENSE_CATEGORIES,
+  income: INCOME_CATEGORIES,
 };
 
 function readJsonStorage(key, fallback) {
@@ -47,7 +55,16 @@ export function FinanceProvider({ children }) {
     readJsonStorage(STORAGE_KEYS.IOU_RECORDS, [])
   );
 
-  // 4. Toasts state
+  // 4. Custom Categories state (persisted, editable in Settings)
+  const [categories, setCategories] = useState(() => {
+    const saved = readJsonStorage(STORAGE_KEYS.CATEGORIES, null);
+    if (saved && Array.isArray(saved.expense) && Array.isArray(saved.income)) {
+      return saved;
+    }
+    return DEFAULT_CATEGORIES;
+  });
+
+  // 5. Toasts state
   const [toasts, setToasts] = useState([]);
 
   // Persist to LocalStorage
@@ -66,6 +83,10 @@ export function FinanceProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.IOU_RECORDS, JSON.stringify(iouRecords));
   }, [iouRecords]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+  }, [categories]);
 
   // Toast Helper
   const showToast = (message, type = 'success') => {
@@ -433,6 +454,82 @@ export function FinanceProvider({ children }) {
     return { ok: true };
   };
 
+  // --- Category CRUD ---
+  const addCategory = (kind, { label, icon = 'Layers' }) => {
+    const typeKey = kind === 'income' ? 'income' : 'expense';
+    const trimmed = String(label || '').trim();
+    if (!trimmed) {
+      showToast('Please enter a category name', 'error');
+      return { ok: false };
+    }
+    const existingList = categories[typeKey] || [];
+    if (existingList.some((c) => c.label.toLowerCase() === trimmed.toLowerCase())) {
+      showToast(`"${trimmed}" already exists`, 'error');
+      return { ok: false };
+    }
+    const nextItem = { id: trimmed, label: trimmed, icon, color: '#FFFFFF' };
+    setCategories((prev) => ({
+      ...prev,
+      [typeKey]: [...(prev[typeKey] || []), nextItem],
+    }));
+    showToast(`Added "${trimmed}" category`);
+    return { ok: true, category: nextItem };
+  };
+
+  const updateCategory = (kind, oldId, { label, icon }) => {
+    const typeKey = kind === 'income' ? 'income' : 'expense';
+    const trimmed = String(label || '').trim();
+    if (!trimmed) {
+      showToast('Category name cannot be empty', 'error');
+      return { ok: false };
+    }
+    const existingList = categories[typeKey] || [];
+    const duplicate = existingList.some(
+      (c) => c.id !== oldId && c.label.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (duplicate) {
+      showToast(`"${trimmed}" already exists`, 'error');
+      return { ok: false };
+    }
+
+    setCategories((prev) => ({
+      ...prev,
+      [typeKey]: (prev[typeKey] || []).map((c) =>
+        c.id === oldId
+          ? { ...c, id: trimmed, label: trimmed, icon: icon || c.icon || 'Layers' }
+          : c
+      ),
+    }));
+
+    if (oldId !== trimmed) {
+      setTransactions((prev) =>
+        prev.map((tx) => {
+          if (tx.type !== typeKey || tx.category !== oldId) return tx;
+          const nextTitle = tx.title === oldId ? trimmed : tx.title;
+          return { ...tx, category: trimmed, title: nextTitle };
+        })
+      );
+    }
+
+    showToast(`Updated category to "${trimmed}"`);
+    return { ok: true };
+  };
+
+  const deleteCategory = (kind, id) => {
+    const typeKey = kind === 'income' ? 'income' : 'expense';
+    const existingList = categories[typeKey] || [];
+    if (existingList.length <= 1) {
+      showToast('Keep at least one category', 'error');
+      return { ok: false };
+    }
+    setCategories((prev) => ({
+      ...prev,
+      [typeKey]: (prev[typeKey] || []).filter((c) => c.id !== id),
+    }));
+    showToast(`Removed "${id}" category`, 'info');
+    return { ok: true };
+  };
+
   // Update Bank Name
   const updateBankName = (newBankName) => {
     setUserProfile((prev) => ({
@@ -466,6 +563,12 @@ export function FinanceProvider({ children }) {
         addTransaction,
         updateTransaction,
         deleteTransaction,
+        // Categories
+        expenseCategories: categories.expense,
+        incomeCategories: categories.income,
+        addCategory,
+        updateCategory,
+        deleteCategory,
         // Lend & Borrow
         people,
         peopleWithBalances,

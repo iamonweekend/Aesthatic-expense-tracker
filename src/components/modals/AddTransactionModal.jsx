@@ -7,41 +7,12 @@ import {
   LayoutGrid,
   Check,
   FileText,
-  Utensils,
-  ShoppingBag,
-  Car,
-  Zap,
-  Film,
-  HeartPulse,
-  GraduationCap,
-  Layers,
-  Briefcase,
-  Laptop,
-  Building2,
-  TrendingUp,
-  Gift,
   ChevronRight,
   ArrowUpRight,
   ArrowDownLeft
 } from 'lucide-react';
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../../data/initialData';
 import { useFinance } from '../../context/FinanceContext';
-
-const CATEGORY_ICON_MAP = {
-  Utensils,
-  ShoppingBag,
-  Car,
-  Zap,
-  Film,
-  HeartPulse,
-  GraduationCap,
-  Layers,
-  Briefcase,
-  Laptop,
-  Building2,
-  TrendingUp,
-  Gift,
-};
+import CategoryIcon from '../common/CategoryIcon';
 
 function getLocalDateString(dateObj) {
   const y = dateObj.getFullYear();
@@ -103,7 +74,13 @@ export default function AddTransactionModal({
   isInPhoneFrame = false,
   onSelectIOU,
 }) {
-  const { addTransaction, updateTransaction, bankName } = useFinance();
+  const {
+    addTransaction,
+    updateTransaction,
+    bankName,
+    expenseCategories,
+    incomeCategories,
+  } = useFinance();
 
   const [shouldRender, setShouldRender] = useState(isOpen);
   const [isEntered, setIsEntered] = useState(false);
@@ -159,9 +136,10 @@ export default function AddTransactionModal({
     } else {
       const defaultType = initialType === 'income' ? 'income' : 'expense';
       const now = new Date();
+      const defaultList = defaultType === 'income' ? incomeCategories : expenseCategories;
       setType(defaultType);
       setAmountStr('0');
-      setCategory(defaultType === 'income' ? 'Salary' : 'Food');
+      setCategory(defaultList[0]?.id || (defaultType === 'income' ? 'Salary' : 'Food'));
       setNote('');
       setIsTransfer(false);
       setDateValue(getLocalDateString(now));
@@ -169,7 +147,7 @@ export default function AddTransactionModal({
     }
     setActiveSheet('none');
     setErrorMsg('');
-  }, [isOpen, initialType, editTransaction]);
+  }, [isOpen, initialType, editTransaction, expenseCategories, incomeCategories]);
 
   useEffect(() => {
     if (activeSheet === 'note') {
@@ -188,10 +166,10 @@ export default function AddTransactionModal({
   const handleTypeSwitch = (nextType) => {
     if (nextType === type) return;
     setType(nextType);
-    const validList = nextType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+    const validList = nextType === 'income' ? incomeCategories : expenseCategories;
     const stillValid = validList.some((c) => c.id === category);
     if (!stillValid) {
-      setCategory(nextType === 'income' ? 'Salary' : 'Food');
+      setCategory(validList[0]?.id || (nextType === 'income' ? 'Salary' : 'Food'));
     }
   };
 
@@ -293,7 +271,7 @@ export default function AddTransactionModal({
 
   if (!shouldRender) return null;
 
-  const activeCategories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
+  const activeCategories = type === 'income' ? incomeCategories : expenseCategories;
   const formattedAmount = formatDisplayAmount(amountStr);
   const amountTextSize =
     formattedAmount.length > 10
@@ -537,7 +515,6 @@ export default function AddTransactionModal({
 
             <div className="grid grid-cols-2 gap-2.5 max-h-[52dvh] overflow-y-auto no-scrollbar">
               {activeCategories.map((cat) => {
-                const Icon = CATEGORY_ICON_MAP[cat.icon] || Layers;
                 const isSelected = category === cat.id;
                 return (
                   <button
@@ -559,9 +536,10 @@ export default function AddTransactionModal({
                           isSelected ? 'bg-white/15' : 'bg-[#10110E]'
                         }`}
                       >
-                        <Icon
+                        <CategoryIcon
+                          name={cat.icon}
                           className="w-4 h-4"
-                          style={{ color: isSelected ? '#FFFFFF' : cat.color }}
+                          style={{ color: isSelected ? '#FFFFFF' : (cat.color || '#FFFFFF') }}
                         />
                       </div>
                       <span className="text-xs font-semibold truncate">{cat.label}</span>

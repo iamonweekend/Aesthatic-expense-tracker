@@ -6,8 +6,11 @@ import {
   ChevronRight,
   Check,
   X,
+  Plus,
+  Pencil,
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
+import CategoryIcon, { CATEGORY_ICON_NAMES } from '../common/CategoryIcon';
 
 function EditableListRow({
   icon: Icon,
@@ -90,12 +93,93 @@ function EditableListRow({
   );
 }
 
+/**
+ * Inline row editor shared for creating and renaming categories with icon selection.
+ */
+function CategoryEditorRow({ initialLabel = '', initialIcon = 'Layers', onSave, onCancel }) {
+  const [label, setLabel] = useState(initialLabel);
+  const [icon, setIcon] = useState(initialIcon);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave({ label, icon });
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="py-3 flex flex-col gap-2.5">
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          placeholder="Category name"
+          autoFocus
+          className="flex-1 bg-[#171815] border border-[#242424] focus:border-white/40 rounded-xl px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
+        />
+        <button
+          type="button"
+          onClick={onCancel}
+          aria-label="Cancel category edit"
+          className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
+        <button
+          type="submit"
+          aria-label="Save category"
+          className="w-8 h-8 rounded-xl bg-white hover:bg-[#E5E5E5] text-black flex items-center justify-center transition-colors"
+        >
+          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+        </button>
+      </div>
+
+      {/* Icon Picker Strip */}
+      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        {CATEGORY_ICON_NAMES.map((iconName) => {
+          const active = icon === iconName;
+          return (
+            <button
+              key={iconName}
+              type="button"
+              onClick={() => setIcon(iconName)}
+              aria-label={`Select ${iconName} icon`}
+              className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border transition-colors ${
+                active
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#171815] text-[#858585] hover:text-white border-[#242424]'
+              }`}
+            >
+              <CategoryIcon name={iconName} className="w-3.5 h-3.5" />
+            </button>
+          );
+        })}
+      </div>
+    </form>
+  );
+}
+
 export default function SettingsView() {
-  const { userProfile, setUserProfile, updateBankName, clearAllData, showToast } = useFinance();
+  const {
+    userProfile,
+    setUserProfile,
+    updateBankName,
+    clearAllData,
+    showToast,
+    expenseCategories,
+    incomeCategories,
+    addCategory,
+    updateCategory,
+    deleteCategory,
+  } = useFinance();
+
   const [editingField, setEditingField] = useState(null);
+  const [categoryTab, setCategoryTab] = useState('expense');
+  const [editingCategoryId, setEditingCategoryId] = useState(null);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [showConfirmClear, setShowConfirmClear] = useState(false);
 
   const bankName = userProfile.bankName || 'Kotak Mahindra Bank';
+  const activeCategoryList = categoryTab === 'income' ? incomeCategories : expenseCategories;
 
   const saveDisplayName = (rawValue) => {
     const trimmed = rawValue.trim();
@@ -167,6 +251,121 @@ export default function SettingsView() {
             onCancel={() => setEditingField(null)}
             onSave={saveDisplayName}
           />
+        </div>
+      </section>
+
+      {/* Categories List Section */}
+      <section className="flex flex-col">
+        <div className="flex items-center justify-between pb-2">
+          <h3 className="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">
+            Categories
+          </h3>
+          <div className="flex items-center bg-[#10110E] border border-[#242424] rounded-full p-0.5">
+            {['expense', 'income'].map((tab) => {
+              const active = categoryTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => {
+                    setCategoryTab(tab);
+                    setEditingCategoryId(null);
+                    setIsAddingCategory(false);
+                  }}
+                  className={`px-3 py-1 rounded-full text-[11px] font-medium capitalize transition-colors ${
+                    active ? 'bg-[#171815] text-white' : 'text-[#858585] hover:text-white'
+                  }`}
+                >
+                  {tab}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="divide-y divide-[#242424] border-y border-[#242424]">
+          {activeCategoryList.map((cat) =>
+            editingCategoryId === cat.id ? (
+              <CategoryEditorRow
+                key={cat.id}
+                initialLabel={cat.label}
+                initialIcon={cat.icon || 'Layers'}
+                onCancel={() => setEditingCategoryId(null)}
+                onSave={(updates) => {
+                  const res = updateCategory(categoryTab, cat.id, updates);
+                  if (res.ok) setEditingCategoryId(null);
+                }}
+              />
+            ) : (
+              <div
+                key={cat.id}
+                className="py-3 flex items-center justify-between gap-3"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsAddingCategory(false);
+                    setEditingCategoryId(cat.id);
+                  }}
+                  className="flex-1 flex items-center gap-3 min-w-0 text-left group"
+                >
+                  <CategoryIcon
+                    name={cat.icon}
+                    className="w-4 h-4 text-[#858585] group-hover:text-white transition-colors flex-shrink-0"
+                  />
+                  <span className="text-[13px] font-medium text-white truncate">
+                    {cat.label}
+                  </span>
+                </button>
+
+                <div className="flex items-center gap-1 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsAddingCategory(false);
+                      setEditingCategoryId(cat.id);
+                    }}
+                    aria-label={`Edit ${cat.label}`}
+                    className="w-7 h-7 rounded-lg text-[#858585] hover:text-white hover:bg-[#171815] flex items-center justify-center transition-colors"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                  </button>
+                  {activeCategoryList.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => deleteCategory(categoryTab, cat.id)}
+                      aria-label={`Delete ${cat.label}`}
+                      className="w-7 h-7 rounded-lg text-[#858585] hover:text-red-400 hover:bg-[#171815] flex items-center justify-center transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            )
+          )}
+
+          {isAddingCategory ? (
+            <CategoryEditorRow
+              onCancel={() => setIsAddingCategory(false)}
+              onSave={(payload) => {
+                const res = addCategory(categoryTab, payload);
+                if (res.ok) setIsAddingCategory(false);
+              }}
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setEditingCategoryId(null);
+                setIsAddingCategory(true);
+              }}
+              className="w-full py-3.5 flex items-center gap-2.5 text-[13px] font-medium text-[#858585] hover:text-white transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Category</span>
+            </button>
+          )}
         </div>
       </section>
 
