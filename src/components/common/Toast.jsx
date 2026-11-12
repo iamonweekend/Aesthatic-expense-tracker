@@ -27,7 +27,7 @@ export default function Toast() {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#111312]/95 backdrop-blur-md border ${borderColor} shadow-2xl text-sm transition-all duration-300 animate-in fade-in slide-in-from-top-4`}
+            className={`pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#10110E]/95 backdrop-blur-md border ${borderColor} shadow-2xl text-sm transition-all duration-300 animate-in fade-in slide-in-from-top-4`}
           >
             <div className="flex items-center gap-2.5">
               <Icon className={`w-4 h-4 ${iconColor} flex-shrink-0`} />

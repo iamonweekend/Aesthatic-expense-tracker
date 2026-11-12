@@ -78,7 +78,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050706] text-white flex flex-col md:flex-row antialiased selection:bg-[#00E5A0] selection:text-black">
+    <div className="min-h-screen bg-[#000000] text-white flex flex-col md:flex-row antialiased selection:bg-[#00E5A0] selection:text-black">
       {/* Toast Notification Provider */}
       <Toast />
 
@@ -95,7 +95,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top bar for View Switcher on desktop */}
-        <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-[#292B2A] bg-[#050706]">
+        <div className="hidden md:flex items-center justify-between px-8 py-3 border-b border-[#242424] bg-[#000000]">
           <div className="flex items-center gap-2 text-xs text-[#858585]">
             <span className="w-2 h-2 rounded-full bg-[#00E5A0] animate-pulse" />
             <span className="font-medium">Apex High-Net-Worth Node</span>
@@ -120,14 +120,14 @@ export default function App() {
         </div>
 
         {/* View Container */}
-        <div className={`flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto ${phoneFrameMode ? 'flex justify-center items-start pt-6 bg-gradient-to-b from-[#0a0a0c] to-[#040404]' : ''}`}>
+        <div className={`flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto ${phoneFrameMode ? 'flex justify-center items-start pt-6 bg-gradient-to-b from-[#050505] to-[#000000]' : ''}`}>
           
           {phoneFrameMode ? (
             /* Authentic iPhone Device Frame matching reference image */
-            <div className="relative w-full max-w-[390px] rounded-[52px] bg-[#050706] border-[10px] border-[#191B1A] ring-1 ring-[#292B2A] shadow-[0_25px_70px_rgba(0,0,0,0.9)] p-4 pt-3 overflow-hidden min-h-[820px] transition-all">
+            <div className="relative w-full max-w-[390px] rounded-[52px] bg-[#000000] border-[10px] border-[#171815] ring-1 ring-[#242424] shadow-[0_25px_70px_rgba(0,0,0,0.9)] p-4 pt-3 overflow-hidden min-h-[820px] transition-all">
               {/* Dynamic Island Mockup */}
               <div className="mx-auto w-28 h-6 bg-black rounded-full mb-3 flex items-center justify-end px-3">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#111113] border border-white/10"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10110E] border border-[#242424]"></span>
               </div>
 
               {/* In-Phone Views */}

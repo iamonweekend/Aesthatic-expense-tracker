@@ -26,7 +26,7 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
     <button
       type="button"
       onClick={() => onSelect?.(transaction)}
-      className={`w-full rounded-xl hover:bg-[#191B1A]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-2.5 text-left group ${
+      className={`w-full rounded-xl hover:bg-[#171815]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-2.5 text-left group ${
         singleLine ? 'py-3 px-1.5 -mx-1.5' : 'py-2.5 px-2 -mx-2'
       }`}
     >
@@ -90,7 +90,7 @@ export function SingleLineTransactionList({
   if (!sortedTransactions.length) return null;
 
   return (
-    <div className="divide-y divide-[#292B2A]/60">
+    <div className="divide-y divide-[#242424]/60">
       {sortedTransactions.map((tx) => (
         <TransactionRow
           key={tx.id}
@@ -115,7 +115,7 @@ export default function TransactionGroupList({
 
   if (!grouped) {
     return (
-      <div className="divide-y divide-[#292B2A]/60">
+      <div className="divide-y divide-[#242424]/60">
         {transactions.map((tx) => (
           <div key={tx.id} className="py-0.5">
             <TransactionRow
@@ -137,7 +137,7 @@ export default function TransactionGroupList({
       {groups.map((group) => (
         <section key={group.dateKey}>
           {/* Date Group Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-[#292B2A]">
+          <div className="flex items-center justify-between pb-2 border-b border-[#242424]">
             <span className="text-[11px] font-semibold tracking-wider text-[#858585] uppercase">
               {group.label}
             </span>

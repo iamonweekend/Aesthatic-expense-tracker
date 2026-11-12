@@ -12,11 +12,11 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
     .slice(0, 3);
 
   return (
-    <section className="rounded-3xl bg-[#111312] border border-[#292B2A] p-4 sm:p-5 flex flex-col gap-3.5">
+    <section className="rounded-3xl bg-[#10110E] border border-[#242424] p-4 sm:p-5 flex flex-col gap-3.5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-xl bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#00E5A0]">
+          <div className="w-7 h-7 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-[#00E5A0]">
             <Users className="w-3.5 h-3.5" />
           </div>
           <h2 className="text-[13px] font-semibold text-white tracking-tight">
@@ -36,19 +36,19 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
 
       {/* Summary Strip */}
       <div className="grid grid-cols-3 gap-2 tabular-nums">
-        <div className="rounded-2xl bg-[#191B1A] border border-[#292B2A] px-3 py-2.5">
+        <div className="rounded-2xl bg-[#171815] border border-[#242424] px-3 py-2.5">
           <p className="text-[10px] text-[#858585]">They Owe</p>
           <p className="text-xs sm:text-sm font-bold text-[#00E5A0] mt-0.5 truncate">
             {formatSignedAmount(iouMetrics.outstandingReceivables, '₹', { showPlus: false })}
           </p>
         </div>
-        <div className="rounded-2xl bg-[#191B1A] border border-[#292B2A] px-3 py-2.5">
+        <div className="rounded-2xl bg-[#171815] border border-[#242424] px-3 py-2.5">
           <p className="text-[10px] text-[#858585]">I Owe</p>
           <p className="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">
             {formatSignedAmount(iouMetrics.outstandingPayables, '₹', { showPlus: false })}
           </p>
         </div>
-        <div className="rounded-2xl bg-[#191B1A] border border-[#292B2A] px-3 py-2.5">
+        <div className="rounded-2xl bg-[#171815] border border-[#242424] px-3 py-2.5">
           <p className="text-[10px] text-[#858585]">Net</p>
           <p
             className={`text-xs sm:text-sm font-bold mt-0.5 truncate ${
@@ -68,7 +68,7 @@ export default function PeoplePreviewCard({ onOpenPeople, onSelectPerson }) {
               key={p.id}
               type="button"
               onClick={() => onSelectPerson?.(p.id)}
-              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#191B1A] hover:bg-[#191B1A]/70 border border-[#292B2A] text-left flex-shrink-0 transition-colors"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#171815] hover:bg-[#171815]/70 border border-[#242424] text-left flex-shrink-0 transition-colors"
             >
               <PersonAvatar name={p.name} className="w-6 h-6 text-[10px]" />
               <span className="text-xs font-medium text-white max-w-[90px] truncate">

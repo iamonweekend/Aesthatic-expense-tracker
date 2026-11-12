@@ -303,20 +303,20 @@ export default function AddTransactionModal({
       : 'text-[54px] sm:text-[62px]';
 
   // ─── Dark theme tokens ────────────────────────────────────────────────────
-  // bg-main   = #050706   (full screen bg)
-  // bg-card   = #111312   (card/surface)
-  // bg-raised = #191B1A   (button, input)
-  // border    = #292B2A
+  // bg-main   = #000000   (full screen bg)
+  // bg-card   = #10110E   (card/surface)
+  // bg-raised = #171815   (button, input)
+  // border    = #242424
   // text-pri  = #FFFFFF
   // text-sec  = #858585
   // accent    = #00E5A0
   // ─────────────────────────────────────────────────────────────────────────
 
   const containerClasses = isInPhoneFrame
-    ? `absolute inset-0 z-[100] bg-[#050706] text-white flex flex-col justify-between overflow-hidden transition-all duration-200 ease-out ${
+    ? `absolute inset-0 z-[100] bg-[#000000] text-white flex flex-col justify-between overflow-hidden transition-all duration-200 ease-out ${
         isEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`
-    : `fixed inset-0 z-[100] h-[100dvh] w-full bg-[#050706] flex justify-center overflow-hidden transition-opacity duration-200 ${
+    : `fixed inset-0 z-[100] h-[100dvh] w-full bg-[#000000] flex justify-center overflow-hidden transition-opacity duration-200 ${
         isEntered ? 'opacity-100' : 'opacity-0'
       }`;
 
@@ -324,8 +324,8 @@ export default function AddTransactionModal({
     <div
       className={
         isInPhoneFrame
-          ? 'w-full h-full bg-[#050706] text-white flex flex-col justify-between relative pt-3 pb-5'
-          : `w-full max-w-lg h-[100dvh] bg-[#050706] text-white flex flex-col justify-between relative pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:shadow-2xl transition-transform duration-200 ease-out ${
+          ? 'w-full h-full bg-[#000000] text-white flex flex-col justify-between relative pt-3 pb-5'
+          : `w-full max-w-lg h-[100dvh] bg-[#000000] text-white flex flex-col justify-between relative pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:shadow-2xl transition-transform duration-200 ease-out ${
               isEntered ? 'translate-y-0' : 'translate-y-6'
             }`
       }
@@ -337,19 +337,19 @@ export default function AddTransactionModal({
           type="button"
           onClick={handleClose}
           aria-label="Close"
-          className="w-10 h-10 rounded-full bg-[#191B1A] hover:bg-[#292B2A] border border-[#292B2A] flex items-center justify-center text-white transition-all active:scale-90"
+          className="w-10 h-10 rounded-full bg-[#171815] hover:bg-[#242424] border border-[#242424] flex items-center justify-center text-white transition-all active:scale-90"
         >
           <X className="w-5 h-5 stroke-[2]" />
         </button>
 
         {/* Expense / Income toggle */}
-        <div className="bg-[#111312] p-1 rounded-full flex items-center border border-[#292B2A]">
+        <div className="bg-[#10110E] p-1 rounded-full flex items-center border border-[#242424]">
           <button
             type="button"
             onClick={() => handleTypeSwitch('expense')}
             className={`px-5 py-1.5 rounded-full text-[13px] transition-all duration-150 ${
               type === 'expense'
-                ? 'bg-[#191B1A] text-white font-semibold border border-[#292B2A]'
+                ? 'bg-[#171815] text-white font-semibold border border-[#242424]'
                 : 'text-[#858585] hover:text-white font-medium'
             }`}
           >
@@ -360,7 +360,7 @@ export default function AddTransactionModal({
             onClick={() => handleTypeSwitch('income')}
             className={`px-5 py-1.5 rounded-full text-[13px] transition-all duration-150 ${
               type === 'income'
-                ? 'bg-[#191B1A] text-white font-semibold border border-[#292B2A]'
+                ? 'bg-[#171815] text-white font-semibold border border-[#242424]'
                 : 'text-[#858585] hover:text-white font-medium'
             }`}
           >
@@ -377,7 +377,7 @@ export default function AddTransactionModal({
           className={`w-10 h-10 rounded-full flex items-center justify-center transition-all active:scale-90 border ${
             isTransfer
               ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
-              : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+              : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
           }`}
         >
           <ArrowLeftRight className="w-4 h-4 stroke-[2]" />
@@ -390,7 +390,7 @@ export default function AddTransactionModal({
           <button
             type="button"
             onClick={() => onSelectIOU('lend')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111312] hover:bg-[#191B1A] border border-[#292B2A] text-[12px] font-semibold text-white transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[12px] font-semibold text-white transition-all active:scale-95"
           >
             <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5A0]" />
             <span>Lend Money</span>
@@ -398,7 +398,7 @@ export default function AddTransactionModal({
           <button
             type="button"
             onClick={() => onSelectIOU('borrow')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#111312] hover:bg-[#191B1A] border border-[#292B2A] text-[12px] font-semibold text-white transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[12px] font-semibold text-white transition-all active:scale-95"
           >
             <ArrowDownLeft className="w-3.5 h-3.5 text-amber-400" />
             <span>Borrow Money</span>
@@ -433,8 +433,8 @@ export default function AddTransactionModal({
             aria-label="Backspace"
             className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 transition-all active:scale-90 ${
               amountStr !== '0'
-                ? 'text-white hover:bg-[#191B1A]'
-                : 'text-[#858585] hover:bg-[#191B1A]/60'
+                ? 'text-white hover:bg-[#171815]'
+                : 'text-[#858585] hover:bg-[#171815]/60'
             }`}
           >
             <Delete className="w-6 h-6 stroke-[1.75]" />
@@ -449,7 +449,7 @@ export default function AddTransactionModal({
         <button
           type="button"
           onClick={() => setActiveSheet('note')}
-          className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111312] hover:bg-[#191B1A] border border-[#292B2A] text-[#858585] text-xs font-medium transition-all active:scale-95 max-w-[80%]"
+          className="mt-5 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[#858585] text-xs font-medium transition-all active:scale-95 max-w-[80%]"
         >
           <FileText className="w-3.5 h-3.5 text-[#858585] flex-shrink-0" />
           <span className={`truncate ${note ? 'text-[#00E5A0] font-semibold' : ''}`}>
@@ -465,7 +465,7 @@ export default function AddTransactionModal({
           <button
             type="button"
             onClick={() => setActiveSheet('datetime')}
-            className="rounded-2xl bg-[#111312] hover:bg-[#191B1A] border border-[#292B2A] px-3.5 py-3 flex items-center gap-2.5 text-left transition-all active:scale-[0.98] min-w-0"
+            className="rounded-2xl bg-[#10110E] hover:bg-[#171815] border border-[#242424] px-3.5 py-3 flex items-center gap-2.5 text-left transition-all active:scale-[0.98] min-w-0"
           >
             <Calendar className="w-4 h-4 text-[#858585] flex-shrink-0" />
             <span className="text-[13px] font-medium text-white truncate">
@@ -476,7 +476,7 @@ export default function AddTransactionModal({
           <button
             type="button"
             onClick={() => setActiveSheet('category')}
-            className="rounded-2xl bg-[#111312] hover:bg-[#191B1A] border border-[#292B2A] px-3.5 py-3 flex items-center justify-between gap-2 text-left transition-all active:scale-[0.98] min-w-0"
+            className="rounded-2xl bg-[#10110E] hover:bg-[#171815] border border-[#242424] px-3.5 py-3 flex items-center justify-between gap-2 text-left transition-all active:scale-[0.98] min-w-0"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <LayoutGrid className="w-4 h-4 text-[#858585] flex-shrink-0" />
@@ -493,7 +493,7 @@ export default function AddTransactionModal({
               key={key}
               type="button"
               onClick={() => handleKeyPress(key)}
-              className="h-[56px] sm:h-[62px] rounded-2xl bg-[#111312] hover:bg-[#191B1A] active:bg-[#292B2A] active:scale-[0.96] border border-[#292B2A] flex items-center justify-center text-2xl font-semibold text-white transition-all duration-100 select-none"
+              className="h-[56px] sm:h-[62px] rounded-2xl bg-[#10110E] hover:bg-[#171815] active:bg-[#242424] active:scale-[0.96] border border-[#242424] flex items-center justify-center text-2xl font-semibold text-white transition-all duration-100 select-none"
             >
               {key}
             </button>
@@ -518,10 +518,10 @@ export default function AddTransactionModal({
           onClick={() => setActiveSheet('none')}
         >
           <div
-            className="w-full bg-[#111312] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#292B2A]"
+            className="w-full bg-[#10110E] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#242424]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-10 h-1 bg-[#292B2A] rounded-full mx-auto mb-4" />
+            <div className="w-10 h-1 bg-[#242424] rounded-full mx-auto mb-4" />
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-white tracking-tight">
                 {type === 'income' ? 'Income Category' : 'Expense Category'}
@@ -529,7 +529,7 @@ export default function AddTransactionModal({
               <button
                 type="button"
                 onClick={() => setActiveSheet('none')}
-                className="w-8 h-8 rounded-full bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] hover:text-white"
+                className="w-8 h-8 rounded-full bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -550,13 +550,13 @@ export default function AddTransactionModal({
                     className={`flex items-center justify-between p-3 rounded-2xl border transition-all active:scale-[0.97] ${
                       isSelected
                         ? 'bg-[#00E5A0]/15 text-white border-[#00E5A0]/40'
-                        : 'bg-[#191B1A] hover:bg-[#292B2A] text-white border-[#292B2A]'
+                        : 'bg-[#171815] hover:bg-[#242424] text-white border-[#242424]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div
                         className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                          isSelected ? 'bg-[#00E5A0]/20' : 'bg-[#111312]'
+                          isSelected ? 'bg-[#00E5A0]/20' : 'bg-[#10110E]'
                         }`}
                       >
                         <Icon
@@ -582,16 +582,16 @@ export default function AddTransactionModal({
           onClick={() => setActiveSheet('none')}
         >
           <div
-            className="w-full bg-[#111312] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#292B2A]"
+            className="w-full bg-[#10110E] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#242424]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-10 h-1 bg-[#292B2A] rounded-full mx-auto mb-4" />
+            <div className="w-10 h-1 bg-[#242424] rounded-full mx-auto mb-4" />
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-base font-bold text-white tracking-tight">Date &amp; Time</h3>
               <button
                 type="button"
                 onClick={() => setActiveSheet('none')}
-                className="w-8 h-8 rounded-full bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] hover:text-white"
+                className="w-8 h-8 rounded-full bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -606,7 +606,7 @@ export default function AddTransactionModal({
                   setDateValue(getLocalDateString(now));
                   setTimeValue(getLocalTimeString(now));
                 }}
-                className="flex-1 py-2 rounded-xl bg-[#191B1A] hover:bg-[#292B2A] border border-[#292B2A] text-xs font-semibold text-white transition-colors"
+                className="flex-1 py-2 rounded-xl bg-[#171815] hover:bg-[#242424] border border-[#242424] text-xs font-semibold text-white transition-colors"
               >
                 Now
               </button>
@@ -617,7 +617,7 @@ export default function AddTransactionModal({
                   yest.setDate(yest.getDate() - 1);
                   setDateValue(getLocalDateString(yest));
                 }}
-                className="flex-1 py-2 rounded-xl bg-[#191B1A] hover:bg-[#292B2A] border border-[#292B2A] text-xs font-semibold text-white transition-colors"
+                className="flex-1 py-2 rounded-xl bg-[#171815] hover:bg-[#242424] border border-[#242424] text-xs font-semibold text-white transition-colors"
               >
                 Yesterday
               </button>
@@ -630,7 +630,7 @@ export default function AddTransactionModal({
                   type="date"
                   value={dateValue}
                   onChange={(e) => setDateValue(e.target.value)}
-                  className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
+                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
                 />
               </div>
               <div>
@@ -639,7 +639,7 @@ export default function AddTransactionModal({
                   type="time"
                   value={timeValue}
                   onChange={(e) => setTimeValue(e.target.value)}
-                  className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
+                  className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-3 text-xs font-semibold text-white outline-none focus:border-[#00E5A0]/50 [color-scheme:dark]"
                 />
               </div>
             </div>
@@ -662,16 +662,16 @@ export default function AddTransactionModal({
           onClick={() => setActiveSheet('none')}
         >
           <div
-            className="w-full bg-[#111312] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#292B2A]"
+            className="w-full bg-[#10110E] rounded-t-[28px] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl border-t border-[#242424]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-10 h-1 bg-[#292B2A] rounded-full mx-auto mb-4" />
+            <div className="w-10 h-1 bg-[#242424] rounded-full mx-auto mb-4" />
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-base font-bold text-white tracking-tight">Transaction Note</h3>
               <button
                 type="button"
                 onClick={() => setActiveSheet('none')}
-                className="w-8 h-8 rounded-full bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] hover:text-white"
+                className="w-8 h-8 rounded-full bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -691,7 +691,7 @@ export default function AddTransactionModal({
                 placeholder="e.g. Coffee at Starbucks, Uber ride, Salary..."
                 value={draftNote}
                 onChange={(e) => setDraftNote(e.target.value)}
-                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-4 py-3.5 text-sm font-medium text-white placeholder-[#858585] outline-none focus:border-[#00E5A0]/50 transition-colors"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-4 py-3.5 text-sm font-medium text-white placeholder-[#858585] outline-none focus:border-[#00E5A0]/50 transition-colors"
               />
 
               <div className="flex gap-2.5">
@@ -703,7 +703,7 @@ export default function AddTransactionModal({
                       setNote('');
                       setActiveSheet('none');
                     }}
-                    className="px-4 py-3.5 rounded-2xl bg-[#191B1A] hover:bg-[#292B2A] border border-[#292B2A] text-white text-xs font-semibold transition-colors"
+                    className="px-4 py-3.5 rounded-2xl bg-[#171815] hover:bg-[#242424] border border-[#242424] text-white text-xs font-semibold transition-colors"
                   >
                     Clear
                   </button>

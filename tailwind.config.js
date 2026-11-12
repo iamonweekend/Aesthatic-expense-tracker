@@ -8,13 +8,13 @@ export default {
     extend: {
       colors: {
         fintech: {
-          bg: '#050706',
-          surface: '#191B1A',
-          card: '#111312',
-          'card-hover': '#191B1A',
-          card2: '#191B1A',
-          border: '#292B2A',
-          'border-light': '#292B2A',
+          bg: '#000000',
+          surface: '#171815',
+          card: '#10110E',
+          'card-hover': '#171815',
+          card2: '#171815',
+          border: '#242424',
+          'border-light': '#242424',
           green: '#00E5A0',
           'green-light': '#00E5A0',
           'green-glow': 'rgba(0, 229, 160, 0.16)',
@@ -37,7 +37,7 @@ export default {
       },
       boxShadow: {
         'card': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
-        'glow-green': '0 0 20px -3px rgba(32, 215, 107, 0.3)',
+        'glow-green': '0 0 20px -3px rgba(0, 229, 160, 0.3)',
         'inner-glow': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.08)',
       }
     },

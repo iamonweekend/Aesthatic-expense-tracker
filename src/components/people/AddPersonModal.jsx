@@ -51,10 +51,10 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm rounded-3xl bg-[#111312] border border-[#292B2A] p-5 shadow-2xl"
+        className="w-full max-w-sm rounded-3xl bg-[#10110E] border border-[#242424] p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3 border-b border-[#292B2A]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-[#00E5A0]/15 border border-[#00E5A0]/25 flex items-center justify-center text-[#00E5A0]">
               <UserPlus className="w-4 h-4" />
@@ -67,7 +67,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-xl bg-[#191B1A] border border-[#292B2A] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -87,7 +87,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
                 setError('');
               }}
               placeholder="e.g. Rohan Sharma"
-              className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="e.g. Roommate, Office, Friend"
-              className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white placeholder-[#858585] outline-none transition-colors"
             />
           </div>
 
@@ -110,7 +110,7 @@ export default function AddPersonModal({ isOpen, onClose, editPerson = null, onS
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-2xl bg-[#191B1A] border border-[#292B2A] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
+              className="flex-1 py-2.5 rounded-2xl bg-[#171815] border border-[#242424] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
             >
               Cancel
             </button>

@@ -43,7 +43,7 @@ export default function SettingsView() {
       </div>
 
       {/* Connected Bank Account Management (Primary focus per user instruction) */}
-      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A] relative overflow-hidden">
+      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424] relative overflow-hidden">
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-[#00E5A0]/15 border border-[#00E5A0]/30 flex items-center justify-center text-[#00E5A0]">
@@ -70,7 +70,7 @@ export default function SettingsView() {
                 placeholder="e.g. Kotak Mahindra Bank"
                 value={bankNameInput}
                 onChange={(e) => setBankNameInput(e.target.value)}
-                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
             <div>
@@ -82,7 +82,7 @@ export default function SettingsView() {
                 placeholder="e.g. •••• 4821"
                 value={accountNumberInput}
                 onChange={(e) => setAccountNumberInput(e.target.value)}
-                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function SettingsView() {
       </div>
 
       {/* Profile Card */}
-      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A]">
+      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424]">
         <div className="flex items-center gap-4 mb-4">
           <div className="relative">
             <img
@@ -130,7 +130,7 @@ export default function SettingsView() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export default function SettingsView() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
+                className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0]"
               />
             </div>
           </div>
@@ -149,12 +149,12 @@ export default function SettingsView() {
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full bg-[#191B1A] border border-[#292B2A] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0] cursor-pointer"
+              className="w-full bg-[#171815] border border-[#242424] rounded-2xl px-3.5 py-2.5 text-xs text-white outline-none focus:border-[#00E5A0] cursor-pointer"
             >
-              <option value="INR" className="bg-[#191B1A]">INR (₹) — Indian Rupee (Default)</option>
-              <option value="USD" className="bg-[#191B1A]">USD ($) — US Dollar</option>
-              <option value="EUR" className="bg-[#191B1A]">EUR (€) — Euro</option>
-              <option value="GBP" className="bg-[#191B1A]">GBP (£) — British Pound</option>
+              <option value="INR" className="bg-[#171815]">INR (₹) — Indian Rupee (Default)</option>
+              <option value="USD" className="bg-[#171815]">USD ($) — US Dollar</option>
+              <option value="EUR" className="bg-[#171815]">EUR (€) — Euro</option>
+              <option value="GBP" className="bg-[#171815]">GBP (£) — British Pound</option>
             </select>
           </div>
 
@@ -170,7 +170,7 @@ export default function SettingsView() {
       </div>
 
       {/* Data Management */}
-      <div className="p-5 rounded-3xl bg-[#111312] border border-[#292B2A] space-y-3">
+      <div className="p-5 rounded-3xl bg-[#10110E] border border-[#242424] space-y-3">
         <h3 className="text-sm font-semibold text-white">Data Management</h3>
         <p className="text-xs text-[#858585]">
           All transactions are maintained locally with ₹0 initial baseline.

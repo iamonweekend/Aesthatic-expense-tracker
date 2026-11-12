@@ -136,11 +136,11 @@ export default function RepaymentModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#111312] border border-[#292B2A] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl max-h-[92dvh] overflow-y-auto no-scrollbar"
+        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#10110E] border border-[#242424] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl max-h-[92dvh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#292B2A]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2.5 min-w-0">
             <PersonAvatar name={person.name} className="w-9 h-9 text-xs" />
             <div className="min-w-0">
@@ -159,7 +159,7 @@ export default function RepaymentModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-xl bg-[#191B1A] border border-[#292B2A] text-[#858585] hover:text-white flex items-center justify-center transition-colors flex-shrink-0"
+            className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors flex-shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -177,7 +177,7 @@ export default function RepaymentModal({
               className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 isReceived
                   ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
-                  : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
               }`}
             >
               <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -192,7 +192,7 @@ export default function RepaymentModal({
               className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 !isReceived
                   ? 'bg-[#BF5AF2]/15 border-[#BF5AF2]/40 text-[#BF5AF2]'
-                  : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -203,7 +203,7 @@ export default function RepaymentModal({
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           {/* Outstanding Info & Full Fill Chip */}
-          <div className="rounded-2xl bg-[#191B1A] border border-[#292B2A] p-3.5 flex items-center justify-between gap-2">
+          <div className="rounded-2xl bg-[#171815] border border-[#242424] p-3.5 flex items-center justify-between gap-2">
             <div>
               <p className="text-[11px] text-[#858585]">
                 {isReceived ? 'They Owe You' : 'You Owe Them'}
@@ -232,10 +232,10 @@ export default function RepaymentModal({
               Repayment Amount (₹)
             </label>
             <div
-              className={`flex items-center gap-2 rounded-2xl bg-[#191B1A] border px-4 py-3 transition-colors ${
+              className={`flex items-center gap-2 rounded-2xl bg-[#171815] border px-4 py-3 transition-colors ${
                 exceedsLimit
                   ? 'border-[#FF453A]'
-                  : 'border-[#292B2A] focus-within:border-[#00E5A0]/60'
+                  : 'border-[#242424] focus-within:border-[#00E5A0]/60'
               }`}
             >
               <span className="text-xl font-bold text-[#858585]">₹</span>
@@ -288,7 +288,7 @@ export default function RepaymentModal({
                 type="date"
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
             <div>
@@ -300,7 +300,7 @@ export default function RepaymentModal({
                 type="time"
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
           </div>
@@ -316,7 +316,7 @@ export default function RepaymentModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Partial UPI settlement..."
-              className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
             />
           </div>
 
@@ -326,7 +326,7 @@ export default function RepaymentModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-2xl bg-[#191B1A] border border-[#292B2A] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
+              className="flex-1 py-3 rounded-2xl bg-[#171815] border border-[#242424] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
             >
               Cancel
             </button>

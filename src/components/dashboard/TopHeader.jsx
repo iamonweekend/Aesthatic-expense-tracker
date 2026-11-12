@@ -43,8 +43,8 @@ export default function TopHeader({
           aria-expanded={isSearchOpen}
           className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors relative ${
             isSearchOpen || hasSearch
-              ? 'bg-[#191B1A] border-[#00E5A0]/50 text-[#00E5A0]'
-              : 'bg-[#111312] border-[#292B2A] text-white hover:bg-[#191B1A]'
+              ? 'bg-[#171815] border-[#00E5A0]/50 text-[#00E5A0]'
+              : 'bg-[#10110E] border-[#242424] text-white hover:bg-[#171815]'
           }`}
         >
           <Search className="w-[17px] h-[17px]" />
@@ -60,8 +60,8 @@ export default function TopHeader({
           aria-expanded={isFilterOpen}
           className={`h-9 px-3 rounded-xl border flex items-center gap-1.5 transition-colors relative ${
             isFilterOpen || hasActiveFilter
-              ? 'bg-[#191B1A] border-[#00E5A0]/50 text-[#00E5A0]'
-              : 'bg-[#111312] border-[#292B2A] text-white hover:bg-[#191B1A]'
+              ? 'bg-[#171815] border-[#00E5A0]/50 text-[#00E5A0]'
+              : 'bg-[#10110E] border-[#242424] text-white hover:bg-[#171815]'
           }`}
         >
           <SlidersHorizontal className="w-[16px] h-[16px]" />
@@ -78,7 +78,7 @@ export default function TopHeader({
 
       {/* Collapsible Minimal Search Input */}
       {isSearchOpen && (
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#111312] border border-[#292B2A] focus-within:border-[#00E5A0]/60 transition-colors">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#10110E] border border-[#242424] focus-within:border-[#00E5A0]/60 transition-colors">
           <Search className="w-4 h-4 text-[#858585] flex-shrink-0" />
           <input
             ref={inputRef}
@@ -99,7 +99,7 @@ export default function TopHeader({
                 }
               }}
               aria-label={hasSearch ? 'Clear search' : 'Close search'}
-              className="w-6 h-6 rounded-lg bg-[#191B1A] text-[#858585] hover:text-white flex items-center justify-center transition-colors flex-shrink-0"
+              className="w-6 h-6 rounded-lg bg-[#171815] text-[#858585] hover:text-white flex items-center justify-center transition-colors flex-shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -109,7 +109,7 @@ export default function TopHeader({
 
       {/* Collapsible Filter Panel */}
       {isFilterOpen && (
-        <div className="p-3.5 rounded-2xl bg-[#111312] border border-[#292B2A] flex flex-col gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#10110E] border border-[#242424] flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#858585]">
               Filter
@@ -138,7 +138,7 @@ export default function TopHeader({
                   className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-medium border transition-colors ${
                     active
                       ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
-                      : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                      : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
                   }`}
                 >
                   {opt.label}
@@ -160,7 +160,7 @@ export default function TopHeader({
                     className={`px-3 py-1 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${
                       active
                         ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
-                        : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                        : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
                     }`}
                   >
                     {cat === 'all' ? 'All Categories' : cat}

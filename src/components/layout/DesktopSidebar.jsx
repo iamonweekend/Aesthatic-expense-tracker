@@ -18,7 +18,7 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-[#050706] border-r border-[#292B2A] p-5 justify-between flex-shrink-0">
+    <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 bg-[#000000] border-r border-[#242424] p-5 justify-between flex-shrink-0">
       <div>
         {/* Brand Header */}
         <div className="flex items-center justify-between px-2 mb-8">
@@ -59,7 +59,7 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-all ${
                   isActive
                     ? 'bg-white/10 text-white font-bold border border-white/10 shadow-sm'
-                    : 'text-[#858585] hover:text-white hover:bg-[#191B1A]'
+                    : 'text-[#858585] hover:text-white hover:bg-[#171815]'
                 }`}
               >
                 <Icon className={`w-4 h-4 ${isActive ? 'text-[#00E5A0]' : 'text-[#858585]'}`} />

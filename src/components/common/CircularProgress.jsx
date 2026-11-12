@@ -5,7 +5,7 @@ export default function CircularProgress({
   size = 80,
   strokeWidth = 6,
   strokeColor = '#FFFFFF',
-  trackColor = '#27272a',
+  trackColor = '#242424',
   showLabel = true,
   labelSuffix = '%'
 }) {

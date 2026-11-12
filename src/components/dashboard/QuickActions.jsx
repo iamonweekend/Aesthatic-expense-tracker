@@ -16,9 +16,9 @@ export default function QuickActions({ onOpenExpense, onOpenIncome }) {
       {/* Income Button (Changed from Request) */}
       <button
         onClick={onOpenIncome}
-        className="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#18181b] hover:bg-[#222227] text-white font-bold text-sm border border-white/10 transition-all transform active:scale-[0.98]"
+        className="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#171815] hover:bg-[#242424] text-white font-bold text-sm border border-[#242424] transition-all transform active:scale-[0.98]"
       >
-        <ArrowDownLeft className="w-4 h-4 text-[#20D76B] stroke-[2.5]" />
+        <ArrowDownLeft className="w-4 h-4 text-[#00E5A0] stroke-[2.5]" />
         <span>Income</span>
       </button>
     </div>

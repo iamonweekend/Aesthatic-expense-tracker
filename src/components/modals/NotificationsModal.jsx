@@ -43,18 +43,18 @@ export default function NotificationsModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-sm bg-[#111312] border border-[#292B2A] rounded-3xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto no-scrollbar"
+        className="w-full max-w-sm bg-[#10110E] border border-[#242424] rounded-3xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#292B2A]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2">
             <Bell className="w-4 h-4 text-[#00E5A0]" />
             <h3 className="text-base font-bold text-white tracking-tight">Notifications</h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#191B1A] hover:bg-[#292B2A] flex items-center justify-center text-[#858585] hover:text-white transition-colors"
+            className="w-8 h-8 rounded-full bg-[#171815] hover:bg-[#242424] flex items-center justify-center text-[#858585] hover:text-white transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -67,8 +67,8 @@ export default function NotificationsModal({ isOpen, onClose }) {
               key={n.id}
               className={`p-3.5 rounded-2xl border transition-all ${
                 n.unread
-                  ? 'bg-[#191B1A] border-[#292B2A]'
-                  : 'bg-[#111312] border-[#292B2A]/60 opacity-80'
+                  ? 'bg-[#171815] border-[#242424]'
+                  : 'bg-[#10110E] border-[#242424]/60 opacity-80'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -87,7 +87,7 @@ export default function NotificationsModal({ isOpen, onClose }) {
 
         <button
           onClick={onClose}
-          className="w-full mt-4 py-2.5 rounded-full bg-[#191B1A] border border-[#292B2A] hover:bg-[#292B2A] text-white text-xs font-semibold transition-colors"
+          className="w-full mt-4 py-2.5 rounded-full bg-[#171815] border border-[#242424] hover:bg-[#242424] text-white text-xs font-semibold transition-colors"
         >
           Mark all as read
         </button>

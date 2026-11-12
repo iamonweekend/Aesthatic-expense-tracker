@@ -26,7 +26,7 @@ function NavBtn({ item, activeTab, onSelectTab }) {
         relative flex flex-col items-center justify-center gap-[3px]
         w-14 h-full rounded-full
         transition-all duration-200 active:scale-90
-        ${isActive ? 'text-white' : 'text-[#555857] hover:text-[#a0a0a0]'}
+        ${isActive ? 'text-white' : 'text-[#858585] hover:text-white'}
       `}
     >
       <Icon
@@ -62,8 +62,8 @@ export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx })
             absolute left-1/2 -translate-x-1/2
             -top-[30px] z-20
             w-[62px] h-[62px] rounded-full
-            bg-[#1e1e1e] hover:bg-[#2a2a2a]
-            border border-white/[0.14]
+            bg-[#171815] hover:bg-[#242424]
+            border border-[#242424]
             shadow-[0_10px_36px_rgba(0,0,0,0.75),0_3px_10px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)]
             flex items-center justify-center text-white
             active:scale-90 transition-all duration-200 group
@@ -80,9 +80,9 @@ export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx })
             className="
               flex-1 flex items-center justify-evenly
               rounded-l-full rounded-r-[26px]
-              bg-[#111312]/90
+              bg-[#10110E]/90
               backdrop-blur-2xl
-              border border-white/[0.09]
+              border border-[#242424]
               shadow-[0_8px_32px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)]
             "
           >
@@ -101,9 +101,9 @@ export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx })
             className="
               flex-1 flex items-center justify-evenly
               rounded-r-full rounded-l-[26px]
-              bg-[#111312]/90
+              bg-[#10110E]/90
               backdrop-blur-2xl
-              border border-white/[0.09]
+              border border-[#242424]
               shadow-[0_8px_32px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)]
             "
           >
@@ -133,13 +133,13 @@ export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx })
           <path
             d="M 0 20 Q 36 -6 72 20"
             fill="none"
-            stroke="rgba(255,255,255,0.055)"
+            stroke="#242424"
             strokeWidth="1"
           />
           {/* Bottom fill — connects the two halves seamlessly at the bottom */}
           <path
             d="M 0 20 Q 36 -6 72 20 L 72 68 L 0 68 Z"
-            fill="rgba(17,19,18,0.90)"
+            fill="rgba(16,17,14,0.90)"
           />
         </svg>
 

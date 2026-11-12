@@ -158,11 +158,11 @@ export default function LendBorrowModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#111312] border border-[#292B2A] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl max-h-[92dvh] overflow-y-auto no-scrollbar"
+        className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#10110E] border border-[#242424] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl max-h-[92dvh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#292B2A]">
+        <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
           <div className="flex items-center gap-2.5">
             <div
               className={`w-8 h-8 rounded-xl border flex items-center justify-center ${
@@ -195,7 +195,7 @@ export default function LendBorrowModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-xl bg-[#191B1A] border border-[#292B2A] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -204,7 +204,7 @@ export default function LendBorrowModal({
         {/* Optional switch back to Expense / Income when triggered from + */}
         {onSwitchToCashbook && !editRecord && (
           <div className="mt-3 flex items-center justify-center">
-            <div className="inline-flex p-1 rounded-full bg-[#191B1A] border border-[#292B2A] gap-1">
+            <div className="inline-flex p-1 rounded-full bg-[#171815] border border-[#242424] gap-1">
               <button
                 type="button"
                 onClick={() => onSwitchToCashbook('expense')}
@@ -250,7 +250,7 @@ export default function LendBorrowModal({
               className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 isLend
                   ? 'bg-[#00E5A0]/15 border-[#00E5A0]/40 text-[#00E5A0]'
-                  : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -262,7 +262,7 @@ export default function LendBorrowModal({
               className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                 !isLend
                   ? 'bg-[#FF9F0A]/15 border-[#FF9F0A]/40 text-[#FF9F0A]'
-                  : 'bg-[#191B1A] border-[#292B2A] text-[#858585] hover:text-white'
+                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
               }`}
             >
               <ArrowDownLeft className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export default function LendBorrowModal({
             </div>
 
             {isCreatingPerson ? (
-              <div className="p-3 rounded-2xl bg-[#191B1A] border border-[#292B2A] space-y-2.5">
+              <div className="p-3 rounded-2xl bg-[#171815] border border-[#242424] space-y-2.5">
                 <input
                   type="text"
                   value={newPersonName}
@@ -304,7 +304,7 @@ export default function LendBorrowModal({
                     setError('');
                   }}
                   placeholder="Enter person's name (e.g. Amit)"
-                  className="w-full rounded-xl bg-[#111312] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
+                  className="w-full rounded-xl bg-[#10110E] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
                 />
                 <div className="flex gap-2">
                   <input
@@ -312,7 +312,7 @@ export default function LendBorrowModal({
                     value={newPersonNote}
                     onChange={(e) => setNewPersonNote(e.target.value)}
                     placeholder="Optional note (e.g. Friend)"
-                    className="flex-1 rounded-xl bg-[#111312] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
+                    className="flex-1 rounded-xl bg-[#10110E] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
                   />
                   <button
                     type="button"
@@ -332,13 +332,13 @@ export default function LendBorrowModal({
                     setPersonId(e.target.value);
                     setError('');
                   }}
-                  className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white outline-none cursor-pointer"
+                  className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-sm text-white outline-none cursor-pointer"
                 >
-                  <option value="" className="bg-[#111312]">
+                  <option value="" className="bg-[#10110E]">
                     Select a person...
                   </option>
                   {peopleWithBalances.map((p) => (
-                    <option key={p.id} value={p.id} className="bg-[#111312] text-white">
+                    <option key={p.id} value={p.id} className="bg-[#10110E] text-white">
                       {p.name}
                       {p.summary.outstandingLent > 0
                         ? ` (Owes you ₹${p.summary.outstandingLent.toLocaleString('en-IN')})`
@@ -350,7 +350,7 @@ export default function LendBorrowModal({
                 </select>
 
                 {selectedPerson && (
-                  <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#191B1A]/70 border border-[#292B2A] text-[11px]">
+                  <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#171815]/70 border border-[#242424] text-[11px]">
                     <div className="flex items-center gap-2 min-w-0">
                       <PersonAvatar name={selectedPerson.name} className="w-6 h-6 text-[10px]" />
                       <span className="text-white font-medium truncate">
@@ -375,7 +375,7 @@ export default function LendBorrowModal({
             <label className="block text-[11px] font-medium text-[#858585] mb-1.5">
               Amount (₹)
             </label>
-            <div className="flex items-center gap-2 rounded-2xl bg-[#191B1A] border border-[#292B2A] focus-within:border-[#00E5A0]/60 px-4 py-3 transition-colors">
+            <div className="flex items-center gap-2 rounded-2xl bg-[#171815] border border-[#242424] focus-within:border-[#00E5A0]/60 px-4 py-3 transition-colors">
               <span className="text-xl font-bold text-[#858585]">₹</span>
               <input
                 type="number"
@@ -404,7 +404,7 @@ export default function LendBorrowModal({
                 type="date"
                 value={dateStr}
                 onChange={(e) => setDateStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
             <div>
@@ -416,7 +416,7 @@ export default function LendBorrowModal({
                 type="time"
                 value={timeStr}
                 onChange={(e) => setTimeStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3 py-2.5 text-xs font-medium text-white outline-none"
               />
             </div>
           </div>
@@ -432,7 +432,7 @@ export default function LendBorrowModal({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder={isLend ? 'e.g. Dinner split, rent advance...' : 'e.g. Cab fare, movie tickets...'}
-              className="w-full rounded-2xl bg-[#191B1A] border border-[#292B2A] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-[#00E5A0]/60 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
             />
           </div>
 
@@ -442,7 +442,7 @@ export default function LendBorrowModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3 rounded-2xl bg-[#191B1A] border border-[#292B2A] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
+              className="flex-1 py-3 rounded-2xl bg-[#171815] border border-[#242424] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
             >
               Cancel
             </button>

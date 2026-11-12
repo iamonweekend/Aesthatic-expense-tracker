@@ -25,8 +25,8 @@ export default function RecentTransactionsWidget({
 
       {/* Empty States or Single-Line Ledger */}
       {totalStoredCount === 0 ? (
-        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-12 px-6 text-center flex flex-col items-center">
-          <div className="w-11 h-11 rounded-xl bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] mb-3">
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-12 px-6 text-center flex flex-col items-center">
+          <div className="w-11 h-11 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] mb-3">
             <Inbox className="w-5 h-5" />
           </div>
           <p className="text-sm font-semibold text-white">No transactions yet</p>
@@ -35,7 +35,7 @@ export default function RecentTransactionsWidget({
           </p>
         </div>
       ) : transactions.length === 0 ? (
-        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-10 px-6 text-center flex flex-col items-center">
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-10 px-6 text-center flex flex-col items-center">
           <p className="text-sm font-semibold text-white">
             {hasFilters ? 'No matching transactions' : `No transactions in ${selectedPeriodLabel}`}
           </p>
@@ -48,14 +48,14 @@ export default function RecentTransactionsWidget({
             <button
               type="button"
               onClick={onResetFilters}
-              className="mt-4 px-4 py-1.5 rounded-xl bg-[#191B1A] border border-[#292B2A] text-xs font-medium text-[#00E5A0] hover:bg-[#191B1A]/80 transition-colors"
+              className="mt-4 px-4 py-1.5 rounded-xl bg-[#171815] border border-[#242424] text-xs font-medium text-[#00E5A0] hover:bg-[#171815]/80 transition-colors"
             >
               Clear filters
             </button>
           )}
         </div>
       ) : (
-        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] px-4 py-2">
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] px-4 py-2">
           <SingleLineTransactionList
             transactions={transactions}
             currencySymbol={currencySymbol}

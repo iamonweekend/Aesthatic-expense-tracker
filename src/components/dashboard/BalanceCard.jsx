@@ -48,7 +48,7 @@ export default function BalanceCard({
     const hasIncome = income > 0;
     const spentRatioOfIncome = hasIncome ? Math.min(100, Math.round((expense / income) * 100)) : 0;
 
-    // Bar segments using subtle #00E5A0 and dark grey #292B2A / #3A3D3B tones
+    // Bar segments using subtle #00E5A0 and dark grey #242424 / #333333 tones
     let segments = [];
     if (expense > 0) {
       if (hasIncome && expense < income) {
@@ -62,7 +62,7 @@ export default function BalanceCard({
         ];
       } else {
         // Show top spending category proportions across the bar
-        const segmentShades = ['bg-[#00E5A0]', 'bg-[#00E5A0]/45', 'bg-[#3A3D3B]', 'bg-[#292B2A]'];
+        const segmentShades = ['bg-[#00E5A0]', 'bg-[#00E5A0]/45', 'bg-[#333333]', 'bg-[#242424]'];
         const top = sortedCats.slice(0, 3);
         const othersSum = sortedCats.slice(3).reduce((acc, item) => acc + item.value, 0);
         const combined = othersSum > 0 ? [...top, { name: 'Other', value: othersSum }] : top;
@@ -70,7 +70,7 @@ export default function BalanceCard({
         segments = combined.map((item, idx) => ({
           key: item.name,
           pct: Math.max(3, (item.value / expense) * 100),
-          colorClass: segmentShades[idx] || 'bg-[#292B2A]',
+          colorClass: segmentShades[idx] || 'bg-[#242424]',
         }));
       }
     }
@@ -88,7 +88,7 @@ export default function BalanceCard({
   const isPositiveOrZero = cashBalance >= 0;
 
   return (
-    <section className="rounded-3xl bg-[#111312] border border-[#292B2A] p-5 flex flex-col gap-5">
+    <section className="rounded-3xl bg-[#10110E] border border-[#242424] p-5 flex flex-col gap-5">
       {/* Top Row: Net Total Label + Bank Link + Period Selector */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
@@ -120,7 +120,7 @@ export default function BalanceCard({
             onClick={() => setDropdownOpen((prev) => !prev)}
             aria-haspopup="listbox"
             aria-expanded={dropdownOpen}
-            className="px-3 py-1.5 rounded-xl bg-[#191B1A] border border-[#292B2A] hover:border-[#3a3d3b] text-xs font-medium text-white flex items-center gap-1.5 transition-colors"
+            className="px-3 py-1.5 rounded-xl bg-[#171815] border border-[#242424] hover:border-[#333333] text-xs font-medium text-white flex items-center gap-1.5 transition-colors"
           >
             <span>{currentPeriodLabel}</span>
             <ChevronDown
@@ -134,7 +134,7 @@ export default function BalanceCard({
             <div
               role="listbox"
               aria-label="Select period"
-              className="absolute right-0 mt-1.5 w-36 rounded-2xl bg-[#191B1A] border border-[#292B2A] p-1.5 shadow-xl z-30"
+              className="absolute right-0 mt-1.5 w-36 rounded-2xl bg-[#171815] border border-[#242424] p-1.5 shadow-xl z-30"
             >
               {PERIOD_OPTIONS.map((option) => {
                 const isSelected = option.id === selectedPeriod;
@@ -150,8 +150,8 @@ export default function BalanceCard({
                     }}
                     className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-medium flex items-center justify-between transition-colors ${
                       isSelected
-                        ? 'bg-[#111312] text-[#00E5A0]'
-                        : 'text-[#858585] hover:text-white hover:bg-[#111312]/60'
+                        ? 'bg-[#10110E] text-[#00E5A0]'
+                        : 'text-[#858585] hover:text-white hover:bg-[#10110E]/60'
                     }`}
                   >
                     <span>{option.label}</span>
@@ -195,7 +195,7 @@ export default function BalanceCard({
       </div>
 
       {/* Minimal Thin Horizontal Spending Overview */}
-      <div className="pt-4 border-t border-[#292B2A] flex flex-col gap-2">
+      <div className="pt-4 border-t border-[#242424] flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-medium text-[#858585]">Spending Overview</span>
           <span className="text-[11px] font-medium text-white tabular-nums">
@@ -207,7 +207,7 @@ export default function BalanceCard({
           </span>
         </div>
 
-        <div className="h-1.5 w-full rounded-full bg-[#191B1A] border border-[#292B2A]/60 overflow-hidden flex gap-[2px]">
+        <div className="h-1.5 w-full rounded-full bg-[#171815] border border-[#242424]/60 overflow-hidden flex gap-[2px]">
           {spendingOverview.segments.map((seg) => (
             <div
               key={seg.key}

@@ -18,8 +18,8 @@ export default function TransactionsView({ onSelectTransaction }) {
 
       {/* Single-Line Transactions List */}
       {transactions.length === 0 ? (
-        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] py-12 px-6 text-center flex flex-col items-center">
-          <div className="w-11 h-11 rounded-xl bg-[#191B1A] border border-[#292B2A] flex items-center justify-center text-[#858585] mb-3">
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-12 px-6 text-center flex flex-col items-center">
+          <div className="w-11 h-11 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] mb-3">
             <Inbox className="w-5 h-5" />
           </div>
           <p className="text-sm font-semibold text-white">No transactions recorded</p>
@@ -28,7 +28,7 @@ export default function TransactionsView({ onSelectTransaction }) {
           </p>
         </div>
       ) : (
-        <div className="rounded-3xl bg-[#111312] border border-[#292B2A] px-4 py-2">
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] px-4 py-2">
           <SingleLineTransactionList
             transactions={transactions}
             currencySymbol={currencySymbol}
