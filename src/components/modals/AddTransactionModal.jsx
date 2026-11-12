@@ -7,9 +7,7 @@ import {
   LayoutGrid,
   Check,
   FileText,
-  ChevronRight,
-  ArrowUpRight,
-  ArrowDownLeft
+  ChevronRight
 } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
 import CategoryIcon from '../common/CategoryIcon';
@@ -384,28 +382,6 @@ export default function AddTransactionModal({
           <ArrowLeftRight className="w-4 h-4 stroke-[2]" />
         </button>
       </div>
-
-      {/* Lend / Borrow quick links */}
-      {!editTransaction && onSelectIOU && (
-        <div className="flex items-center justify-center gap-2 px-5 pb-1 flex-shrink-0">
-          <button
-            type="button"
-            onClick={() => onSelectIOU('lend')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[12px] font-semibold text-white transition-all active:scale-95"
-          >
-            <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-            <span>Lend Money</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectIOU('borrow')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-[12px] font-semibold text-white transition-all active:scale-95"
-          >
-            <ArrowDownLeft className="w-3.5 h-3.5 text-amber-400" />
-            <span>Borrow Money</span>
-          </button>
-        </div>
-      )}
 
       {/* ── 2. Amount Display ─────────────────────────────────────────────── */}
       <div className="flex-1 flex flex-col items-center justify-center px-5 min-h-0">
