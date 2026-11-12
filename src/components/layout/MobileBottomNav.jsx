@@ -28,20 +28,13 @@ function NavBtn({ item, activeTab, onSelectTab }) {
       onClick={() => onSelectTab(item.id)}
       aria-label={item.label}
       aria-current={isActive ? 'page' : undefined}
-      className={`relative z-10 flex flex-col items-center justify-center gap-0.5 h-full w-full rounded-full transition-colors duration-200 active:scale-90 ${
+      className={`relative z-10 flex items-center justify-center h-full w-full rounded-full transition-colors duration-200 active:scale-90 ${
         isActive ? 'text-white' : 'text-[#858585] hover:text-white'
       }`}
     >
       <Icon
         className={`w-[21px] h-[21px] transition-transform duration-200 ${
           isActive ? 'stroke-[2.2] scale-105' : 'stroke-[1.7]'
-        }`}
-      />
-      <span
-        className={`w-1 h-1 rounded-full transition-all duration-300 ${
-          isActive
-            ? 'bg-[#00E5A0] opacity-100 scale-100 shadow-[0_0_6px_#00E5A0]'
-            : 'bg-transparent opacity-0 scale-50'
         }`}
       />
     </button>
