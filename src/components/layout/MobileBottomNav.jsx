@@ -9,7 +9,7 @@ const NAV_ITEMS = [
 
 export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx }) {
   return (
-    <div className="fixed bottom-0 inset-x-0 z-50 flex flex-col items-center pointer-events-none pb-[env(safe-area-inset-bottom,0px)]">
+    <div className="fixed inset-x-0 bottom-0 flex flex-col items-center justify-center pb-[env(safe-area-inset-bottom,0px)] pointer-events-none z-50">
       {/* Separate Floating Add Expense Button — above the nav pill */}
       <button
         type="button"
@@ -28,12 +28,7 @@ export default function MobileBottomNav({ activeTab, onSelectTab, onOpenAddTx })
       {/* Apple Liquid Glass Floating Navigation Pill (Exactly 3 icons) */}
       <nav
         aria-label="Main navigation"
-        className="pointer-events-auto flex items-center justify-center gap-3 px-8 py-2.5 mb-4
-          rounded-full
-          bg-[#111312]/75
-          backdrop-blur-2xl
-          border border-[#292B2A]
-          shadow-[0_16px_40px_rgba(0,0,0,0.8),inset_0_1px_0.5px_rgba(255,255,255,0.1)]"
+        className="pointer-events-auto flex items-center justify-center gap-3 px-4 py-2 max-w-md mx-auto rounded-full bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
