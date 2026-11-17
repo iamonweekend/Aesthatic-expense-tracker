@@ -1,23 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import {
-  X,
-  ArrowUpRight,
-  ArrowDownLeft,
-  UserPlus,
-  Calendar,
-  Clock,
-  FileText,
-  Check,
-  Users,
-} from 'lucide-react';
+import { X, Plus } from 'lucide-react';
 import { useFinance } from '../../context/FinanceContext';
-import { formatSignedAmount } from '../../utils/formatters';
 import {
   combineLocalDateAndTime,
   toLocalDateInput,
   toLocalTimeInput,
 } from '../../utils/iouHelpers';
-import PersonAvatar from './PersonAvatar';
 
 export default function LendBorrowModal({
   isOpen,
@@ -37,10 +25,9 @@ export default function LendBorrowModal({
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
 
-  // Inline "Create new person" state
+  // Inline "New Person" state
   const [isCreatingPerson, setIsCreatingPerson] = useState(false);
   const [newPersonName, setNewPersonName] = useState('');
-  const [newPersonNote, setNewPersonNote] = useState('');
 
   useEffect(() => {
     if (!isOpen) return;
@@ -66,49 +53,32 @@ export default function LendBorrowModal({
     }
 
     setNewPersonName('');
-    setNewPersonNote('');
     setError('');
   }, [isOpen, initialKind, defaultPersonId, editRecord, peopleWithBalances.length]);
 
   if (!isOpen) return null;
-
-  const handleCreateInlinePerson = () => {
-    const trimmed = newPersonName.trim();
-    if (!trimmed) {
-      setError('Enter the person’s name first');
-      return null;
-    }
-    const res = addPerson({ name: trimmed, note: newPersonNote });
-    if (!res.ok) {
-      setError(res.error || 'Could not add person');
-      return null;
-    }
-    setPersonId(res.person.id);
-    setIsCreatingPerson(false);
-    setNewPersonName('');
-    setNewPersonNote('');
-    setError('');
-    return res.person.id;
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
 
     let targetPersonId = personId;
-    if (isCreatingPerson) {
-      if (newPersonName.trim()) {
-        const createdId = handleCreateInlinePerson();
-        if (!createdId) return;
-        targetPersonId = createdId;
-      } else if (!targetPersonId) {
-        setError('Please select or create a person');
+    if (isCreatingPerson || peopleWithBalances.length === 0) {
+      const trimmed = newPersonName.trim();
+      if (!trimmed) {
+        setError('Please enter a person name');
         return;
       }
+      const res = addPerson({ name: trimmed });
+      if (!res.ok) {
+        setError(res.error || 'Could not add person');
+        return;
+      }
+      targetPersonId = res.person.id;
     }
 
     if (!targetPersonId) {
-      setError('Please select a person');
+      setError('Please select or enter a person');
       return;
     }
 
@@ -149,7 +119,6 @@ export default function LendBorrowModal({
     onClose();
   };
 
-  const selectedPerson = peopleWithBalances.find((p) => p.id === personId);
   const isLend = kind === 'lend';
 
   return (
@@ -161,69 +130,26 @@ export default function LendBorrowModal({
         className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#10110E] border border-[#242424] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-5 shadow-2xl max-h-[92dvh] overflow-y-auto no-scrollbar"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+        {/* Top Header: Close & Minimal Pill Toggle (No arrow icons) */}
         <div className="flex items-center justify-between pb-3 border-b border-[#242424]">
-          <div className="flex items-center gap-2.5">
-            <div
-              className={`w-8 h-8 rounded-xl border flex items-center justify-center ${
-                isLend
-                  ? 'bg-white/10 border-white/20 text-white'
-                  : 'bg-[#FF9F0A]/15 border-[#FF9F0A]/25 text-[#FF9F0A]'
-              }`}
-            >
-              {isLend ? (
-                <ArrowUpRight className="w-4 h-4" />
-              ) : (
-                <ArrowDownLeft className="w-4 h-4" />
-              )}
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-white tracking-tight">
-                {editRecord
-                  ? `Edit ${isLend ? 'Lent' : 'Borrowed'} Record`
-                  : isLend
-                    ? 'Lend Money'
-                    : 'Borrow Money'}
-              </h3>
-              <p className="text-[11px] text-[#858585]">
-                {isLend ? 'Money people owe you · Separate from expenses' : 'Money you owe others · Separate from income'}
-              </p>
-            </div>
-          </div>
-
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-xl bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#171815] border border-[#242424] text-[#858585] hover:text-white flex items-center justify-center transition-all active:scale-95"
           >
             <X className="w-4 h-4" />
           </button>
-        </div>
 
-        {/* Optional switch back to Expense / Income when triggered from + */}
-        {onSwitchToCashbook && !editRecord && (
-          <div className="mt-3 flex items-center justify-center">
-            <div className="inline-flex p-1 rounded-full bg-[#171815] border border-[#242424] gap-1">
-              <button
-                type="button"
-                onClick={() => onSwitchToCashbook('expense')}
-                className="px-3 py-1 rounded-full text-[11px] font-medium text-[#858585] hover:text-white transition-colors"
-              >
-                Expense
-              </button>
-              <button
-                type="button"
-                onClick={() => onSwitchToCashbook('income')}
-                className="px-3 py-1 rounded-full text-[11px] font-medium text-[#858585] hover:text-white transition-colors"
-              >
-                Income
-              </button>
+          {!editRecord ? (
+            <div className="bg-[#171815] p-1 rounded-full flex items-center border border-[#242424]">
               <button
                 type="button"
                 onClick={() => setKind('lend')}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                  isLend ? 'bg-white text-black' : 'text-[#858585] hover:text-white'
+                className={`px-4 py-1 rounded-full text-xs font-semibold transition-all ${
+                  isLend
+                    ? 'bg-white text-black'
+                    : 'text-[#858585] hover:text-white'
                 }`}
               >
                 Lend
@@ -231,231 +157,137 @@ export default function LendBorrowModal({
               <button
                 type="button"
                 onClick={() => setKind('borrow')}
-                className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                  !isLend ? 'bg-[#FF9F0A] text-black' : 'text-[#858585] hover:text-white'
+                className={`px-4 py-1 rounded-full text-xs font-semibold transition-all ${
+                  !isLend
+                    ? 'bg-white text-black'
+                    : 'text-[#858585] hover:text-white'
                 }`}
               >
                 Borrow
               </button>
             </div>
-          </div>
-        )}
+          ) : (
+            <h3 className="text-sm font-bold text-white tracking-tight">
+              Edit {isLend ? 'Lent' : 'Borrowed'} Entry
+            </h3>
+          )}
 
-        {/* Lend / Borrow Type Toggle when editing or opened from People screen */}
-        {(!onSwitchToCashbook || editRecord) && !editRecord && (
-          <div className="grid grid-cols-2 gap-2 mt-4">
-            <button
-              type="button"
-              onClick={() => setKind('lend')}
-              className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
-                isLend
-                  ? 'bg-white/10 border-white/30 text-white'
-                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
-              }`}
-            >
-              <ArrowUpRight className="w-3.5 h-3.5" />
-              Lend Money
-            </button>
-            <button
-              type="button"
-              onClick={() => setKind('borrow')}
-              className={`py-2.5 px-3 rounded-2xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
-                !isLend
-                  ? 'bg-[#FF9F0A]/15 border-[#FF9F0A]/40 text-[#FF9F0A]'
-                  : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
-              }`}
-            >
-              <ArrowDownLeft className="w-3.5 h-3.5" />
-              Borrow Money
-            </button>
-          </div>
-        )}
+          <div className="w-8 h-8" />
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-          {/* Person Selector or Inline New Person */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="text-[11px] font-medium text-[#858585] flex items-center gap-1.5">
-                <Users className="w-3.5 h-3.5" />
-                <span>{isLend ? 'Lend To' : 'Borrow From'}</span>
+          {/* Centered Minimal Amount Input */}
+          <div className="flex flex-col items-center justify-center py-2">
+            <span className="text-[10px] font-semibold text-[#858585] uppercase tracking-wider mb-1">
+              Amount
+            </span>
+            <div className="flex items-baseline justify-center gap-1">
+              <span className="text-2xl font-bold text-[#858585]">₹</span>
+              <input
+                type="number"
+                inputMode="decimal"
+                step="0.01"
+                min="0"
+                autoFocus
+                value={amount}
+                onChange={(e) => {
+                  setAmount(e.target.value);
+                  setError('');
+                }}
+                placeholder="0"
+                className="w-48 bg-transparent text-3xl font-extrabold text-white placeholder-[#858585]/40 outline-none tabular-nums text-center"
+              />
+            </div>
+          </div>
+
+          {/* Person Selector / New Person */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <label className="text-[11px] font-medium text-[#858585]">
+                {isLend ? 'Lend to' : 'Borrow from'}
               </label>
-              {!editRecord && (
+              {peopleWithBalances.length > 0 && !editRecord && (
                 <button
                   type="button"
                   onClick={() => {
                     setIsCreatingPerson((prev) => !prev);
                     setError('');
                   }}
-                  className="text-[11px] font-semibold text-white hover:opacity-80 flex items-center gap-1 transition-opacity"
+                  className="text-[11px] font-medium text-white hover:underline flex items-center gap-1"
                 >
-                  <UserPlus className="w-3 h-3" />
-                  <span>{isCreatingPerson ? 'Choose Existing' : 'New Person'}</span>
+                  <Plus className="w-3 h-3" />
+                  <span>{isCreatingPerson ? 'Select Existing' : 'New Person'}</span>
                 </button>
               )}
             </div>
 
-            {isCreatingPerson ? (
-              <div className="p-3 rounded-2xl bg-[#171815] border border-[#242424] space-y-2.5">
-                <input
-                  type="text"
-                  value={newPersonName}
-                  onChange={(e) => {
-                    setNewPersonName(e.target.value);
-                    setError('');
-                  }}
-                  placeholder="Enter person's name (e.g. Amit)"
-                  className="w-full rounded-xl bg-[#10110E] border border-[#242424] focus:border-white/40 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
-                />
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={newPersonNote}
-                    onChange={(e) => setNewPersonNote(e.target.value)}
-                    placeholder="Optional note (e.g. Friend)"
-                    className="flex-1 rounded-xl bg-[#10110E] border border-[#242424] focus:border-white/40 px-3 py-2 text-xs text-white placeholder-[#858585] outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleCreateInlinePerson}
-                    className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold transition-colors"
-                  >
-                    Create
-                  </button>
-                </div>
-              </div>
+            {isCreatingPerson || peopleWithBalances.length === 0 ? (
+              <input
+                type="text"
+                value={newPersonName}
+                onChange={(e) => {
+                  setNewPersonName(e.target.value);
+                  setError('');
+                }}
+                placeholder="Enter person's name..."
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
+              />
             ) : (
-              <div className="space-y-2">
-                <select
-                  aria-label="Select person"
-                  value={personId}
-                  onChange={(e) => {
-                    setPersonId(e.target.value);
-                    setError('');
-                  }}
-                  className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-sm text-white outline-none cursor-pointer"
-                >
-                  <option value="" className="bg-[#10110E]">
-                    Select a person...
+              <select
+                aria-label="Select person"
+                value={personId}
+                onChange={(e) => {
+                  setPersonId(e.target.value);
+                  setError('');
+                }}
+                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-xs text-white outline-none cursor-pointer"
+              >
+                <option value="" className="bg-[#10110E]">Select person...</option>
+                {peopleWithBalances.map((p) => (
+                  <option key={p.id} value={p.id} className="bg-[#10110E] text-white">
+                    {p.name}
                   </option>
-                  {peopleWithBalances.map((p) => (
-                    <option key={p.id} value={p.id} className="bg-[#10110E] text-white">
-                      {p.name}
-                      {p.summary.outstandingLent > 0
-                        ? ` (Owes you ₹${p.summary.outstandingLent.toLocaleString('en-IN')})`
-                        : p.summary.outstandingBorrowed > 0
-                          ? ` (You owe ₹${p.summary.outstandingBorrowed.toLocaleString('en-IN')})`
-                          : ''}
-                    </option>
-                  ))}
-                </select>
-
-                {selectedPerson && (
-                  <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#171815]/70 border border-[#242424] text-[11px]">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <PersonAvatar name={selectedPerson.name} className="w-6 h-6 text-[10px]" />
-                      <span className="text-white font-medium truncate">
-                        {selectedPerson.name}
-                      </span>
-                    </div>
-                    <span className="text-[#858585] tabular-nums flex-shrink-0">
-                      {selectedPerson.summary.outstandingLent > 0
-                        ? `They owe ${formatSignedAmount(selectedPerson.summary.outstandingLent, '₹', { showPlus: false })}`
-                        : selectedPerson.summary.outstandingBorrowed > 0
-                          ? `You owe ${formatSignedAmount(selectedPerson.summary.outstandingBorrowed, '₹', { showPlus: false })}`
-                          : 'Settled'}
-                    </span>
-                  </div>
-                )}
-              </div>
+                ))}
+              </select>
             )}
           </div>
 
-          {/* Amount (INR ₹) */}
-          <div>
-            <label className="block text-[11px] font-medium text-[#858585] mb-1.5">
-              Amount (₹)
+          {/* Date */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-medium text-[#858585]">
+              Date
             </label>
-            <div className="flex items-center gap-2 rounded-2xl bg-[#171815] border border-[#242424] focus-within:border-white/40 px-4 py-3 transition-colors">
-              <span className="text-xl font-bold text-[#858585]">₹</span>
-              <input
-                type="number"
-                inputMode="decimal"
-                step="0.01"
-                min="0"
-                value={amount}
-                onChange={(e) => {
-                  setAmount(e.target.value);
-                  setError('');
-                }}
-                placeholder="0.00"
-                className="w-full bg-transparent text-2xl font-bold text-white placeholder-[#858585]/50 outline-none tabular-nums"
-              />
-            </div>
+            <input
+              type="date"
+              value={dateStr}
+              onChange={(e) => setDateStr(e.target.value)}
+              className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-xs font-medium text-white outline-none"
+            />
           </div>
 
-          {/* Date & Time */}
-          <div className="grid grid-cols-2 gap-2.5">
-            <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#858585] mb-1.5">
-                <Calendar className="w-3 h-3" />
-                <span>Date</span>
-              </label>
-              <input
-                type="date"
-                value={dateStr}
-                onChange={(e) => setDateStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3 py-2.5 text-xs font-medium text-white outline-none"
-              />
-            </div>
-            <div>
-              <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#858585] mb-1.5">
-                <Clock className="w-3 h-3" />
-                <span>Time</span>
-              </label>
-              <input
-                type="time"
-                value={timeStr}
-                onChange={(e) => setTimeStr(e.target.value)}
-                className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3 py-2.5 text-xs font-medium text-white outline-none"
-              />
-            </div>
-          </div>
-
-          {/* Optional Note */}
-          <div>
-            <label className="flex items-center gap-1.5 text-[11px] font-medium text-[#858585] mb-1.5">
-              <FileText className="w-3 h-3" />
-              <span>Note (Optional)</span>
+          {/* Note */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-medium text-[#858585]">
+              Note (Optional)
             </label>
             <input
               type="text"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder={isLend ? 'e.g. Dinner split, rent advance...' : 'e.g. Cab fare, movie tickets...'}
+              placeholder={isLend ? 'e.g. Dinner, split, rent...' : 'e.g. Cab fare, tickets...'}
               className="w-full rounded-2xl bg-[#171815] border border-[#242424] focus:border-white/40 px-3.5 py-2.5 text-xs text-white placeholder-[#858585] outline-none"
             />
           </div>
 
-          {error && <p className="text-xs text-[#FF453A] font-medium">{error}</p>}
+          {error && <p className="text-xs text-[#FF453A] font-medium text-center">{error}</p>}
 
-          <div className="pt-1 flex gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 py-3 rounded-2xl bg-[#171815] border border-[#242424] text-xs font-semibold text-[#858585] hover:text-white transition-colors"
-            >
-              Cancel
-            </button>
+          {/* Primary Action Button */}
+          <div className="pt-2">
             <button
               type="submit"
-              className={`flex-1 py-3 rounded-2xl text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                isLend
-                  ? 'bg-white hover:bg-[#E5E5E5]'
-                  : 'bg-[#FF9F0A] hover:bg-[#e89008]'
-              }`}
+              className="w-full py-3 rounded-full bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold transition-all active:scale-[0.98]"
             >
-              <Check className="w-4 h-4 stroke-[2.5]" />
-              <span>{editRecord ? 'Update Record' : isLend ? 'Save Lent' : 'Save Borrowed'}</span>
+              {editRecord ? 'Update Entry' : isLend ? 'Save Lend' : 'Save Borrow'}
             </button>
           </div>
         </form>
