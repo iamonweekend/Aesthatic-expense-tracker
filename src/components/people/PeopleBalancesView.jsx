@@ -4,10 +4,6 @@ import {
   X,
   UserPlus,
   Plus,
-  CheckCircle2,
-  Coins,
-  Edit3,
-  Trash2,
   ChevronRight,
   Users,
 } from 'lucide-react';
@@ -33,15 +29,12 @@ export default function PeopleBalancesView({
   const {
     peopleWithBalances,
     iouMetrics,
-    deletePerson,
-    markPersonSettled,
   } = useFinance();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterTab, setFilterTab] = useState('all');
   const [personModalState, setPersonModalState] = useState({ open: false, editPerson: null });
   const [repayPerson, setRepayPerson] = useState(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
 
   const filteredPeople = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -80,312 +73,218 @@ export default function PeopleBalancesView({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Three Summary Cards: Total Lent, Total Borrowed, Net Outstanding */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <div className="rounded-2xl bg-[#10110E] border border-[#242424] p-4">
-          <p className="text-[11px] font-medium text-[#858585]">Total Lent</p>
-          <p className="text-xl font-bold text-white tabular-nums mt-1">
+      {/* Centered Page Title */}
+      <div className="pt-1 flex items-center justify-center">
+        <h1 className="text-lg font-bold text-white tracking-tight text-center">
+          People
+        </h1>
+      </div>
+
+      {/* Sleek Minimal 3-Stat Summary Bar */}
+      <div className="rounded-2xl bg-[#10110E] border border-[#242424] p-3.5 grid grid-cols-3 divide-x divide-[#242424] text-center">
+        <div className="px-1">
+          <span className="text-[10px] text-[#858585] uppercase font-bold tracking-wider">
+            Lent
+          </span>
+          <p className="text-sm sm:text-base font-bold text-white tabular-nums mt-0.5">
             {formatSignedAmount(iouMetrics.outstandingReceivables, '₹', { showPlus: false })}
           </p>
-          <p className="text-[11px] text-[#858585] mt-1 tabular-nums">
-            Lent {formatSignedAmount(iouMetrics.totalLent, '₹', { showPlus: false })} · Repaid{' '}
-            {formatSignedAmount(iouMetrics.totalRepaymentsReceived, '₹', { showPlus: false })}
-          </p>
         </div>
 
-        <div className="rounded-2xl bg-[#10110E] border border-[#242424] p-4">
-          <p className="text-[11px] font-medium text-[#858585]">Total Borrowed</p>
-          <p className="text-xl font-bold text-white tabular-nums mt-1">
+        <div className="px-1">
+          <span className="text-[10px] text-[#858585] uppercase font-bold tracking-wider">
+            Borrowed
+          </span>
+          <p className="text-sm sm:text-base font-bold text-white tabular-nums mt-0.5">
             {formatSignedAmount(iouMetrics.outstandingPayables, '₹', { showPlus: false })}
           </p>
-          <p className="text-[11px] text-[#858585] mt-1 tabular-nums">
-            Borrowed {formatSignedAmount(iouMetrics.totalBorrowed, '₹', { showPlus: false })} · Paid{' '}
-            {formatSignedAmount(iouMetrics.totalRepaymentsMade, '₹', { showPlus: false })}
-          </p>
         </div>
 
-        <div className="rounded-2xl bg-[#10110E] border border-[#242424] p-4">
-          <p className="text-[11px] font-medium text-[#858585]">Net Outstanding</p>
+        <div className="px-1">
+          <span className="text-[10px] text-[#858585] uppercase font-bold tracking-wider">
+            Net
+          </span>
           <p
-            className={`text-xl font-bold tabular-nums mt-1 ${
-              iouMetrics.netOutstanding >= 0 ? 'text-white' : 'text-[#FF9F0A]'
+            className={`text-sm sm:text-base font-bold tabular-nums mt-0.5 ${
+              iouMetrics.netOutstanding > 0
+                ? 'text-white'
+                : iouMetrics.netOutstanding < 0
+                  ? 'text-[#FF9F0A]'
+                  : 'text-white'
             }`}
           >
             {formatSignedAmount(iouMetrics.netOutstanding, '₹')}
           </p>
-          <p className="text-[11px] text-[#858585] mt-1">
-            Total Lent − Total Borrowed
-          </p>
         </div>
       </div>
 
-      {/* Quick Actions & Search Bar */}
-      <div className="rounded-3xl bg-[#10110E] border border-[#242424] p-4 flex flex-col gap-3">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onOpenLendBorrow?.('lend')}
-            className="flex-1 py-2.5 px-3 rounded-2xl bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Lend / Borrow</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setPersonModalState({ open: true, editPerson: null })}
-            className="py-2.5 px-3.5 rounded-2xl bg-[#171815] hover:bg-[#171815]/80 border border-[#242424] text-xs font-semibold text-white flex items-center gap-1.5 transition-colors"
-          >
-            <UserPlus className="w-3.5 h-3.5 text-white" />
-            <span>Add Person</span>
-          </button>
-        </div>
-
-        {/* Search People */}
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-[#171815] border border-[#242424] focus-within:border-white/40 transition-colors">
-          <Search className="w-4 h-4 text-[#858585] flex-shrink-0" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search people by name or note..."
-            className="w-full bg-transparent text-sm text-white placeholder-[#858585] focus:outline-none"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery('')}
-              aria-label="Clear search"
-              className="w-6 h-6 rounded-lg bg-[#10110E] text-[#858585] hover:text-white flex items-center justify-center transition-colors"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {FILTER_TABS.map((tab) => {
-            const active = filterTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilterTab(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap border transition-colors ${
-                  active
-                    ? 'bg-white/10 border-white/30 text-white'
-                    : 'bg-[#171815] border-[#242424] text-[#858585] hover:text-white'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* People List */}
+      {/* Content Area */}
       {peopleWithBalances.length === 0 ? (
-        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-12 px-6 text-center flex flex-col items-center">
-          <div className="w-11 h-11 rounded-xl bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] mb-3">
+        /* Empty State */
+        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-14 px-6 text-center flex flex-col items-center">
+          <div className="w-12 h-12 rounded-full bg-[#171815] border border-[#242424] flex items-center justify-center text-[#858585] mb-3">
             <Users className="w-5 h-5" />
           </div>
           <p className="text-sm font-semibold text-white">No people added yet</p>
-          <p className="text-xs text-[#858585] mt-1 max-w-[260px]">
-            Add friends or record money you have lent or borrowed to keep tabs cleanly.
+          <p className="text-xs text-[#858585] mt-1 max-w-[240px]">
+            Track money you lend or borrow with friends cleanly.
           </p>
           <button
             type="button"
             onClick={() => onOpenLendBorrow?.('lend')}
-            className="mt-4 px-4 py-2 rounded-xl bg-white text-black text-xs font-bold hover:bg-[#E5E5E5] transition-colors"
+            className="mt-5 px-5 py-2.5 rounded-full bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold transition-all active:scale-95 flex items-center gap-1.5"
           >
-            Record First Lend / Borrow
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Lend / Borrow Money</span>
           </button>
         </div>
-      ) : filteredPeople.length === 0 ? (
-        <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-10 px-6 text-center">
-          <p className="text-sm font-semibold text-white">No matching people</p>
-          <p className="text-xs text-[#858585] mt-1">
-            Try clearing your search or switching the filter tab.
-          </p>
-        </div>
       ) : (
-        <div className="flex flex-col gap-2.5">
-          {filteredPeople.map((person) => {
-            const s = person.summary;
-            const hasRepayable = s.outstandingLent > 0 || s.outstandingBorrowed > 0;
-            const totalVolume = s.totalLent + s.totalBorrowed;
-            const isConfirmingDelete = confirmDeleteId === person.id;
+        /* Populated State */
+        <>
+          {/* Quick Actions Row */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenLendBorrow?.('lend')}
+              className="flex-1 py-2.5 px-3 rounded-full bg-white hover:bg-[#E5E5E5] text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95"
+            >
+              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span>Lend / Borrow</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPersonModalState({ open: true, editPerson: null })}
+              className="py-2.5 px-4 rounded-full bg-[#10110E] hover:bg-[#171815] border border-[#242424] text-xs font-semibold text-white flex items-center gap-1.5 transition-all active:scale-95"
+            >
+              <UserPlus className="w-3.5 h-3.5 text-white" />
+              <span>Add Person</span>
+            </button>
+          </div>
 
-            // Choose concise Lent / Borrowed summary label
-            const primaryMetricLabel =
-              s.totalLent > 0 && s.totalBorrowed > 0
-                ? `Lent ₹${s.totalLent.toLocaleString('en-IN')} · Borrowed ₹${s.totalBorrowed.toLocaleString('en-IN')}`
-                : s.totalBorrowed > 0
-                  ? `Borrowed ₹${s.totalBorrowed.toLocaleString('en-IN')}`
-                  : `Lent ₹${s.totalLent.toLocaleString('en-IN')}`;
-
-            return (
-              <div
-                key={person.id}
-                onClick={() => onSelectPerson?.(person.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectPerson?.(person.id);
-                  }
-                }}
-                className="rounded-3xl bg-[#10110E] border border-[#242424] hover:border-[#333333] p-4 transition-all cursor-pointer flex flex-col gap-3"
+          {/* Search bar */}
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#10110E] border border-[#242424] focus-within:border-white/40 transition-colors">
+            <Search className="w-3.5 h-3.5 text-[#858585] flex-shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search people..."
+              className="w-full bg-transparent text-xs text-white placeholder-[#858585] focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="text-[#858585] hover:text-white"
               >
-                {/* Top Row: Avatar, Name, Status & Outstanding */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <PersonAvatar name={person.name} className="w-10 h-10 text-xs" />
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-semibold text-white truncate">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {FILTER_TABS.map((tab) => {
+              const active = filterTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilterTab(tab.id)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition-colors ${
+                    active
+                      ? 'bg-white text-black border-white'
+                      : 'bg-[#10110E] border-[#242424] text-[#858585] hover:text-white'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* People List */}
+          {filteredPeople.length === 0 ? (
+            <div className="rounded-3xl bg-[#10110E] border border-[#242424] py-10 px-6 text-center">
+              <p className="text-sm font-semibold text-white">No matching people</p>
+              <p className="text-xs text-[#858585] mt-1">
+                Try clearing your search or switching the filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setFilterTab('all');
+                }}
+                className="mt-3 text-xs text-white underline hover:text-[#858585]"
+              >
+                Reset filters
+              </button>
+            </div>
+          ) : (
+            <div className="rounded-3xl bg-[#10110E] border border-[#242424] px-4 py-1 divide-y divide-[#1F201D]">
+              {filteredPeople.map((person) => {
+                const s = person.summary;
+
+                return (
+                  <div
+                    key={person.id}
+                    onClick={() => onSelectPerson?.(person.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        onSelectPerson?.(person.id);
+                      }
+                    }}
+                    className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#171815]/50 -mx-1 px-1 rounded-xl transition-all cursor-pointer group"
+                  >
+                    {/* Left: Avatar + Name + Subtitle */}
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
+                      <PersonAvatar name={person.name} className="w-9 h-9 text-xs" />
+                      <div className="min-w-0">
+                        <h3 className="text-[14px] font-medium text-white truncate">
                           {person.name}
                         </h3>
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 ${
-                            s.status === 'Pending'
-                              ? 'bg-[#FF9F0A]/15 text-[#FF9F0A] border-[#FF9F0A]/25'
-                              : 'bg-white/10 text-white border-white/20'
-                          }`}
-                        >
-                          {s.isSettledExplicit ? 'Settled ✓' : s.status}
-                        </span>
+                        <p className="text-[11px] text-[#858585] truncate mt-0.5">
+                          {s.status === 'Settled'
+                            ? 'Settled ✓'
+                            : s.outstandingLent > 0 && s.outstandingBorrowed > 0
+                              ? `Owes ₹${s.outstandingLent.toLocaleString('en-IN')} · You owe ₹${s.outstandingBorrowed.toLocaleString('en-IN')}`
+                              : s.outstandingLent > 0
+                                ? 'Owes you'
+                                : s.outstandingBorrowed > 0
+                                  ? 'You owe'
+                                  : 'No balance'}
+                        </p>
                       </div>
-                      <p className="text-[11px] text-[#858585] truncate mt-0.5 tabular-nums">
-                        {totalVolume > 0
-                          ? `${primaryMetricLabel} · Repaid ₹${s.totalRepaid.toLocaleString('en-IN')}`
-                          : person.note || 'No transactions yet'}
-                      </p>
+                    </div>
+
+                    {/* Right: Amount + Chevron */}
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span
+                        className={`text-[14px] font-bold tabular-nums ${
+                          s.netOutstanding > 0
+                            ? 'text-white'
+                            : s.netOutstanding < 0
+                              ? 'text-[#FF9F0A]'
+                              : 'text-[#858585]'
+                        }`}
+                      >
+                        {s.netOutstanding === 0
+                          ? '₹0'
+                          : formatSignedAmount(s.netOutstanding, '₹')}
+                      </span>
+                      <ChevronRight className="w-4 h-4 text-[#858585] group-hover:text-white transition-colors" />
                     </div>
                   </div>
-
-                  <div className="text-right flex-shrink-0">
-                    <p
-                      className={`text-sm font-bold tabular-nums ${
-                        s.netOutstanding > 0
-                          ? 'text-white'
-                          : s.netOutstanding < 0
-                            ? 'text-[#FF9F0A]'
-                            : 'text-[#858585]'
-                      }`}
-                    >
-                      {s.netOutstanding === 0
-                        ? '₹0.00'
-                        : formatSignedAmount(s.netOutstanding, '₹')}
-                    </p>
-                    <p className="text-[10px] text-[#858585] mt-0.5">
-                      {s.outstandingLent > 0 && s.outstandingBorrowed > 0
-                        ? 'Net balance'
-                        : s.outstandingLent > 0
-                          ? 'They owe me'
-                          : s.outstandingBorrowed > 0
-                            ? 'I owe them'
-                            : 'Settled'}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Action Strip */}
-                <div
-                  className="pt-2.5 border-t border-[#242424] flex items-center justify-between gap-2"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    {hasRepayable && (
-                      <button
-                        type="button"
-                        onClick={() => setRepayPerson(person)}
-                        className="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[11px] font-semibold text-white hover:bg-white/20 flex items-center gap-1 transition-colors"
-                      >
-                        <Coins className="w-3 h-3" />
-                        <span>Repay</span>
-                      </button>
-                    )}
-
-                    {s.canMarkSettled && (
-                      <button
-                        type="button"
-                        onClick={() => markPersonSettled(person.id)}
-                        className="px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#E5E5E5] text-black text-[11px] font-bold flex items-center gap-1 transition-colors"
-                      >
-                        <CheckCircle2 className="w-3 h-3" />
-                        <span>Mark as Settled</span>
-                      </button>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => setPersonModalState({ open: true, editPerson: person })}
-                      aria-label={`Edit ${person.name}`}
-                      className="px-2.5 py-1.5 rounded-xl bg-[#171815] border border-[#242424] text-[11px] font-medium text-[#858585] hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <Edit3 className="w-3 h-3" />
-                      <span>Edit</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setConfirmDeleteId(isConfirmingDelete ? null : person.id)
-                      }
-                      aria-label={`Delete ${person.name}`}
-                      className="px-2.5 py-1.5 rounded-xl bg-[#171815] border border-[#242424] text-[11px] font-medium text-[#858585] hover:text-[#FF453A] flex items-center gap-1 transition-colors"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Delete</span>
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onSelectPerson?.(person.id)}
-                    className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#858585] hover:text-white transition-colors"
-                  >
-                    <span>Details</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {isConfirmingDelete && (
-                  <div
-                    className="rounded-xl bg-red-500/10 border border-red-500/20 px-3 py-2 flex items-center justify-between gap-2"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <span className="text-[11px] text-red-200">
-                      Remove {person.name} and all records?
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(null)}
-                        className="px-2.5 py-1 rounded-lg bg-[#171815] text-[11px] font-medium text-white"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          deletePerson(person.id);
-                          setConfirmDeleteId(null);
-                        }}
-                        className="px-2.5 py-1 rounded-lg bg-[#FF453A] text-[11px] font-bold text-white"
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+          )}
+        </>
       )}
 
       {/* Modals */}

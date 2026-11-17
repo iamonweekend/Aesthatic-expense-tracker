@@ -2,6 +2,7 @@ import React from 'react';
 import {
   LayoutDashboard,
   Receipt,
+  Users,
   Settings,
   Plus
 } from 'lucide-react';
@@ -14,6 +15,7 @@ export default function DesktopSidebar({ activeTab, onSelectTab, onOpenAddTx }) 
   const links = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'transactions', label: 'Transactions', icon: Receipt },
+    { id: 'people', label: 'People', icon: Users },
     { id: 'settings', label: 'Settings & Bank', icon: Settings },
   ];
 

@@ -96,7 +96,7 @@ export default function PersonDetailView({ personId, onBack }) {
           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#10110E] border border-[#242424] hover:bg-[#171815] text-xs font-medium text-white transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#858585]" />
-          <span>People & Balances</span>
+          <span>People</span>
         </button>
 
         <div className="flex items-center gap-1.5">
