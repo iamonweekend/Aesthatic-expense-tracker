@@ -22,7 +22,7 @@ import AddPersonModal from './AddPersonModal';
 import LendBorrowModal from './LendBorrowModal';
 import RepaymentModal from './RepaymentModal';
 
-export default function PersonDetailView({ personId, onBack }) {
+export default function PersonDetailView({ personId, onBack, isInPhoneFrame = false }) {
   const {
     peopleWithBalances,
     iouRecords,
@@ -457,6 +457,7 @@ export default function PersonDetailView({ personId, onBack }) {
         initialKind={lendBorrowModalState.kind}
         defaultPersonId={person.id}
         editRecord={lendBorrowModalState.editRecord}
+        isInPhoneFrame={isInPhoneFrame}
       />
 
       <RepaymentModal

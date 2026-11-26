@@ -170,6 +170,7 @@ export default function App() {
                     selectedPersonId={selectedPersonId}
                     onSelectPerson={setSelectedPersonId}
                     onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                    isInPhoneFrame={true}
                   />
                 </div>
               )}
@@ -181,6 +182,14 @@ export default function App() {
                 editTransaction={editTxData}
                 isInPhoneFrame={true}
                 onSelectIOU={(kind) => handleOpenLendBorrow(kind, true)}
+              />
+
+              <LendBorrowModal
+                isOpen={isLendBorrowOpen}
+                onClose={() => setIsLendBorrowOpen(false)}
+                initialKind={lendBorrowKind}
+                defaultPersonId={selectedPersonId || ''}
+                isInPhoneFrame={true}
               />
             </div>
           ) : (
@@ -225,6 +234,7 @@ export default function App() {
                     selectedPersonId={selectedPersonId}
                     onSelectPerson={setSelectedPersonId}
                     onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                    isInPhoneFrame={false}
                   />
                 </div>
               )}
@@ -254,32 +264,25 @@ export default function App() {
 
       {/* Modals */}
       {!phoneFrameMode && (
-        <AddTransactionModal
-          isOpen={isAddTxOpen}
-          onClose={() => setIsAddTxOpen(false)}
-          initialType={addTxType}
-          editTransaction={editTxData}
-          isInPhoneFrame={false}
-          onSelectIOU={(kind) => handleOpenLendBorrow(kind, true)}
-        />
-      )}
+        <>
+          <AddTransactionModal
+            isOpen={isAddTxOpen}
+            onClose={() => setIsAddTxOpen(false)}
+            initialType={addTxType}
+            editTransaction={editTxData}
+            isInPhoneFrame={false}
+            onSelectIOU={(kind) => handleOpenLendBorrow(kind, true)}
+          />
 
-      <LendBorrowModal
-        isOpen={isLendBorrowOpen}
-        onClose={() => setIsLendBorrowOpen(false)}
-        initialKind={lendBorrowKind}
-        defaultPersonId={selectedPersonId || ''}
-        onSwitchToCashbook={
-          lendBorrowFromPlus
-            ? (cashType) => {
-                setIsLendBorrowOpen(false);
-                setEditTxData(null);
-                setAddTxType(cashType);
-                setIsAddTxOpen(true);
-              }
-            : undefined
-        }
-      />
+          <LendBorrowModal
+            isOpen={isLendBorrowOpen}
+            onClose={() => setIsLendBorrowOpen(false)}
+            initialKind={lendBorrowKind}
+            defaultPersonId={selectedPersonId || ''}
+            isInPhoneFrame={false}
+          />
+        </>
+      )}
 
       <TransactionDetailModal
         isOpen={!!detailTx}

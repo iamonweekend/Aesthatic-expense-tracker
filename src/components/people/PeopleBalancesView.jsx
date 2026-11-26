@@ -25,6 +25,7 @@ export default function PeopleBalancesView({
   selectedPersonId = null,
   onSelectPerson,
   onOpenLendBorrow,
+  isInPhoneFrame = false,
 }) {
   const {
     peopleWithBalances,
@@ -67,6 +68,7 @@ export default function PeopleBalancesView({
       <PersonDetailView
         personId={selectedPersonId}
         onBack={() => onSelectPerson?.(null)}
+        isInPhoneFrame={isInPhoneFrame}
       />
     );
   }
