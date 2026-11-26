@@ -326,10 +326,10 @@ export default function LendBorrowModal({
     );
 
   const containerClasses = isInPhoneFrame
-    ? `absolute inset-0 z-[100] bg-[#000000] text-white flex flex-col justify-between overflow-hidden transition-all duration-200 ease-out ${
+    ? `absolute inset-0 z-[100] bg-[#000000] text-white flex flex-col justify-between overflow-hidden transition-all duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] ${
         isEntered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       }`
-    : `fixed inset-0 z-[100] h-[100dvh] w-full bg-[#000000] flex justify-center overflow-hidden transition-opacity duration-200 ${
+    : `fixed inset-0 z-[100] h-[100dvh] w-full bg-[#000000] flex justify-center overflow-hidden transition-opacity duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] ${
         isEntered ? 'opacity-100' : 'opacity-0'
       }`;
 
@@ -337,8 +337,8 @@ export default function LendBorrowModal({
     <div
       className={
         isInPhoneFrame
-          ? 'w-full h-full bg-[#000000] text-white flex flex-col justify-between relative pt-3 pb-5'
-          : `w-full max-w-lg h-[100dvh] bg-[#000000] text-white flex flex-col justify-between relative pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:shadow-2xl transition-transform duration-200 ease-out ${
+          ? 'w-full h-full bg-[#000000] text-white flex flex-col justify-between relative pt-3 pb-5 will-change-transform'
+          : `w-full max-w-lg h-[100dvh] bg-[#000000] text-white flex flex-col justify-between relative pt-[max(0.85rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] md:shadow-2xl transition-transform duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] will-change-transform ${
               isEntered ? 'translate-y-0' : 'translate-y-6'
             }`
       }

@@ -241,7 +241,7 @@ export default function PeopleBalancesView({
                         onSelectPerson?.(person.id);
                       }
                     }}
-                    className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#171815]/50 -mx-1 px-1 rounded-xl transition-all cursor-pointer group"
+                    className="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#171815]/50 active:scale-[0.985] -mx-1 px-1 rounded-xl transition-all duration-150 ease-out cursor-pointer group"
                   >
                     {/* Left: Avatar + Name + Subtitle */}
                     <div className="flex items-center gap-3 min-w-0 flex-1">

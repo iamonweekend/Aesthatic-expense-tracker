@@ -26,7 +26,7 @@ export function TransactionRow({ transaction, currencySymbol = '₹', showDateSu
     <button
       type="button"
       onClick={() => onSelect?.(transaction)}
-      className={`w-full rounded-xl hover:bg-[#171815]/70 active:scale-[0.995] transition-all flex items-center justify-between gap-2.5 text-left group ${
+      className={`w-full rounded-xl hover:bg-[#171815]/70 active:scale-[0.985] transition-all duration-150 ease-out flex items-center justify-between gap-2.5 text-left group ${
         singleLine ? 'py-3 px-1.5 -mx-1.5' : 'py-2.5 px-2 -mx-2'
       }`}
     >

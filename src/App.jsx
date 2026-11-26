@@ -131,49 +131,51 @@ export default function App() {
               </div>
 
               {/* In-Phone Views */}
-              {activeTab === 'dashboard' && (
-                <DashboardView
-                  onOpenProfile={() => setActiveTab('settings')}
-                  onGoToSettings={() => setActiveTab('settings')}
-                  onOpenExpense={handleOpenExpense}
-                  onOpenIncome={handleOpenIncome}
-                  onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onViewAllTransactions={() => {
-                    setTransactionsSubTab('ledger');
-                    setActiveTab('transactions');
-                  }}
-                  onOpenPeople={handleOpenPeople}
-                  onSelectPerson={handleOpenPersonDetail}
-                />
-              )}
+              <div key={activeTab} className="view-transition">
+                {activeTab === 'dashboard' && (
+                  <DashboardView
+                    onOpenProfile={() => setActiveTab('settings')}
+                    onGoToSettings={() => setActiveTab('settings')}
+                    onOpenExpense={handleOpenExpense}
+                    onOpenIncome={handleOpenIncome}
+                    onSelectTransaction={(tx) => setDetailTx(tx)}
+                    onViewAllTransactions={() => {
+                      setTransactionsSubTab('ledger');
+                      setActiveTab('transactions');
+                    }}
+                    onOpenPeople={handleOpenPeople}
+                    onSelectPerson={handleOpenPersonDetail}
+                  />
+                )}
 
-              {activeTab === 'transactions' && (
-                <TransactionsView
-                  subTab={transactionsSubTab}
-                  onChangeSubTab={(tab) => {
-                    setTransactionsSubTab(tab);
-                    if (tab !== 'people') setSelectedPersonId(null);
-                  }}
-                  selectedPersonId={selectedPersonId}
-                  onSelectPerson={setSelectedPersonId}
-                  onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onOpenAddTx={handleOpenAddGeneric}
-                  onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
-                />
-              )}
-
-              {activeTab === 'settings' && <SettingsView />}
-
-              {activeTab === 'people' && (
-                <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
-                  <PeopleBalancesView
+                {activeTab === 'transactions' && (
+                  <TransactionsView
+                    subTab={transactionsSubTab}
+                    onChangeSubTab={(tab) => {
+                      setTransactionsSubTab(tab);
+                      if (tab !== 'people') setSelectedPersonId(null);
+                    }}
                     selectedPersonId={selectedPersonId}
                     onSelectPerson={setSelectedPersonId}
+                    onSelectTransaction={(tx) => setDetailTx(tx)}
+                    onOpenAddTx={handleOpenAddGeneric}
                     onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
-                    isInPhoneFrame={true}
                   />
-                </div>
-              )}
+                )}
+
+                {activeTab === 'settings' && <SettingsView />}
+
+                {activeTab === 'people' && (
+                  <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
+                    <PeopleBalancesView
+                      selectedPersonId={selectedPersonId}
+                      onSelectPerson={setSelectedPersonId}
+                      onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                      isInPhoneFrame={true}
+                    />
+                  </div>
+                )}
+              </div>
 
               <AddTransactionModal
                 isOpen={isAddTxOpen}
@@ -195,49 +197,51 @@ export default function App() {
           ) : (
             /* Full Responsive Layout */
             <div className="w-full">
-              {activeTab === 'dashboard' && (
-                <DashboardView
-                  onOpenProfile={() => setActiveTab('settings')}
-                  onGoToSettings={() => setActiveTab('settings')}
-                  onOpenExpense={handleOpenExpense}
-                  onOpenIncome={handleOpenIncome}
-                  onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onViewAllTransactions={() => {
-                    setTransactionsSubTab('ledger');
-                    setActiveTab('transactions');
-                  }}
-                  onOpenPeople={handleOpenPeople}
-                  onSelectPerson={handleOpenPersonDetail}
-                />
-              )}
+              <div key={activeTab} className="view-transition w-full">
+                {activeTab === 'dashboard' && (
+                  <DashboardView
+                    onOpenProfile={() => setActiveTab('settings')}
+                    onGoToSettings={() => setActiveTab('settings')}
+                    onOpenExpense={handleOpenExpense}
+                    onOpenIncome={handleOpenIncome}
+                    onSelectTransaction={(tx) => setDetailTx(tx)}
+                    onViewAllTransactions={() => {
+                      setTransactionsSubTab('ledger');
+                      setActiveTab('transactions');
+                    }}
+                    onOpenPeople={handleOpenPeople}
+                    onSelectPerson={handleOpenPersonDetail}
+                  />
+                )}
 
-              {activeTab === 'transactions' && (
-                <TransactionsView
-                  subTab={transactionsSubTab}
-                  onChangeSubTab={(tab) => {
-                    setTransactionsSubTab(tab);
-                    if (tab !== 'people') setSelectedPersonId(null);
-                  }}
-                  selectedPersonId={selectedPersonId}
-                  onSelectPerson={setSelectedPersonId}
-                  onSelectTransaction={(tx) => setDetailTx(tx)}
-                  onOpenAddTx={handleOpenAddGeneric}
-                  onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
-                />
-              )}
-
-              {activeTab === 'settings' && <SettingsView />}
-
-              {activeTab === 'people' && (
-                <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
-                  <PeopleBalancesView
+                {activeTab === 'transactions' && (
+                  <TransactionsView
+                    subTab={transactionsSubTab}
+                    onChangeSubTab={(tab) => {
+                      setTransactionsSubTab(tab);
+                      if (tab !== 'people') setSelectedPersonId(null);
+                    }}
                     selectedPersonId={selectedPersonId}
                     onSelectPerson={setSelectedPersonId}
+                    onSelectTransaction={(tx) => setDetailTx(tx)}
+                    onOpenAddTx={handleOpenAddGeneric}
                     onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
-                    isInPhoneFrame={false}
                   />
-                </div>
-              )}
+                )}
+
+                {activeTab === 'settings' && <SettingsView />}
+
+                {activeTab === 'people' && (
+                  <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-32 md:pb-8">
+                    <PeopleBalancesView
+                      selectedPersonId={selectedPersonId}
+                      onSelectPerson={setSelectedPersonId}
+                      onOpenLendBorrow={(kind) => handleOpenLendBorrow(kind, false)}
+                      isInPhoneFrame={false}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>
